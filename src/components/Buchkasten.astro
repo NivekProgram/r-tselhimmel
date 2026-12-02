@@ -7,11 +7,14 @@ import { ladeBuecher } from '../lib/daten';
 import { AMAZON_HINWEIS } from '../config';
 
 interface Props {
-  kontext: 'woertchen' | 'wortgruppen' | 'sudoku' | 'kreuzwortraetsel' | 'ausdrucken' | 'start';
+  kontext: 'woertchen' | 'wortgruppen' | 'sudoku' | 'kreuzwortraetsel' | 'ausdrucken' | 'start' | 'senioren' | 'kinder';
   max?: number;
 }
 const { kontext, max = 2 } = Astro.props;
-const buecher = ladeBuecher().filter((b) => b.zeigeBei.includes(kontext)).slice(0, max);
+const alle = ladeBuecher();
+const passend = alle.filter((b) => b.zeigeBei.includes(kontext));
+// Falls nichts passt (z. B. außerhalb der Saison): ganzjährige Bücher zeigen
+const buecher = (passend.length ? passend : alle.filter((b) => !b.zeitraum)).slice(0, max);
 const mitAffiliate = buecher.some((b) => b.affiliate);
 ---
 {buecher.length > 0 && (

@@ -1,85 +1,221 @@
 {
-  "_hinweis": "Hier trägst du deine Bücher ein. Cover-Bilder in public/buecher/ ablegen (am besten .webp, ca. 300 px breit). 'kategorie' ordnet das Buch auf der Seite /buchempfehlungen/ ein (siehe 'kategorien'). 'zeigeBei' steuert, wo es zusätzlich erscheint: woertchen, wortgruppen, sudoku, kreuzwortraetsel, ausdrucken, start, abschluss (Pop-up nach dem Lösen), seitenleiste (Werbefläche, solange AdSense aus ist). 'affiliate' nur auf true setzen, wenn es ein fremdes Buch mit Partnerlink ist – dann erscheint 'Werbung / Affiliate-Link'. Deine eigenen Bücher: false. Mit 'aktiv': false blendest du ein Buch aus.",
+  "_hinweis": "Deine Bücher. 'cover': Bilddatei in public/buecher/ (die .svg-Dateien sind Platzhalter – echtes Cover z. B. als .jpg ablegen und hier eintragen). 'kategorie': eine oder mehrere Kategorien der Seite /buchempfehlungen/. 'zeigeBei': wo das Buch beworben wird – woertchen, wortgruppen, sudoku, kreuzwortraetsel, start, abschluss (Pop-up), seitenleiste, senioren, kinder, ausdrucken. Reihenfolge = Vorrang. 'zeitraum' (MM-TT): nur in diesem Zeitraum beworben (auf der Bücherseite immer sichtbar). 'affiliate' nur für fremde Bücher mit Partnerlink auf true setzen.",
   "kategorien": [
     {
-      "slug": "raetselbuecher",
-      "titel": "Rätselbücher",
-      "beschreibung": "Bunte Rätselmischungen für gemütliche Stunden – Kreuzworträtsel, Wortsuche und mehr."
+      "slug": "adventsduelle",
+      "titel": "Adventskalender & Adventsduelle",
+      "beschreibung": "24 Türchen voller Rätsel und Duelle – für Familien, Paare und Großeltern."
     },
     {
-      "slug": "grossdruck",
-      "titel": "Großdruck für Senioren",
-      "beschreibung": "Extra große Schrift und klare Gestaltung – angenehm für die Augen."
+      "slug": "familie",
+      "titel": "Familien-Duelle",
+      "beschreibung": "Eltern gegen Kinder, Mama gegen Papa, Oma gegen Opa: Rätselspaß für die ganze Familie."
     },
     {
-      "slug": "raetsel-duell",
-      "titel": "Rätsel-Duelle",
-      "beschreibung": "Rätseln zu zweit: Wer ist schneller? Ideal für Paare, Familien und Freunde."
-    },
-    {
-      "slug": "quiz",
-      "titel": "Quizbücher",
-      "beschreibung": "Wissensfragen zum Mitraten – allein, zu zweit oder in der Runde."
-    },
-    {
-      "slug": "sudoku",
-      "titel": "Sudoku",
-      "beschreibung": "Zahlenrätsel von leicht bis knifflig – für unterwegs und zu Hause."
-    },
-    {
-      "slug": "kinder",
-      "titel": "Für Kinder",
-      "beschreibung": "Kindgerechte Rätsel zum Knobeln, Lernen und Spaß haben."
+      "slug": "paare",
+      "titel": "Für Paare",
+      "beschreibung": "Rätsel und Duelle zu zweit – vom Krimi-Adventskalender bis zum Kräftemessen."
     }
   ],
   "buecher": [
     {
-      "id": "beispiel-grossdruck",
-      "titel": "Rätselbuch in großer Schrift",
-      "untertitel": "Beispiel – bitte durch dein Buch ersetzen",
-      "beschreibung": "Über 100 Worträtsel in extra großer Schrift. Ideal für entspannte Rätselstunden.",
-      "cover": "/buecher/platzhalter.svg",
-      "coverAlt": "Platzhalter-Cover",
-      "link": "https://www.amazon.de/dp/DEINE-ASIN?tag=DEIN-PARTNERTAG-21",
+      "id": "krimi-adventskalender-paare",
+      "titel": "Krimi-Rätsel-Adventskalender für Paare",
+      "untertitel": "Adventskalender",
+      "beschreibung": "24 Tage Spannung zu zweit: Jeden Tag ein Krimi-Rätsel bis Heiligabend.",
+      "cover": "/buecher/krimi-adventskalender-paare.svg",
+      "coverAlt": "Cover: Krimi-Rätsel-Adventskalender für Paare",
+      "link": "https://amzn.eu/d/00FsAADH",
       "affiliate": false,
-      "kategorie": "grossdruck",
-      "zeigeBei": ["woertchen", "kreuzwortraetsel", "ausdrucken", "start", "abschluss", "seitenleiste"]
+      "kategorie": [
+        "adventsduelle",
+        "paare"
+      ],
+      "zeigeBei": [
+        "kreuzwortraetsel",
+        "start",
+        "seitenleiste",
+        "abschluss"
+      ],
+      "zeitraum": {
+        "von": "11-01",
+        "bis": "12-24"
+      }
     },
     {
-      "id": "beispiel-wortsuche",
-      "titel": "Wortsuche für Rätselfreunde",
-      "untertitel": "Beispiel – bitte durch dein Buch ersetzen",
-      "beschreibung": "Buchstabengitter zu vielen Themen – mit Lösungen am Ende.",
-      "cover": "/buecher/platzhalter.svg",
-      "coverAlt": "Platzhalter-Cover",
-      "link": "https://www.amazon.de/dp/DEINE-ASIN?tag=DEIN-PARTNERTAG-21",
+      "id": "adventduell-eltern-kinder",
+      "titel": "Eltern gegen Kinder – Adventduell",
+      "untertitel": "Adventskalender-Duell",
+      "beschreibung": "Wer gewinnt die Adventszeit? Jeden Tag ein neues Duell für die ganze Familie.",
+      "cover": "/buecher/adventduell-eltern-kinder.svg",
+      "coverAlt": "Cover: Eltern gegen Kinder – Adventduell",
+      "link": "https://amzn.eu/d/0euLt7uC",
       "affiliate": false,
-      "kategorie": "raetselbuecher",
-      "zeigeBei": ["wortgruppen", "sudoku", "ausdrucken", "start", "seitenleiste"]
+      "kategorie": [
+        "adventsduelle",
+        "familie"
+      ],
+      "zeigeBei": [
+        "woertchen",
+        "start",
+        "seitenleiste",
+        "abschluss"
+      ],
+      "zeitraum": {
+        "von": "11-01",
+        "bis": "12-24"
+      }
     },
     {
-      "id": "beispiel-duell",
-      "titel": "Das große Rätsel-Duell",
-      "untertitel": "Beispiel – bitte durch dein Buch ersetzen",
-      "beschreibung": "Zwei Spieler, gleiche Rätsel – wer löst zuerst? Mit Punktetabelle.",
-      "cover": "/buecher/platzhalter.svg",
-      "coverAlt": "Platzhalter-Cover",
-      "link": "https://www.amazon.de/dp/DEINE-ASIN?tag=DEIN-PARTNERTAG-21",
+      "id": "adventduell-mama-papa",
+      "titel": "Mama gegen Papa – Adventduell",
+      "untertitel": "Adventskalender-Duell",
+      "beschreibung": "24 Duelle für Mama und Papa – die Kinder sind die Schiedsrichter.",
+      "cover": "/buecher/adventduell-mama-papa.svg",
+      "coverAlt": "Cover: Mama gegen Papa – Adventduell",
+      "link": "https://amzn.eu/d/0fO3oOip",
       "affiliate": false,
-      "kategorie": "raetsel-duell",
-      "zeigeBei": []
+      "kategorie": [
+        "adventsduelle",
+        "familie",
+        "paare"
+      ],
+      "zeigeBei": [
+        "wortgruppen",
+        "seitenleiste"
+      ],
+      "zeitraum": {
+        "von": "11-01",
+        "bis": "12-24"
+      }
     },
     {
-      "id": "beispiel-quiz",
-      "titel": "Quiz für die ganze Familie",
-      "untertitel": "Beispiel – bitte durch dein Buch ersetzen",
-      "beschreibung": "Viele Wissensfragen in drei Schwierigkeitsstufen.",
-      "cover": "/buecher/platzhalter.svg",
-      "coverAlt": "Platzhalter-Cover",
-      "link": "https://www.amazon.de/dp/DEINE-ASIN?tag=DEIN-PARTNERTAG-21",
+      "id": "adventduell-paare",
+      "titel": "Adventduell für Paare",
+      "untertitel": "Adventskalender-Duell",
+      "beschreibung": "Wer von euch beiden ist der bessere Rätselfuchs? 24 Duelle bis Heiligabend.",
+      "cover": "/buecher/adventduell-paare.svg",
+      "coverAlt": "Cover: Adventduell für Paare",
+      "link": "https://amzn.eu/d/02qTNoZ0",
       "affiliate": false,
-      "kategorie": "quiz",
-      "zeigeBei": []
+      "kategorie": [
+        "adventsduelle",
+        "paare"
+      ],
+      "zeigeBei": [
+        "sudoku",
+        "abschluss"
+      ],
+      "zeitraum": {
+        "von": "11-01",
+        "bis": "12-24"
+      }
+    },
+    {
+      "id": "adventduell-oma-opa",
+      "titel": "Oma gegen Opa – Adventduell",
+      "untertitel": "Adventskalender-Duell",
+      "beschreibung": "Die Adventszeit als liebevolles Kräftemessen – für Großeltern mit Humor.",
+      "cover": "/buecher/adventduell-oma-opa.svg",
+      "coverAlt": "Cover: Oma gegen Opa – Adventduell",
+      "link": "https://amzn.eu/d/0dJOMlJS",
+      "affiliate": false,
+      "kategorie": [
+        "adventsduelle",
+        "familie"
+      ],
+      "zeigeBei": [
+        "senioren",
+        "ausdrucken"
+      ],
+      "zeitraum": {
+        "von": "11-01",
+        "bis": "12-24"
+      }
+    },
+    {
+      "id": "adventduell-mutter-tochter",
+      "titel": "Mutter gegen Tochter – Adventduell",
+      "untertitel": "Adventskalender-Duell",
+      "beschreibung": "24 Duelle für Mutter und Tochter – gemeinsam durch den Advent.",
+      "cover": "/buecher/adventduell-mutter-tochter.svg",
+      "coverAlt": "Cover: Mutter gegen Tochter – Adventduell",
+      "link": "https://amzn.eu/d/0eh4h6wn",
+      "affiliate": false,
+      "kategorie": [
+        "adventsduelle",
+        "familie"
+      ],
+      "zeigeBei": [
+        "kinder"
+      ],
+      "zeitraum": {
+        "von": "11-01",
+        "bis": "12-24"
+      }
+    },
+    {
+      "id": "adventduell-fitness",
+      "titel": "Adventduell für Fitnessfreaks",
+      "untertitel": "Adventskalender-Duell",
+      "beschreibung": "Jeden Tag eine sportliche Herausforderung zu zweit – fit durch den Advent.",
+      "cover": "/buecher/adventduell-fitness.svg",
+      "coverAlt": "Cover: Adventduell für Fitnessfreaks",
+      "link": "https://amzn.eu/d/04sNmqWS",
+      "affiliate": false,
+      "kategorie": [
+        "adventsduelle"
+      ],
+      "zeigeBei": [],
+      "zeitraum": {
+        "von": "11-01",
+        "bis": "12-24"
+      }
+    },
+    {
+      "id": "familienduell-eltern-kinder",
+      "titel": "Familien-Duell: Eltern gegen Kinder",
+      "untertitel": "Rätsel-Duell für die ganze Familie",
+      "beschreibung": "Eltern gegen Kinder: Wer löst mehr Rätsel? Spaß für Spieleabende das ganze Jahr.",
+      "cover": "/buecher/familienduell-eltern-kinder.svg",
+      "coverAlt": "Cover: Familien-Duell: Eltern gegen Kinder",
+      "link": "https://www.amazon.de/dp/B0HTFFDYMY",
+      "affiliate": false,
+      "kategorie": [
+        "familie"
+      ],
+      "zeigeBei": [
+        "woertchen",
+        "wortgruppen",
+        "sudoku",
+        "kreuzwortraetsel",
+        "start",
+        "seitenleiste",
+        "abschluss",
+        "kinder",
+        "ausdrucken",
+        "senioren"
+      ]
+    },
+    {
+      "id": "urlaubsduell-eltern-kinder",
+      "titel": "Urlaubs-Duell: Eltern gegen Kinder",
+      "untertitel": "Rätsel-Duell für die Reise",
+      "beschreibung": "Nie wieder Langeweile auf der Fahrt: Rätsel-Duelle für Urlaub und Ferien.",
+      "cover": "/buecher/urlaubsduell-eltern-kinder.svg",
+      "coverAlt": "Cover: Urlaubs-Duell: Eltern gegen Kinder",
+      "link": "https://amzn.eu/d/0iscokL4",
+      "affiliate": false,
+      "kategorie": [
+        "familie"
+      ],
+      "zeigeBei": [
+        "wortgruppen",
+        "kreuzwortraetsel",
+        "seitenleiste",
+        "kinder",
+        "start"
+      ]
     }
   ]
 }

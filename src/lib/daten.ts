@@ -69,8 +69,22 @@ export interface Buch {
   link: string;
   affiliate: boolean;
   zeigeBei: string[];
-  kategorie?: string;
+  kategorie?: string | string[];
+  /** Nur in diesem Zeitraum bewerben (Monat-Tag, z. B. 11-01 bis 12-24) */
+  zeitraum?: { von: string; bis: string };
   aktiv?: boolean;
+}
+
+/** Liegt das Datum (JJJJ-MM-TT) im Zeitraum des Buches? Ohne Zeitraum: immer. */
+export function buchImZeitraum(b: Buch, datum: string): boolean {
+  if (!b.zeitraum) return true;
+  const md = datum.slice(5);
+  const { von, bis } = b.zeitraum;
+  return von <= bis ? md >= von && md <= bis : md >= von || md <= bis;
+}
+
+export function buchKategorien(b: Buch): string[] {
+  return Array.isArray(b.kategorie) ? b.kategorie : b.kategorie ? [b.kategorie] : [];
 }
 
 export interface BuchKategorie {
@@ -86,8 +100,15 @@ function leseBuchDatei() {
   };
 }
 
-export function ladeBuecher(): Buch[] {
+/** Alle aktiven Bücher (für die Bücherseite). */
+export function ladeAlleBuecher(): Buch[] {
   return leseBuchDatei().buecher.filter((b) => b.aktiv !== false);
+}
+
+/** Bücher, die heute beworben werden (Zeitraum beachtet; der tägliche Neu-Build hält das aktuell). */
+export function ladeBuecher(): Buch[] {
+  const heute = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin' }).format(new Date());
+  return ladeAlleBuecher().filter((b) => buchImZeitraum(b, heute));
 }
 
 export function ladeBuchKategorien(): BuchKategorie[] {

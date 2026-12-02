@@ -1,12 +1,12 @@
 ---
 import Basis from '../layouts/Basis.astro';
 import Brotkrumen from '../components/Brotkrumen.astro';
-import { ladeBuecher, ladeBuchKategorien } from '../lib/daten';
+import { ladeAlleBuecher, ladeBuchKategorien, buchKategorien } from '../lib/daten';
 import { brotkrumen } from '../lib/seo';
 import { AMAZON_HINWEIS } from '../config';
 
 const kategorien = ladeBuchKategorien();
-const buecher = ladeBuecher();
+const buecher = ladeAlleBuecher();
 const site = Astro.site!;
 const mitAffiliate = buecher.some((b) => b.affiliate);
 ---
@@ -28,7 +28,7 @@ const mitAffiliate = buecher.some((b) => b.affiliate);
     </nav>
 
     {kategorien.map((k) => {
-      const liste = buecher.filter((b) => b.kategorie === k.slug);
+      const liste = buecher.filter((b) => buchKategorien(b).includes(k.slug));
       return (
         <section class="kategorie" id={k.slug} aria-labelledby={`k-${k.slug}`}>
           <h2 id={`k-${k.slug}`}>{k.titel}</h2>
@@ -92,13 +92,14 @@ const mitAffiliate = buecher.some((b) => b.affiliate);
     padding: 0;
     display: grid;
     gap: 1.25rem;
-    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(9.5rem, 45%), 1fr));
+    gap: 0.75rem;
   }
   .buch {
     display: flex;
     flex-direction: column;
     gap: 0.35rem;
-    padding: 1rem;
+    padding: 0.75rem;
     border: 1.5px solid var(--linie);
     border-radius: var(--radius);
     background: var(--flaeche);

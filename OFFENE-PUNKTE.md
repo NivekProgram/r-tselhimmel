@@ -35,8 +35,8 @@
 
 ## Inhalte
 
-- [ ] **Bücher** in `daten/buecher.json` eintragen: die vier Beispiel-Einträge ersetzen, Kategorien prüfen, Cover nach `public/buecher/` legen.
-- [ ] **Amazon-Partnerprogramm**: Partner-Tag in die Links einsetzen. Der Pflichthinweis steht bereits im Footer und im Buchkasten.
+- [ ] **Echte Cover** für die 9 Bücher als Bild (z. B. .jpg, ca. 300 px breit) in `public/buecher/` legen und in `daten/buecher.json` bei `cover` eintragen – derzeit sind es Platzhalter mit Titel.
+- [ ] Weitere Bücher in `daten/buecher.json` ergänzen (Format: siehe die vorhandenen Einträge).
 - [ ] **PDFs zum Ausdrucken** erstellen und in `daten/ausdrucken.json` eintragen.
 - [ ] Ein Vorschaubild für das Teilen in sozialen Netzen (`og:image`, 1200×630 px) gestalten.
 
