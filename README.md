@@ -5,6 +5,7 @@ ohne Tracking, ohne Anmeldung.
 
 - **Wörtchen**: Errate ein deutsches Wort mit 5 Buchstaben in 6 Versuchen.
 - **Wortgruppen**: Sortiere 16 Wörter in 4 Gruppen à 4.
+- **Sudoku**: jeden Tag drei neue Sudokus (Leicht, Mittel, Schwer), auch zum Ausdrucken.
 - **Rätsel zum Ausdrucken**: Großdruck, Wortsuche und Sudoku als PDF.
 - **Buch-Hinweise**: dezente Hinweise auf deine Rätselbücher (Amazon KDP).
 
@@ -38,7 +39,7 @@ So prüfst du jedes Rätsel, bevor du es freigibst.
 
 | Befehl | Was passiert |
 |---|---|
-| `npm test` | Unit-Tests (Bewertung inkl. doppelter Buchstaben, Datum/Zeitzone, Statistik, Wortgruppen, Wortlisten, Teilen) |
+| `npm test` | Unit-Tests (Bewertung inkl. doppelter Buchstaben, Datum/Zeitzone, Statistik, Wortgruppen, Wortlisten, Sudoku-Generator, Teilen) |
 | `npm run pruefen` | Prüft alle Wortgruppen-Rätsel in `daten/wortgruppen/` |
 | `npm run build` | Prüft die Rätsel und baut die fertige Website nach `dist/` |
 | `npm run preview` | Zeigt den fertigen Build lokal an, also so wie online |
@@ -100,6 +101,22 @@ Deshalb stehen auch diese Listen unter CC BY-SA 4.0. Die Namensnennung steht auf
 
 Neue Kandidaten erzeugst du mit `skripte/wortlisten/kandidaten.py`. Wie das geht, steht in der Datei selbst.
 
+## 4b. Sudoku
+
+Die Sudokus werden **automatisch aus dem Datum berechnet** (`src/lib/sudoku/generator.ts`). Du musst nichts
+pflegen. Jedes Rätsel hat genau eine Lösung und ist ohne Raten lösbar:
+
+| Stufe | Vorgaben | Nötige Techniken |
+|---|---|---|
+| Leicht | 37–38 | nur „einzige Möglichkeit“ |
+| Mittel | 29–31 | nur „einzige Möglichkeit“, aber versteckter |
+| Schwer | 24–26 | zusätzlich Paare bzw. Block-Zeilen-Ausschluss |
+
+- Mit `?datum=JJJJ-MM-TT&stufe=schwer` siehst du in der Entwicklung jeden Tag an.
+- Der Knopf „Drucken“ erzeugt ein DIN-A4-Blatt nur mit den Vorgaben.
+- **Achtung:** Eine Änderung am Generator ändert auch alle vergangenen Sudokus im Archiv. Ein Test
+  (`feste Beispielrätsel bleiben unverändert`) schlägt dann Alarm. Bewusst ändern geht mit `npx vitest run -u`.
+
 ## 5. Bücher eintragen (`daten/buecher.json`)
 
 ```json
@@ -118,7 +135,7 @@ Neue Kandidaten erzeugst du mit `skripte/wortlisten/kandidaten.py`. Wie das geht
 
 - Lege das Cover als Datei in `public/buecher/` ab, am besten als WebP, etwa 300 px breit. Bitte **nicht** von Amazon verlinken:
   Das wäre eine Verbindung zu einem Drittanbieter.
-- `zeigeBei` steuert, unter welchen Seiten das Buch erscheint. Pro Seite werden höchstens 2 Bücher gezeigt.
+- `zeigeBei` steuert, unter welchen Seiten das Buch erscheint (`woertchen`, `wortgruppen`, `sudoku`, `ausdrucken`, `start`). Pro Seite werden höchstens 2 Bücher gezeigt.
 - Ist `affiliate: true` gesetzt, erscheint automatisch „Werbung / Affiliate-Link“, und der Link bekommt `rel="sponsored"`.
 - Mit `"aktiv": false` blendest du ein Buch aus.
 - Die Texte bleiben bitte neutral, ohne „Kauf jetzt!“. Auch Kinder lesen mit, und direkte Kaufaufforderungen an Kinder sind unzulässig (UWG).

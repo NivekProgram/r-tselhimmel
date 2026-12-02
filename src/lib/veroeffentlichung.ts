@@ -25,9 +25,11 @@ export function archivWortgruppen() {
   return veroeffentlichteWortgruppen().filter((r) => IST_DEV || r.datum < heute);
 }
 
-/** Wörtchen-Archivtage: vom Start bis gestern. In der Entwicklung zusätzlich die ersten 14 Tage. */
+/** Archivtage für Wörtchen und Sudoku: vom Start bis gestern. In der Entwicklung zusätzlich die ersten 14 Tage. */
 export function archivWoertchenDaten(): string[] {
   const gestern = verschiebeDatum(bauDatum(), -1);
   const bis = IST_DEV && gestern < verschiebeDatum(STARTDATUM, 13) ? verschiebeDatum(STARTDATUM, 13) : gestern;
   return bis < STARTDATUM ? [] : datumsBereich(STARTDATUM, bis);
 }
+
+export const archivSudokuDaten = archivWoertchenDaten;

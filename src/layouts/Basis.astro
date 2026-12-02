@@ -75,6 +75,7 @@ const jahr = new Date().getFullYear();
       <nav class="huelle-weit haupt-nav" aria-label="Hauptnavigation">
         <a href="/woertchen/" aria-current={aktiv('/woertchen')}>Wörtchen</a>
         <a href="/wortgruppen/" aria-current={aktiv('/wortgruppen')}>Wortgruppen</a>
+        <a href="/sudoku/" aria-current={aktiv('/sudoku')}>Sudoku</a>
         <a href="/ausdrucken/" aria-current={aktiv('/ausdrucken')}>Ausdrucken</a>
       </nav>
     </header>
@@ -179,6 +180,18 @@ const jahr = new Date().getFullYear();
     min-height: 44px;
     display: inline-flex;
     align-items: center;
+  }
+  @media (max-width: 30rem) {
+    .haupt-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.3rem;
+      margin-left: 0;
+    }
+    .haupt-nav a {
+      justify-content: center;
+      background: var(--grund-sanft);
+    }
   }
   .haupt-nav a:hover {
     background: var(--grund-sanft);

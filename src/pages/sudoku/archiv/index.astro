@@ -1,0 +1,22 @@
+---
+import Basis from '../../../layouts/Basis.astro';
+import ArchivListe from '../../../components/ArchivListe.astro';
+import Brotkrumen from '../../../components/Brotkrumen.astro';
+import { archivSudokuDaten } from '../../../lib/veroeffentlichung';
+import { brotkrumen } from '../../../lib/seo';
+
+const site = Astro.site!;
+---
+<Basis
+  titel="Sudoku-Archiv – alle bisherigen Tages-Sudokus"
+  beschreibung="Alle bisherigen Tages-Sudokus zum Nachspielen oder Ausdrucken – jeweils in Leicht, Mittel und Schwer."
+  schema={[brotkrumen(site, [{ name: 'Sudoku', pfad: '/sudoku/' }, { name: 'Archiv', pfad: '/sudoku/archiv/' }])]}
+>
+  <div class="huelle">
+    <Brotkrumen schritte={[{ name: 'Sudoku', pfad: '/sudoku/' }, { name: 'Archiv' }]} />
+    <h1 class="titel">Sudoku-Archiv</h1>
+    <p>Hier findest du alle vergangenen Tages-Sudokus. Archiv-Rätsel zählen nicht für deine Statistik und Serie.</p>
+    <ArchivListe spiel="sudoku" daten={archivSudokuDaten()} />
+  </div>
+</Basis>
+<style>.titel { margin-top: 1rem; }</style>

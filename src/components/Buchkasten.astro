@@ -7,7 +7,7 @@ import { ladeBuecher } from '../lib/daten';
 import { AMAZON_HINWEIS } from '../config';
 
 interface Props {
-  kontext: 'woertchen' | 'wortgruppen' | 'ausdrucken' | 'start';
+  kontext: 'woertchen' | 'wortgruppen' | 'sudoku' | 'ausdrucken' | 'start';
   max?: number;
 }
 const { kontext, max = 2 } = Astro.props;

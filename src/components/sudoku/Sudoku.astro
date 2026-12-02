@@ -1,0 +1,454 @@
+---
+import '../../styles/spiele.css';
+import Icon from '../Icon.astro';
+import { datumLesbar, nummerFuerDatum } from '../../lib/tag';
+import { STUFEN, STUFEN_NAME } from '../../lib/sudoku/generator';
+
+interface Props {
+  datum?: string;
+}
+const { datum } = Astro.props;
+const modus = datum ? 'archiv' : 'heute';
+const teilenUrl = new URL('/sudoku/', Astro.site).href;
+const host = new URL(Astro.site!).host.replace(/^www\./, '');
+---
+<section
+  class="sudoku"
+  data-sudoku
+  data-modus={modus}
+  data-datum={datum}
+  data-url={teilenUrl}
+  data-dev={import.meta.env.DEV ? 'ja' : undefined}
+>
+  <div class="spiel-kopf">
+    <div>
+      <h1>{datum ? `Sudoku vom ${datumLesbar(datum)}` : 'Sudoku'}</h1>
+      <p class="unterzeile" data-unterzeile>
+        {datum ? `Rätsel Nr. ${nummerFuerDatum(datum)} · aus dem Archiv` : 'Drei neue Sudokus jeden Tag'}
+      </p>
+    </div>
+    <div class="spiel-knoepfe">
+      <button class="symbolknopf" type="button" data-dialog-oeffnen="sudoku-anleitung" aria-label="Anleitung"><Icon name="hilfe" /></button>
+      <button class="symbolknopf" type="button" data-statistik-oeffnen aria-label="Statistik"><Icon name="statistik" /></button>
+    </div>
+  </div>
+
+  <p class="hinweisband" data-hinweis hidden></p>
+
+  <div class="stufen" role="tablist" aria-label="Schwierigkeit">
+    {STUFEN.map((s, i) => (
+      <button type="button" role="tab" class="stufe" data-stufe={s} aria-selected={i === 0 ? 'true' : 'false'} aria-controls="sudoku-feld">
+        <span>{STUFEN_NAME[s]}</span>
+        <span class="sterne" aria-hidden="true">{'★'.repeat(i + 1)}</span>
+        <span class="haken" data-haken aria-hidden="true"></span>
+        <span class="nur-screenreader" data-haken-text></span>
+      </button>
+    ))}
+  </div>
+
+  <div class="zeitzeile">
+    <span class="uhr" data-uhr-bereich><span aria-hidden="true">⏱</span> <span data-uhr aria-label="Spielzeit">0:00</span></span>
+    <span class="leise" data-vorgaben></span>
+  </div>
+
+  <div class="druck-kopf" aria-hidden="true">
+    <strong>Rätselhimmel · Sudoku</strong> · <span data-druck-titel></span>
+  </div>
+
+  <div class="feld" id="sudoku-feld" role="grid" aria-label="Sudoku-Feld, 9 mal 9" data-feld>
+    {Array.from({ length: 9 }, (_, z) => (
+      <div class="feld-zeile" role="row">
+        {Array.from({ length: 9 }, (_, s) => (
+          <div class="zelle" role="gridcell" tabindex={z === 0 && s === 0 ? 0 : -1} data-i={z * 9 + s} data-z={z} data-s={s}>
+            <span class="wert"></span>
+            <span class="notizen" aria-hidden="true">{Array.from({ length: 9 }, () => <span></span>)}</span>
+          </div>
+        ))}
+      </div>
+    ))}
+  </div>
+  <p class="nur-screenreader" aria-live="polite" data-ansage></p>
+
+  <div class="steuerung" data-steuerung>
+    <div class="ziffern" aria-label="Zahlen eingeben">
+      {Array.from({ length: 9 }, (_, i) => (
+        <button type="button" class="ziffer" data-ziffer={i + 1} aria-label={`Zahl ${i + 1}`}>
+          {i + 1}<span class="rest" data-rest></span>
+        </button>
+      ))}
+    </div>
+    <div class="werkzeuge">
+      <button type="button" class="werkzeug" data-notizen aria-pressed="false"><span aria-hidden="true">✎</span> Notizen</button>
+      <button type="button" class="werkzeug" data-loeschen><span aria-hidden="true">⌫</span> Löschen</button>
+      <button type="button" class="werkzeug" data-rueckgaengig><span aria-hidden="true">↶</span> Zurück</button>
+    </div>
+  </div>
+
+  <div class="optionen">
+    <label class="schalter"><input type="checkbox" data-option="fehlerZeigen" /> <span>Fehler sofort zeigen</span></label>
+    <label class="schalter"><input type="checkbox" data-option="zeitZeigen" /> <span>Zeit anzeigen</span></label>
+    <button type="button" class="knopf knopf-zweit drucken" data-drucken><Icon name="drucker" /> Drucken</button>
+  </div>
+
+  <div class="ergebnis" data-ergebnis hidden>
+    <h2 data-ergebnis-titel></h2>
+    <p data-ergebnis-text></p>
+    <div class="ergebnis-knoepfe">
+      <button class="knopf" type="button" data-teilen><Icon name="teilen" /> Ergebnis teilen</button>
+      <button class="knopf knopf-zweit" type="button" data-statistik-oeffnen><Icon name="statistik" /> Statistik</button>
+    </div>
+    <p class="countdown-zeile" data-naechste-stufe></p>
+    <div class="weiter-links">
+      <a href="/woertchen/">Wörtchen spielen</a>
+      <a href="/sudoku/archiv/">Archiv</a>
+    </div>
+  </div>
+
+  <div class="druck-fuss" aria-hidden="true">Mehr Rätsel jeden Tag auf {host}</div>
+
+  <dialog class="dialog" id="sudoku-anleitung" aria-labelledby="sudoku-anleitung-titel">
+    <div class="dialog-kopf">
+      <h2 id="sudoku-anleitung-titel">So spielst du Sudoku</h2>
+      <button class="symbolknopf" type="button" data-dialog-schliessen aria-label="Schließen"><Icon name="schliessen" /></button>
+    </div>
+    <div class="dialog-inhalt anleitung">
+      <p>Fülle alle leeren Felder mit den Zahlen <strong>1 bis 9</strong>, sodass jede Zahl</p>
+      <ul>
+        <li>in jeder <strong>Zeile</strong>,</li>
+        <li>in jeder <strong>Spalte</strong> und</li>
+        <li>in jedem <strong>3×3-Block</strong></li>
+      </ul>
+      <p>genau einmal vorkommt. Jedes Sudoku hat genau eine Lösung – raten musst du nie.</p>
+      <ul>
+        <li>Tippe ein Feld an und dann eine Zahl.</li>
+        <li><strong>Notizen</strong>: Damit schreibst du kleine Merk-Zahlen in ein Feld.</li>
+        <li>Am Computer: Pfeiltasten zum Bewegen, Ziffern zum Eintragen, <kbd>N</kbd> für Notizen, <kbd>Entf</kbd> zum Löschen.</li>
+        <li>Jeden Tag gibt es drei neue Sudokus: Leicht, Mittel und Schwer.</li>
+        <li>Mit <strong>Drucken</strong> bekommst du das Sudoku als Blatt für den Stift.</li>
+      </ul>
+      <button class="knopf" type="button" data-dialog-schliessen>Los geht's!</button>
+    </div>
+  </dialog>
+
+  <dialog class="dialog" id="sudoku-statistik" aria-labelledby="sudoku-statistik-titel">
+    <div class="dialog-kopf">
+      <h2 id="sudoku-statistik-titel">Deine Statistik</h2>
+      <button class="symbolknopf" type="button" data-dialog-schliessen aria-label="Schließen"><Icon name="schliessen" /></button>
+    </div>
+    <div class="dialog-inhalt" data-statistik-inhalt></div>
+  </dialog>
+</section>
+
+<script>
+  import { starteSudoku } from '../../scripts/sudoku';
+  starteSudoku();
+</script>
+
+<style is:global>
+  .stufen {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.4rem;
+    margin-bottom: 0.75rem;
+  }
+  .stufe {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 52px;
+    padding: 0.35rem;
+    border: 1.5px solid var(--linie-stark);
+    border-radius: var(--radius-klein);
+    background: var(--flaeche);
+    color: var(--text);
+    font: inherit;
+    font-weight: 700;
+    line-height: 1.2;
+    cursor: pointer;
+  }
+  .stufe[aria-selected='true'] {
+    background: var(--himmel);
+    border-color: var(--akzent);
+  }
+  .stufe .sterne {
+    font-size: 0.75em;
+    color: #d9a520;
+    letter-spacing: 0.1em;
+  }
+  .stufe .haken {
+    position: absolute;
+    top: 0.15rem;
+    right: 0.4rem;
+    color: var(--richtig-rand);
+    font-weight: 800;
+  }
+  .zeitzeile {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 1.8rem;
+    margin-bottom: 0.4rem;
+    font-size: 0.95em;
+  }
+  .uhr {
+    font-family: var(--schrift-titel);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .uhr[hidden] {
+    display: inline-block;
+    visibility: hidden;
+  }
+
+  .feld {
+    --dick: 2.5px;
+    width: min(100%, 30rem);
+    margin: 0 auto;
+    display: grid;
+    border: var(--dick) solid var(--text);
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--flaeche);
+    user-select: none;
+    touch-action: manipulation;
+  }
+  .feld-zeile {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+  }
+  .zelle {
+    position: relative;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid var(--linie-stark);
+    border-bottom: 1px solid var(--linie-stark);
+    font-family: var(--schrift-titel);
+    font-weight: 800;
+    font-size: clamp(1.15rem, 6vw, 1.75rem);
+    color: var(--akzent);
+    cursor: pointer;
+    outline: none;
+  }
+  .zelle[data-s='8'] { border-right: 0; }
+  .zelle[data-z='8'] { border-bottom: 0; }
+  .zelle[data-s='2'],
+  .zelle[data-s='5'] { border-right: var(--dick) solid var(--text); }
+  .zelle[data-z='2'],
+  .zelle[data-z='5'] { border-bottom: var(--dick) solid var(--text); }
+  .zelle.vorgabe {
+    color: var(--text);
+    cursor: default;
+  }
+  .zelle.bereich { background: var(--grund-sanft); }
+  .zelle.gleich { background: var(--lavendel); }
+  .zelle.gewaehlt { background: var(--himmel-tief); }
+  .zelle:focus-visible {
+    box-shadow: inset 0 0 0 3px var(--fokus);
+  }
+  .zelle.fehler {
+    color: var(--fehler);
+    background: var(--pfirsich);
+  }
+  .zelle.fehler .wert {
+    text-decoration: underline wavy;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.12em;
+  }
+  .zelle.geloest-animation {
+    animation: zelle-geloest 0.5s ease both;
+  }
+  @keyframes zelle-geloest {
+    50% { background: var(--richtig); }
+  }
+  .notizen {
+    position: absolute;
+    inset: 1px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    font-family: var(--schrift-text);
+    font-weight: 700;
+    font-size: clamp(0.5rem, 2.3vw, 0.72rem);
+    line-height: 1;
+    color: var(--text-leise);
+    pointer-events: none;
+  }
+  .notizen span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .zelle:not(.hat-notizen) .notizen { display: none; }
+
+  .steuerung {
+    max-width: 30rem;
+    margin: 1rem auto 0;
+  }
+  .ziffern {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    gap: 0.3rem;
+  }
+  .ziffer {
+    position: relative;
+    height: 3.6rem;
+    padding: 0;
+    border: 1.5px solid var(--linie);
+    border-radius: 8px;
+    background: var(--grund-sanft);
+    color: var(--text);
+    font-family: var(--schrift-titel);
+    font-weight: 800;
+    font-size: clamp(1.2rem, 5.5vw, 1.6rem);
+    cursor: pointer;
+  }
+  .ziffer[disabled] {
+    opacity: 0.35;
+    cursor: default;
+  }
+  .ziffer .rest {
+    position: absolute;
+    right: 3px;
+    bottom: 1px;
+    font-size: 0.55rem;
+    font-family: var(--schrift-text);
+    color: var(--text-leise);
+  }
+  .steuerung.notizmodus .ziffer {
+    background: var(--butter);
+    font-size: clamp(0.95rem, 4vw, 1.15rem);
+  }
+  .werkzeuge {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.4rem;
+    margin-top: 0.5rem;
+  }
+  .werkzeug {
+    min-height: 48px;
+    border: 1.5px solid var(--linie-stark);
+    border-radius: var(--radius-klein);
+    background: var(--flaeche);
+    color: var(--text);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .werkzeug[aria-pressed='true'] {
+    background: var(--butter);
+    border-color: var(--vorhanden-rand);
+  }
+  .optionen {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem 1.25rem;
+    margin-top: 1rem;
+  }
+  .optionen .schalter {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    cursor: pointer;
+  }
+  .optionen .schalter input {
+    width: 1.3rem;
+    height: 1.3rem;
+    accent-color: var(--akzent);
+  }
+  .druck-kopf,
+  .druck-fuss {
+    display: none;
+  }
+  .stat-tabelle {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+    margin-bottom: 0.5rem;
+  }
+  .stat-tabelle th,
+  .stat-tabelle td {
+    padding: 0.5rem 0.25rem;
+    border-bottom: 1px solid var(--linie);
+  }
+  .stat-tabelle thead th {
+    font-size: 0.85em;
+    color: var(--text-leise);
+  }
+  .stat-tabelle tbody th {
+    text-align: left;
+  }
+
+  /* ---------- Drucken: nur das Rätsel, groß und schwarz-weiß ---------- */
+  @media print {
+    @page {
+      size: A4 portrait;
+      margin: 18mm;
+    }
+    body {
+      background: #fff !important;
+      color: #000 !important;
+    }
+    .kopf,
+    .fuss,
+    .zum-inhalt,
+    .brotkrumen,
+    .spiel-kopf,
+    .hinweisband,
+    .stufen,
+    .zeitzeile,
+    .steuerung,
+    .optionen,
+    .ergebnis,
+    .info,
+    .buchkasten,
+    .blaettern,
+    .meldung,
+    dialog {
+      display: none !important;
+    }
+    .druck-kopf,
+    .druck-fuss {
+      display: block;
+      text-align: center;
+      color: #000;
+      font-size: 14pt;
+    }
+    .druck-kopf {
+      margin: 0 auto 8mm;
+      width: 160mm;
+      font-size: 16pt;
+    }
+    .druck-fuss {
+      margin-top: 8mm;
+      font-size: 11pt;
+    }
+    .feld {
+      width: 160mm;
+      border-color: #000;
+      border-width: 3px;
+      --dick: 3px;
+      background: #fff;
+    }
+    .zelle {
+      background: #fff !important;
+      color: #000 !important;
+      border-color: #555;
+      font-size: 24pt;
+    }
+    .zelle[data-s='2'],
+    .zelle[data-s='5'],
+    .zelle[data-z='2'],
+    .zelle[data-z='5'] {
+      border-color: #000;
+    }
+    .zelle:not(.vorgabe) .wert,
+    .notizen {
+      visibility: hidden;
+    }
+  }
+</style>

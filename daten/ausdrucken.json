@@ -30,6 +30,8 @@
       "titel": "Sudoku",
       "kurz": "Zahlenrätsel von leicht bis knifflig",
       "beschreibung": "Klassische 9×9-Sudokus zum Ausdrucken – jeweils mit Lösung auf der zweiten Seite.",
+      "tipp": "Jeden Tag drei neue Sudokus: Beim Tages-Sudoku findest du einen Knopf „Drucken“ – das ergibt ein sauberes DIN-A4-Blatt.",
+      "tippLink": "/sudoku/",
       "farbe": "lavendel",
       "raetsel": [
         { "titel": "Sudoku leicht", "schwierigkeit": "leicht" },

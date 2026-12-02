@@ -1,0 +1,43 @@
+---
+import Basis from '../../layouts/Basis.astro';
+import Sudoku from '../../components/sudoku/Sudoku.astro';
+import Buchkasten from '../../components/Buchkasten.astro';
+import { spielSchema, brotkrumen } from '../../lib/seo';
+
+const beschreibung =
+  'Sudoku online: Jeden Tag drei neue Sudokus in Leicht, Mittel und Schwer – kostenlos, ohne Anmeldung, mit Notizen, großer Schrift und Druckfunktion.';
+const site = Astro.site!;
+---
+<Basis
+  titel="Sudoku – täglich drei neue Rätsel"
+  beschreibung={beschreibung}
+  schema={[spielSchema(site, '/sudoku/', 'Sudoku', beschreibung), brotkrumen(site, [{ name: 'Sudoku', pfad: '/sudoku/' }])]}
+>
+  <div class="huelle">
+    <Sudoku />
+
+    <section class="info">
+      <h2>Tägliches Sudoku auf Rätselhimmel</h2>
+      <p>
+        Jeden Tag gibt es drei neue Sudokus: <strong>Leicht</strong> für den entspannten Einstieg,
+        <strong>Mittel</strong> für Geübte und <strong>Schwer</strong> für alle, die gern knobeln. Jedes Rätsel
+        hat genau eine Lösung und lässt sich ohne Raten lösen.
+      </p>
+      <p>
+        Lieber mit Stift? Mit dem Knopf „Drucken“ bekommst du das Sudoku als klares DIN-A4-Blatt. Verpasste
+        Tage findest du im <a href="/sudoku/archiv/">Sudoku-Archiv</a>.
+      </p>
+    </section>
+
+    <Buchkasten kontext="sudoku" />
+  </div>
+</Basis>
+
+<style>
+  .info {
+    margin-top: 2.5rem;
+  }
+  .info h2 {
+    font-size: 1.15em;
+  }
+</style>

@@ -1,5 +1,5 @@
 {
-  "_hinweis": "Hier trägst du deine Bücher ein. Cover-Bilder legst du in public/buecher/ ab (am besten .webp, ca. 300 px breit). 'zeigeBei' steuert, wo das Buch erscheint: woertchen, wortgruppen, ausdrucken, start. 'affiliate': true blendet 'Werbung / Affiliate-Link' ein. Mit 'aktiv': false blendest du ein Buch aus.",
+  "_hinweis": "Hier trägst du deine Bücher ein. Cover-Bilder legst du in public/buecher/ ab (am besten .webp, ca. 300 px breit). 'zeigeBei' steuert, wo das Buch erscheint: woertchen, wortgruppen, sudoku, ausdrucken, start. 'affiliate': true blendet 'Werbung / Affiliate-Link' ein. Mit 'aktiv': false blendest du ein Buch aus.",
   "buecher": [
     {
       "id": "beispiel-grossdruck",
@@ -21,7 +21,7 @@
       "coverAlt": "Platzhalter-Cover",
       "link": "https://www.amazon.de/dp/DEINE-ASIN?tag=DEIN-PARTNERTAG-21",
       "affiliate": true,
-      "zeigeBei": ["wortgruppen", "ausdrucken", "start"]
+      "zeigeBei": ["wortgruppen", "sudoku", "ausdrucken", "start"]
     }
   ]
 }

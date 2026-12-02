@@ -39,6 +39,7 @@
   --fehlt: #e6eaf0;
   --fehlt-rand: #c4ccd8;
   --fehlt-text: #56617a;
+  --fehler: #b3261e;
 
   --gruppe-1: #fff0b3;
   --gruppe-2: #c9efdc;
@@ -83,6 +84,7 @@
     --fehlt: #2a3550;
     --fehlt-rand: #3c4a6c;
     --fehlt-text: #b3bdd2;
+  --fehler: #ffaba3;
     --gruppe-1: #6b5d24;
     --gruppe-2: #2c6550;
     --gruppe-3: #2b4e7c;
@@ -115,6 +117,7 @@
   --fehlt: #2a3550;
   --fehlt-rand: #3c4a6c;
   --fehlt-text: #b3bdd2;
+  --fehler: #ffaba3;
   --gruppe-1: #6b5d24;
   --gruppe-2: #2c6550;
   --gruppe-3: #2b4e7c;
@@ -139,6 +142,7 @@
   --fehlt: #ffffff;
   --fehlt-rand: #000000;
   --fehlt-text: #000000;
+  --fehler: #a00000;
 }
 
 /* Hoher Kontrast (dunkel) */
@@ -160,6 +164,7 @@
   --fehlt: #000000;
   --fehlt-rand: #ffffff;
   --fehlt-text: #ffffff;
+  --fehler: #ff8a80;
 }
 @media (prefers-color-scheme: dark) {
   :root[data-kontrast='hoch']:not([data-theme='hell']) {
@@ -180,6 +185,7 @@
     --fehlt: #000000;
     --fehlt-rand: #ffffff;
     --fehlt-text: #ffffff;
+    --fehler: #ff8a80;
   }
 }
 
@@ -336,6 +342,11 @@ img {
 }
 .knopf:active {
   transform: translateY(0);
+}
+.knopf svg {
+  width: 1.2em;
+  height: 1.2em;
+  flex-shrink: 0;
 }
 .knopf[disabled] {
   opacity: 0.45;

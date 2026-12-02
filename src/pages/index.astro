@@ -46,6 +46,18 @@ const site = Astro.site!;
         </a>
       </li>
       <li>
+        <a class="spielkarte pastell-butter" href="/sudoku/">
+          <span class="vorschau vorschau-sudoku" aria-hidden="true">
+            {['5','','3','','7','','6','',''].map((z) => <span>{z}</span>)}
+          </span>
+          <span class="karten-text">
+            <span class="karten-titel">Sudoku</span>
+            <span>Jeden Tag drei neue Sudokus: Leicht, Mittel und Schwer – auch zum Ausdrucken.</span>
+            <span class="los">Jetzt spielen <Icon name="pfeil" /></span>
+          </span>
+        </a>
+      </li>
+      <li>
         <a class="spielkarte pastell-pfirsich" href="/ausdrucken/">
           <span class="vorschau vorschau-druck" aria-hidden="true"><Icon name="drucker" /></span>
           <span class="karten-text">
@@ -179,6 +191,26 @@ const site = Astro.site!;
   .vorschau-gruppen [data-g='1'] {
     background: var(--gruppe-1);
     border-color: transparent;
+  }
+  .vorschau-sudoku {
+    display: grid;
+    grid-template-columns: repeat(3, 1.5rem);
+    border: 2px solid var(--text);
+    border-radius: 4px;
+    width: max-content;
+    gap: 0;
+  }
+  .vorschau-sudoku span {
+    height: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--schrift-titel);
+    font-weight: 800;
+    font-size: 0.85rem;
+    background: var(--flaeche);
+    border-right: 1px solid var(--linie-stark);
+    border-bottom: 1px solid var(--linie-stark);
   }
   .vorschau-druck {
     height: 2.4rem;

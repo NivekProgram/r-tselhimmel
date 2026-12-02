@@ -91,6 +91,8 @@ export interface DruckKategorie {
   kurz: string;
   beschreibung: string;
   farbe: 'himmel' | 'lavendel' | 'mint' | 'pfirsich' | 'butter';
+  tipp?: string;
+  tippLink?: string;
   raetsel: DruckRaetsel[];
 }
 

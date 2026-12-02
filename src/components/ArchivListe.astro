@@ -2,7 +2,7 @@
 import { datumLesbar, nummerFuerDatum } from '../lib/tag';
 
 interface Props {
-  spiel: 'woertchen' | 'wortgruppen';
+  spiel: 'woertchen' | 'wortgruppen' | 'sudoku';
   daten: string[];
 }
 const { spiel, daten } = Astro.props;
@@ -43,6 +43,16 @@ for (const d of neuesteZuerst) {
   document.querySelectorAll<HTMLElement>('[data-archiv]').forEach((liste) => {
     const spiel = liste.dataset.archiv;
     liste.querySelectorAll<HTMLAnchorElement>('[data-archiv-datum]').forEach((a) => {
+      if (spiel === 'sudoku') {
+        const geloest = ['leicht', 'mittel', 'schwer'].filter(
+          (st) => lesen<{ fertig?: boolean } | null>(`sudoku:spiel:${a.dataset.archivDatum}:${st}`, null)?.fertig,
+        ).length;
+        if (geloest === 0) return;
+        a.querySelector('[data-status]')!.textContent = `✓ ${geloest}/3`;
+        a.querySelector('[data-status-text]')!.textContent = ` – ${geloest} von 3 Stufen gelöst`;
+        a.dataset.geloest = 'ja';
+        return;
+      }
       const s = lesen<{ fertig?: boolean; gewonnen?: boolean } | null>(`${spiel}:spiel:${a.dataset.archivDatum}`, null);
       if (!s?.fertig) return;
       a.querySelector('[data-status]')!.textContent = s.gewonnen ? '✓ gelöst' : '✕ nicht gelöst';

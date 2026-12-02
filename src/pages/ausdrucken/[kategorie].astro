@@ -22,6 +22,11 @@ const site = Astro.site!;
     <Brotkrumen schritte={[{ name: 'Rätsel zum Ausdrucken', pfad: '/ausdrucken/' }, { name: k.titel }]} />
     <h1 class="titel">{k.titel}</h1>
     <p class="einleitung">{k.beschreibung}</p>
+    {k.tipp && (
+      <p class="tipp-kasten pastell-butter">
+        {k.tipp} {k.tippLink && <a href={k.tippLink}>Zum Tages-Sudoku</a>}
+      </p>
+    )}
     <ul class="liste">
       {k.raetsel.map((r) => (
         <li class={`blatt ${r.pdf ? '' : 'platzhalter'}`}>
@@ -84,5 +89,6 @@ const site = Astro.site!;
   }
   .blatt .knopf { margin-top: 0.4rem; }
   .tipp { margin-top: 1.5rem; }
+  .tipp-kasten { padding: 0.9rem 1.1rem; border-radius: var(--radius-klein); max-width: 42rem; }
   .buecher { padding-inline: 0; margin-inline: 0; }
 </style>

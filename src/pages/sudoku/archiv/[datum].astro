@@ -1,0 +1,51 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Basis from '../../../layouts/Basis.astro';
+import Sudoku from '../../../components/sudoku/Sudoku.astro';
+import Buchkasten from '../../../components/Buchkasten.astro';
+import Brotkrumen from '../../../components/Brotkrumen.astro';
+import { archivSudokuDaten } from '../../../lib/veroeffentlichung';
+import { datumLesbar, nummerFuerDatum } from '../../../lib/tag';
+import { brotkrumen } from '../../../lib/seo';
+
+export const getStaticPaths = (() => {
+  const daten = archivSudokuDaten();
+  return daten.map((datum, i) => ({
+    params: { datum },
+    props: { vorher: daten[i - 1], nachher: daten[i + 1] },
+  }));
+}) satisfies GetStaticPaths;
+
+const { datum } = Astro.params as { datum: string };
+const { vorher, nachher } = Astro.props;
+const lesbar = datumLesbar(datum);
+const site = Astro.site!;
+---
+<Basis
+  titel={`Sudoku vom ${lesbar} (Nr. ${nummerFuerDatum(datum)})`}
+  beschreibung={`Die Sudokus vom ${lesbar} in Leicht, Mittel und Schwer – online spielen oder ausdrucken.`}
+  schema={[brotkrumen(site, [
+    { name: 'Sudoku', pfad: '/sudoku/' },
+    { name: 'Archiv', pfad: '/sudoku/archiv/' },
+    { name: lesbar, pfad: `/sudoku/archiv/${datum}/` },
+  ])]}
+>
+  <div class="huelle">
+    <Brotkrumen schritte={[{ name: 'Sudoku', pfad: '/sudoku/' }, { name: 'Archiv', pfad: '/sudoku/archiv/' }, { name: lesbar }]} />
+    <Sudoku datum={datum} />
+    <nav class="blaettern" aria-label="Weitere Archiv-Rätsel">
+      {vorher ? <a href={`/sudoku/archiv/${vorher}/`}>← {datumLesbar(vorher)}</a> : <span></span>}
+      {nachher ? <a href={`/sudoku/archiv/${nachher}/`}>{datumLesbar(nachher)} →</a> : <a href="/sudoku/">Heutige Sudokus →</a>}
+    </nav>
+    <Buchkasten kontext="sudoku" />
+  </div>
+</Basis>
+<style>
+  .blaettern {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    font-weight: 700;
+  }
+</style>

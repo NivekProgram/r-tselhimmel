@@ -38,3 +38,17 @@ export function wortgruppenTeilen(
   const raster = versuche.map((z) => z.map((s) => SCHWIERIGKEIT_EMOJI[s]).join('')).join('\n');
   return `${kopf}\n\n${raster}\n\n${url}`;
 }
+
+const STUFEN_STERNE = { leicht: '⭐', mittel: '⭐⭐', schwer: '⭐⭐⭐' } as const;
+const STUFEN_TEXT = { leicht: 'Leicht', mittel: 'Mittel', schwer: 'Schwer' } as const;
+
+export function sudokuTeilen(
+  nummer: number,
+  stufe: 'leicht' | 'mittel' | 'schwer',
+  zeit: string | null,
+  url: string,
+): string {
+  const kopf = `Rätselhimmel · Sudoku Nr. ${nummer} · ${STUFEN_TEXT[stufe]} ${STUFEN_STERNE[stufe]}`;
+  const zeile = zeit ? `✅ Gelöst in ${zeit}` : '✅ Gelöst';
+  return `${kopf}\n${zeile}\n\n${url}`;
+}

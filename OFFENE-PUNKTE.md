@@ -24,6 +24,7 @@
 ## Ideen für später
 
 - Kinder-Modus (z. B. Wörtchen mit 4 Buchstaben, eigene leichte Wortliste)
-- Weitere Spiele (Online-Sudoku, Wortsuche im Browser)
+- Weitere Spiele (z. B. Wortsuche im Browser)
+- Sudoku „Sehr leicht“ (4×4 oder 6×6) für Kinder
 - Newsletter oder RSS-Feed für neue Rätsel bzw. Bücher (Datenschutz beachten)
 - Spielstand auf ein anderes Gerät übertragen (Export/Import als Code)
