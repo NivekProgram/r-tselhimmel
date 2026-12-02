@@ -182,7 +182,7 @@ export function initDatenschutzEinstellungen(): void {
 /* ---------- Pop-up nach Abschluss eines Rätsels ---------- */
 
 export function zeigeAbschluss(o: {
-  spiel: 'woertchen' | 'wortgruppen' | 'sudoku';
+  spiel: 'woertchen' | 'wortgruppen' | 'sudoku' | 'kreuzwortraetsel';
   symbol: string;
   titel: string;
   text: string;

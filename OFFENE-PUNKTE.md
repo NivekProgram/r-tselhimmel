@@ -21,6 +21,11 @@
 - [ ] Datenschutzerklärung Abschnitt 4 (AdSense) ausfüllen bzw. prüfen lassen.
 - [ ] In AdSense ungeeignete Werbekategorien sperren (Kinder als Zielgruppe!).
 
+## Kreuzworträtsel
+
+- [ ] Fragenliste `daten/kreuzwortraetsel/fragen.txt` (750 Einträge) durchsehen und nach und nach erweitern.
+      Je mehr Wörter, desto seltener wiederholt sich etwas.
+
 ## Inhalte
 
 - [ ] **Bücher** in `daten/buecher.json` eintragen: die vier Beispiel-Einträge ersetzen, Kategorien prüfen, Cover nach `public/buecher/` legen.

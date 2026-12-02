@@ -89,6 +89,7 @@ const jahr = new Date().getFullYear();
         <a href="/woertchen/" aria-current={aktiv('/woertchen')}>Wörtchen</a>
         <a href="/wortgruppen/" aria-current={aktiv('/wortgruppen')}>Wortgruppen</a>
         <a href="/sudoku/" aria-current={aktiv('/sudoku')}>Sudoku</a>
+        <a href="/kreuzwortraetsel/" aria-current={aktiv('/kreuzwortraetsel')}>Kreuzwort</a>
         <a href="/ausdrucken/" aria-current={aktiv('/ausdrucken')}>Ausdrucken</a>
         <a href="/buchempfehlungen/" aria-current={aktiv('/buchempfehlungen')}>Bücher</a>
       </nav>
@@ -209,7 +210,7 @@ const jahr = new Date().getFullYear();
       grid-template-columns: repeat(6, 1fr);
       gap: 0.3rem;
     }
-    /* oben 3 Spiele, unten Ausdrucken + Bücher */
+    /* zwei Reihen à drei Punkte */
     .haupt-nav a {
       grid-column: span 2;
       justify-content: center;
@@ -219,9 +220,6 @@ const jahr = new Date().getFullYear();
       font-size: 0.95em;
       line-height: 1.15;
       background: var(--grund-sanft);
-    }
-    .haupt-nav a:nth-child(n + 4) {
-      grid-column: span 3;
     }
   }
   .haupt-nav a:hover {

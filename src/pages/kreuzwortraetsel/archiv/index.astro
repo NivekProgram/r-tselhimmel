@@ -1,0 +1,22 @@
+---
+import Basis from '../../../layouts/Basis.astro';
+import ArchivListe from '../../../components/ArchivListe.astro';
+import Brotkrumen from '../../../components/Brotkrumen.astro';
+import { archivKreuzwortDaten } from '../../../lib/veroeffentlichung';
+import { brotkrumen } from '../../../lib/seo';
+
+const site = Astro.site!;
+---
+<Basis
+  titel="Kreuzworträtsel-Archiv – alle bisherigen Rätsel"
+  beschreibung="Alle bisherigen Kreuzworträtsel zum Nachspielen oder Ausdrucken."
+  schema={[brotkrumen(site, [{ name: "Kreuzworträtsel", pfad: "/kreuzwortraetsel/" }, { name: 'Archiv', pfad: '/kreuzwortraetsel/archiv/' }])]}
+>
+  <div class="huelle">
+    <Brotkrumen schritte={[{ name: "Kreuzworträtsel", pfad: "/kreuzwortraetsel/" }, { name: 'Archiv' }]} />
+    <h1 class="titel">Kreuzworträtsel-Archiv</h1>
+    <p>Hier findest du alle vergangenen Kreuzworträtsel. Archiv-Rätsel zählen nicht für deine Statistik und Serie.</p>
+    <ArchivListe spiel="kreuzwortraetsel" daten={archivKreuzwortDaten()} />
+  </div>
+</Basis>
+<style>.titel { margin-top: 1rem; }</style>

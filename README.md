@@ -6,6 +6,7 @@ ohne Tracking, ohne Anmeldung.
 - **Wörtchen**: Errate ein deutsches Wort mit 5 Buchstaben in 6 Versuchen.
 - **Wortgruppen**: Sortiere 16 Wörter in 4 Gruppen à 4.
 - **Sudoku**: jeden Tag drei neue Sudokus (Leicht, Mittel, Schwer), auch zum Ausdrucken.
+- **Kreuzworträtsel**: jeden Tag ein neues Rätsel mit rund 16 Fragen, auch zum Ausdrucken.
 - **Rätsel zum Ausdrucken**: Großdruck, Wortsuche und Sudoku als PDF.
 - **Buch-Hinweise**: dezente Hinweise auf deine Rätselbücher (Amazon KDP).
 
@@ -116,6 +117,28 @@ pflegen. Jedes Rätsel hat genau eine Lösung und ist ohne Raten lösbar:
 - Der Knopf „Drucken“ erzeugt ein DIN-A4-Blatt nur mit den Vorgaben.
 - **Achtung:** Eine Änderung am Generator ändert auch alle vergangenen Sudokus im Archiv. Ein Test
   (`feste Beispielrätsel bleiben unverändert`) schlägt dann Alarm. Bewusst ändern geht mit `npx vitest run -u`.
+
+## 4c. Kreuzworträtsel
+
+Das Rätsel des Tages baut ein Generator (`src/lib/kreuzwort/generator.ts`) aus dem Datum und der Liste
+`daten/kreuzwortraetsel/fragen.txt` zusammen, mit etwa 16 Wörtern auf höchstens 13 × 13 Feldern.
+
+**Format der Liste:** eine Zeile pro Wort.
+
+```
+APFEL | Kernobst
+KARTE | Gruß aus dem Urlaub | Plan zum Wandern
+BÄR | Großes Raubtier, das Honig liebt
+```
+
+- Mehrere Fragen trennst du mit `|`. Pro Tag wird zufällig eine davon gewählt.
+- Umlaute und ß darfst du normal schreiben. Im Gitter werden daraus AE, OE, UE und SS.
+- Erlaubt sind 3 bis 10 Buchstaben. Jedes Wort darf nur einmal vorkommen.
+- Die Frage darf das Wort nicht verraten, also etwa „Steinpilz“ als Frage zu PILZ ist nicht erlaubt.
+- `npm test` prüft all das und nennt die Zeilennummer.
+- **Hinweis:** Neue Wörter oder geänderte Fragen verändern auch vergangene Archiv-Rätsel. Das ist unproblematisch,
+  der Test „Fingerabdruck“ zeigt es nur an. Bestätigen kannst du das mit `npx vitest run -u`.
+- Mit `?datum=JJJJ-MM-TT` siehst du in der Entwicklung jeden Tag an.
 
 ## 5. Bücher eintragen (`daten/buecher.json`)
 

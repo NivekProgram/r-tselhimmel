@@ -1,0 +1,51 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Basis from '../../../layouts/Basis.astro';
+import Kreuzwort from '../../../components/kreuzwort/Kreuzwort.astro';
+import Buchkasten from '../../../components/Buchkasten.astro';
+import Brotkrumen from '../../../components/Brotkrumen.astro';
+import { archivKreuzwortDaten } from '../../../lib/veroeffentlichung';
+import { datumLesbar, nummerFuerDatum } from '../../../lib/tag';
+import { brotkrumen } from '../../../lib/seo';
+
+export const getStaticPaths = (() => {
+  const daten = archivKreuzwortDaten();
+  return daten.map((datum, i) => ({
+    params: { datum },
+    props: { vorher: daten[i - 1], nachher: daten[i + 1] },
+  }));
+}) satisfies GetStaticPaths;
+
+const { datum } = Astro.params as { datum: string };
+const { vorher, nachher } = Astro.props;
+const lesbar = datumLesbar(datum);
+const site = Astro.site!;
+---
+<Basis
+  titel={`Kreuzworträtsel vom ${lesbar} (Nr. ${nummerFuerDatum(datum)})`}
+  beschreibung={`Das Kreuzworträtsel vom ${lesbar} – online lösen oder ausdrucken.`}
+  schema={[brotkrumen(site, [
+    { name: "Kreuzworträtsel", pfad: "/kreuzwortraetsel/" },
+    { name: 'Archiv', pfad: '/kreuzwortraetsel/archiv/' },
+    { name: lesbar, pfad: `/kreuzwortraetsel/archiv/${datum}/` },
+  ])]}
+>
+  <div class="huelle">
+    <Brotkrumen schritte={[{ name: "Kreuzworträtsel", pfad: "/kreuzwortraetsel/" }, { name: 'Archiv', pfad: '/kreuzwortraetsel/archiv/' }, { name: lesbar }]} />
+    <Kreuzwort datum={datum} />
+    <nav class="blaettern" aria-label="Weitere Archiv-Rätsel">
+      {vorher ? <a href={`/kreuzwortraetsel/archiv/${vorher}/`}>← {datumLesbar(vorher)}</a> : <span></span>}
+      {nachher ? <a href={`/kreuzwortraetsel/archiv/${nachher}/`}>{datumLesbar(nachher)} →</a> : <a href="/kreuzwortraetsel/">Heutiges Kreuzworträtsel →</a>}
+    </nav>
+    <Buchkasten kontext="kreuzwortraetsel" />
+  </div>
+</Basis>
+<style>
+  .blaettern {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    font-weight: 700;
+  }
+</style>

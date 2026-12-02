@@ -52,3 +52,10 @@ export function sudokuTeilen(
   const zeile = zeit ? `✅ Gelöst in ${zeit}` : '✅ Gelöst';
   return `${kopf}\n${zeile}\n\n${url}`;
 }
+
+export function kreuzwortTeilen(nummer: number, zeit: string | null, hilfen: number, url: string): string {
+  const kopf = `Rätselhimmel · Kreuzworträtsel Nr. ${nummer}`;
+  const hilfe = hilfen === 0 ? 'ohne Hilfe' : hilfen === 1 ? '1 Hilfe' : `${hilfen} Hilfen`;
+  const zeile = `✅ Gelöst${zeit ? ` in ${zeit}` : ''} · ${hilfe}`;
+  return `${kopf}\n${zeile}\n\n${url}`;
+}

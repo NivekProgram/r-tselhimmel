@@ -1,0 +1,781 @@
+# Rätselhimmel – Kreuzworträtsel: Wörter und Fragen
+# Format: WORT | Frage   (optional weitere Fragen: WORT | Frage 1 | Frage 2)
+# Umlaute und ß dürfen normal geschrieben werden – im Rätsel werden sie zu AE, OE, UE und SS.
+# Wortlänge: 3 bis 10 Buchstaben (nach der Umwandlung). Zeilen mit # sind Kommentare.
+# Eigene Texte von Rätselhimmel. Neue Wörter einfach unten anfügen.
+
+# --- Tiere ---
+HUND | Bellendes Haustier | Bester Freund des Menschen
+KATZE | Schnurrendes Haustier | Mäusejägerin auf Samtpfoten
+MAUS | Kleines Nagetier mit langem Schwanz
+PFERD | Reittier mit Mähne | Tier im Stall, das wiehert
+KUH | Milchgebendes Hoftier | Sie sagt „Muh“
+SCHAF | Wolllieferant auf der Weide
+ZIEGE | Meckerndes Tier mit Bart
+SCHWEIN | Ringelschwanz-Tier auf dem Bauernhof
+HUHN | Eierlegendes Federvieh
+HAHN | Er kräht am Morgen
+ENTE | Quakender Wasservogel
+GANS | Großer, schnatternder Wasservogel
+ESEL | Grautier mit langen Ohren
+HASE | Langohr auf dem Feld
+IGEL | Stacheliges Gartentier
+FUCHS | Rotpelziger Schlaumeier im Märchen
+WOLF | Wildtier, das den Mond anheult
+BAER | Großes Raubtier, das Honig liebt
+LOEWE | König der Tiere
+TIGER | Gestreifte Großkatze
+ZEBRA | Gestreiftes Pferd der Savanne
+GIRAFFE | Tier mit dem längsten Hals
+ELEFANT | Dickhäuter mit Rüssel
+AFFE | Kletterkünstler im Urwald
+KAMEL | Wüstentier mit Höckern
+NASHORN | Dickhäuter mit Horn auf der Nase
+KROKODIL | Panzerechse im Fluss
+SCHLANGE | Kriechtier ohne Beine
+FROSCH | Quakender Teichbewohner
+KROETE | Warzige Verwandte des Froschs
+SCHNECKE | Langsames Tier mit Haus
+WURM | Kriecht durch die Erde, Futter für Amseln
+BIENE | Honigsammlerin
+WESPE | Gelb-schwarzes Insekt mit Stachel
+AMEISE | Fleißiges Krabbeltier im Hügel
+SPINNE | Achtbeiniger Netzbauer
+KAEFER | Insekt mit Panzerflügeln
+FALTER | Anderes Wort für Schmetterling
+MOTTE | Nachtfalter, der Kleidung anknabbert
+MUECKE | Stechendes Insekt im Sommer
+FLIEGE | Summendes Insekt am Fenster
+LIBELLE | Schillerndes Insekt am Teich
+ADLER | Greifvogel, Wappentier
+EULE | Nachtvogel mit großen Augen
+RABE | Schwarzer, kluger Vogel
+AMSEL | Singvogel mit gelbem Schnabel
+MEISE | Kleiner Singvogel am Futterhaus
+SPATZ | Frecher kleiner Vogel in der Stadt
+STORCH | Vogel, der der Sage nach die Babys bringt
+SCHWAN | Weißer Wasservogel mit langem Hals
+TAUBE | Vogel auf dem Marktplatz
+MOEWE | Kreischender Vogel an der Küste
+PAPAGEI | Bunter Vogel, der sprechen lernt
+PINGUIN | Vogel im Frack, der nicht fliegt
+FALKE | Schneller Greifvogel
+KUCKUCK | Vogel, der seine Eier fremden Nestern unterjubelt
+SPECHT | Vogel, der an Bäume klopft
+HIRSCH | Waldtier mit Geweih
+REH | Scheues Waldtier
+DACHS | Waldtier mit schwarz-weißem Kopf
+OTTER | Verspielter Schwimmer am Fluss
+BIBER | Baumeister mit plattem Schwanz
+MAULWURF | Unterirdischer Gräber
+HAMSTER | Haustier mit Backentaschen
+ROBBE | Meeressäuger mit Flossen
+WAL | Größtes Meerestier
+DELFIN | Kluger Meeressäuger, der springt
+HAI | Raubfisch mit spitzen Zähnen
+LACHS | Fisch, der flussaufwärts schwimmt
+FORELLE | Bachfisch mit Punkten
+KARPFEN | Teichfisch, traditionell an Silvester
+HERING | Fisch, oft eingelegt
+QUALLE | Glibberiges Meerestier
+KRABBE | Seitwärts laufendes Meerestier
+MUSCHEL | Meerestier mit zwei Schalen
+KRAKE | Meerestier mit acht Armen
+PANDA | Schwarz-weißer Bambusfresser
+KOALA | Australischer Baumbewohner
+KAENGURU | Hüpfendes Tier mit Beutel
+LAMA | Spuckendes Tier aus Südamerika
+ALPAKA | Wolliges Tier aus den Anden
+PONY | Kleines Pferd
+FOHLEN | Pferdekind
+KALB | Kind der Kuh
+LAMM | Junges Schaf
+KUEKEN | Kleines Huhn
+WELPE | Hundebaby
+DRACHE | Feuerspeiendes Fabeltier
+EINHORN | Fabelpferd mit einem Horn
+OCHSE | Kastrierter Stier
+STIER | Männliches Rind
+FASAN | Bunter Hühnervogel
+LUCHS | Wildkatze mit Pinselohren
+MARDER | Kleines Raubtier, das Autokabel anknabbert
+RATTE | Großes Nagetier
+DOHLE | Kleiner Rabenvogel
+KOBRA | Giftschlange mit Schild
+PUDEL | Hund mit lockigem Fell
+DACKEL | Kurzbeiniger Jagdhund
+
+# --- Obst, Gemüse, Essen ---
+APFEL | Kernobst | Obst, das „einer am Tag“ gesund hält
+BIRNE | Kernobst, auch eine Lampe
+KIRSCHE | Rote Steinfrucht mit Stiel
+PFLAUME | Blaue Steinfrucht
+PFIRSICH | Samtige Steinfrucht
+ANANAS | Tropenfrucht mit Schopf
+BANANE | Gelbe, krumme Frucht
+ORANGE | Saftige Zitrusfrucht
+ZITRONE | Saure gelbe Frucht
+TRAUBE | Frucht des Weinstocks
+MELONE | Große, saftige Sommerfrucht
+ERDBEERE | Rote Frucht mit Kernchen außen
+HIMBEERE | Rote Beere vom Strauch
+KIWI | Braune, behaarte Frucht, innen grün
+MANGO | Gelbe Tropenfrucht
+FEIGE | Süße Frucht vom Mittelmeer
+DATTEL | Frucht der Palme
+NUSS | Hartschalige Frucht
+GURKE | Langes grünes Gemüse
+TOMATE | Rotes Gemüse für Salat und Soße
+MOEHRE | Orangefarbenes Wurzelgemüse
+KAROTTE | Anderes Wort für Mohrrübe
+ERBSE | Kleines grünes Hülsengemüse
+BOHNE | Hülsenfrucht, grün oder getrocknet
+LINSE | Hülsenfrucht für Eintopf
+KOHL | Gemüse mit großem Kopf
+SPINAT | Grünes Blattgemüse
+SALAT | Grüne Beilage mit Dressing
+ZWIEBEL | Gemüse, das zum Weinen bringt
+KNOBLAUCH | Würzige Knolle mit starkem Duft
+KARTOFFEL | Erdapfel
+PAPRIKA | Gemüse in Rot, Gelb und Grün
+KUERBIS | Großes oranges Herbstgemüse
+LAUCH | Gemüse, auch Porree genannt
+SELLERIE | Knollengemüse für Suppen
+RADIESCHEN | Kleines rotes Wurzelgemüse
+SPARGEL | Weißes Frühlingsgemüse
+PILZ | Wächst im Wald, z. B. Pfifferling
+MAIS | Gelbe Körner am Kolben
+REIS | Körner aus Asien als Beilage
+BROT | Gebackenes aus Mehl
+BROETCHEN | Kleines Brot zum Frühstück
+BREZEL | Verschlungenes Laugengebäck
+KUCHEN | Gebäck zum Kaffee
+TORTE | Feiner Kuchen mit Sahne
+KEKS | Kleines Gebäck
+WAFFEL | Gebäck mit Gittermuster
+NUDEL | Teigware, z. B. Spaghetti
+SUPPE | Flüssige Mahlzeit aus dem Teller
+EINTOPF | Gericht aus einem Topf
+SOSSE | Flüssige Beigabe zum Braten
+WURST | Fleischware in Darm
+SCHINKEN | Geräuchertes Fleisch
+KAESE | Milchprodukt, z. B. Gouda
+BUTTER | Brotaufstrich aus Sahne
+SAHNE | Wird geschlagen und auf Kuchen gegeben
+MILCH | Weißes Getränk von der Kuh
+QUARK | Weißer Frischkäse
+JOGHURT | Gesäuertes Milchprodukt
+HONIG | Süßes von der Biene
+ZUCKER | Süßes Pulver
+SALZ | Weißes Gewürz aus dem Meer
+PFEFFER | Scharfes Gewürz in Körnern
+ZIMT | Gewürz für Milchreis
+SENF | Gelbe Würze zur Wurst
+ESSIG | Saure Würze für Salat
+MEHL | Gemahlenes Getreide
+OMELETT | Gericht aus Eiern in der Pfanne
+MUESLI | Getreideflocken zum Frühstück
+MARMELADE | Fruchtaufstrich
+PIZZA | Italienischer Teigfladen mit Belag
+TEE | Heißgetränk aus Blättern
+KAFFEE | Heißgetränk aus Bohnen
+KAKAO | Schokoladengetränk
+SAFT | Getränk aus gepresstem Obst
+WASSER | Klares Getränk aus der Leitung
+LIMONADE | Süßes Erfrischungsgetränk
+EIS | Gefrorenes Wasser | Kalte Süßspeise im Sommer
+PUDDING | Wackelige Süßspeise
+SCHOKOLADE | Süßigkeit aus Kakao
+BONBON | Lutschsüßigkeit
+POPCORN | Knabberei im Kino
+CHIPS | Knusprige Kartoffelscheiben
+HAFER | Getreide für Flocken
+ROGGEN | Getreide für dunkles Brot
+WEIZEN | Getreide für helles Mehl
+GERSTE | Getreide, auch für Graupen
+OLIVE | Kleine Frucht vom Mittelmeer
+GELEE | Durchsichtiger Fruchtaufstrich
+OBST | Äpfel, Birnen und Co.
+GEMUESE | Möhren, Erbsen und Co.
+
+# --- Haus, Alltag, Dinge ---
+HAUS | Gebäude zum Wohnen
+DACH | Oberster Teil des Hauses
+TUER | Durch sie geht man ins Zimmer
+FENSTER | Glasöffnung in der Wand
+WAND | Seitliche Begrenzung eines Raumes
+BODEN | Darauf steht man im Zimmer
+KELLER | Raum unter dem Haus
+TREPPE | Stufen nach oben
+GARTEN | Grünes Stück Land am Haus
+ZAUN | Begrenzung um den Garten
+TOR | Große Einfahrt | Treffer beim Fußball
+KUECHE | Raum zum Kochen
+BAD | Raum mit Wanne und Waschbecken
+STUBE | Gemütliches Wohnzimmer (alt)
+SOFA | Polstermöbel für mehrere Personen
+SESSEL | Gepolsterter Stuhl mit Lehnen
+STUHL | Sitzmöbel mit vier Beinen
+TISCH | Möbel zum Essen
+BETT | Möbel zum Schlafen
+SCHRANK | Möbel für Kleidung
+REGAL | Möbel für Bücher
+LAMPE | Spendet Licht
+KERZE | Wachslicht mit Docht
+SPIEGEL | Zeigt das eigene Bild
+TEPPICH | Bodenbelag aus Stoff
+KISSEN | Weiches Polster für den Kopf
+DECKE | Wärmt im Bett
+UHR | Zeigt die Zeit an
+WECKER | Klingelt am Morgen
+TELEFON | Gerät zum Anrufen
+RADIO | Gerät für Musik und Nachrichten
+HERD | Darauf wird gekocht
+OFEN | Darin wird gebacken
+TOPF | Kochgeschirr mit Deckel
+PFANNE | Kochgeschirr zum Braten
+TELLER | Darauf liegt das Essen
+TASSE | Gefäß für Kaffee
+GLAS | Durchsichtiges Trinkgefäß | Durchsichtiges Material
+KANNE | Gefäß zum Ausschenken
+LOEFFEL | Besteck für Suppe
+GABEL | Besteck mit Zinken
+MESSER | Besteck zum Schneiden
+SCHERE | Werkzeug zum Schneiden von Papier
+NADEL | Zum Nähen
+FADEN | Wird in die Nadel gefädelt
+KNOPF | Hält die Jacke zu
+SCHLUESSEL | Öffnet das Schloss
+SCHLOSS | Gebäude eines Königs | Wird mit dem Schlüssel geöffnet
+BESEN | Zum Fegen
+EIMER | Gefäß mit Henkel für Wasser
+SEIFE | Zum Händewaschen
+HANDTUCH | Zum Abtrocknen
+KAMM | Zum Frisieren
+BUERSTE | Zum Frisieren oder Schrubben
+HAMMER | Werkzeug für Nägel
+NAGEL | Wird in die Wand geschlagen
+ZANGE | Werkzeug zum Greifen
+SAEGE | Werkzeug zum Holzschneiden
+LEITER | Zum Hinaufsteigen
+SCHAUFEL | Werkzeug zum Graben
+KORB | Geflochtener Behälter
+KISTE | Großer Kasten aus Holz
+TASCHE | Zum Tragen von Sachen
+KOFFER | Gepäckstück für die Reise
+SCHIRM | Schützt vor Regen
+BRILLE | Hilft beim Sehen
+BUCH | Viele bedruckte Seiten zum Lesen
+ZEITUNG | Tägliche Nachrichten auf Papier
+BRIEF | Post im Umschlag
+KARTE | Gruß aus dem Urlaub | Plan zum Wandern
+STIFT | Zum Schreiben
+PINSEL | Zum Malen mit Farbe
+PAPIER | Darauf schreibt man
+HEFT | Dünnes Schreibbuch für die Schule
+TAFEL | Darauf schreibt der Lehrer
+KREIDE | Weißer Stift für die Tafel
+LINEAL | Zum Strichziehen
+GLOCKE | Läutet im Kirchturm
+KLINGEL | Läutet an der Haustür
+BALL | Rundes Spielzeug
+PUPPE | Spielzeug mit Gesicht und Kleidern
+DRACHEN | Fliegt im Herbstwind an einer Schnur
+KREISEL | Dreht sich auf seiner Spitze
+WUERFEL | Spielstein mit sechs Seiten
+PUZZLE | Bild aus vielen Teilen
+SCHACH | Brettspiel mit König und Dame
+GELD | Damit bezahlt man
+MUENZE | Geldstück aus Metall
+GESCHENK | Gabe zum Geburtstag
+PAKET | Große Sendung der Post
+BRIEFMARKE | Kommt auf den Umschlag
+FOTO | Bild aus der Kamera
+KAMERA | Gerät zum Fotografieren
+FERNSEHER | Gerät für Filme und Nachrichten
+COMPUTER | Rechner am Schreibtisch
+HANDY | Kleines Telefon für die Tasche
+KABEL | Leitet Strom
+BATTERIE | Speichert Strom für Geräte
+SEIL | Dicke Schnur
+KETTE | Schmuck um den Hals
+RING | Schmuck am Finger
+KRONE | Kopfschmuck der Königin
+FAHNE | Flagge an der Stange
+ANKER | Hält das Schiff fest
+SEGEL | Tuch, das das Boot antreibt
+RUDER | Damit lenkt man das Boot
+
+# --- Kleidung ---
+HOSE | Kleidungsstück für die Beine
+ROCK | Kleidungsstück, das um die Hüfte schwingt
+KLEID | Einteiliges Gewand für Damen
+HEMD | Oberteil mit Kragen und Knöpfen
+BLUSE | Damenhemd
+JACKE | Oberbekleidung mit Ärmeln
+MANTEL | Langes, warmes Kleidungsstück für draußen
+PULLI | Warmes Strickoberteil (kurz)
+SCHAL | Wärmt den Hals
+MUETZE | Wärmt den Kopf
+HUT | Kopfbedeckung mit Krempe
+SCHUH | Fußbekleidung
+STIEFEL | Hoher Schuh
+SOCKE | Strumpf für den Fuß
+GUERTEL | Hält die Hose
+SCHUERZE | Schützt beim Kochen
+HANDSCHUH | Wärmt die Finger
+
+# --- Körper & Gesundheit ---
+KOPF | Oberster Körperteil
+NASE | Zum Riechen
+MUND | Zum Essen und Sprechen
+AUGE | Zum Sehen
+OHR | Zum Hören
+ZAHN | Zum Beißen
+ZUNGE | Zum Schmecken
+HALS | Verbindet Kopf und Rumpf
+ARM | Körperteil zwischen Schulter und Hand
+HAND | Hat fünf Finger
+FINGER | Teil der Hand
+DAUMEN | Dicker Finger
+BEIN | Körperteil zum Gehen
+KNIE | Gelenk in der Mitte des Beins
+FUSS | Darauf steht man
+ZEHE | Teil des Fußes
+RUECKEN | Hinterseite des Körpers
+BAUCH | Vorderseite unter der Brust
+HERZ | Pumpt das Blut
+LUNGE | Organ zum Atmen
+HAAR | Wächst auf dem Kopf
+BART | Haare am Kinn
+STIRN | Oberer Teil des Gesichts
+WANGE | Backe im Gesicht
+LIPPE | Rand des Mundes
+SCHULTER | Gelenk zwischen Arm und Rumpf
+ELLBOGEN | Gelenk am Arm
+ARZT | Heilt Kranke
+PFLASTER | Klebt auf kleinen Wunden
+SCHNUPFEN | Erkältung mit laufender Nase
+FIEBER | Erhöhte Körpertemperatur
+HUSTEN | Reizt den Hals bei Erkältung
+SCHLAF | Erholung in der Nacht
+TRAUM | Bilder im Schlaf
+
+# --- Natur, Wetter, Landschaft ---
+SONNE | Stern am Taghimmel
+MOND | Leuchtet nachts am Himmel
+STERN | Funkelt nachts am Himmel
+HIMMEL | Blau über uns
+WOLKE | Weißes Gebilde am Himmel
+REGEN | Wasser von oben
+SCHNEE | Weiße Flocken im Winter
+HAGEL | Eiskörner aus der Wolke
+NEBEL | Trübe Luft am Morgen
+WIND | Bewegte Luft
+STURM | Sehr starker Wind
+GEWITTER | Blitz und Donner
+BLITZ | Lichtstrahl im Gewitter
+DONNER | Grollen nach dem Blitz
+REGENBOGEN | Bunter Bogen nach dem Regen
+FROST | Klirrende Kälte
+TAU | Wassertropfen am Morgen auf der Wiese
+BERG | Hohe Erhebung
+TAL | Senke zwischen Bergen
+HUEGEL | Kleiner Berg
+WALD | Viele Bäume
+WIESE | Grasfläche mit Blumen
+FELD | Acker für Getreide
+ACKER | Land, das gepflügt wird
+FLUSS | Fließendes Gewässer
+BACH | Kleiner Fluss
+SEE | Stehendes Gewässer
+TEICH | Kleiner See im Garten
+MEER | Großes Salzwasser
+STRAND | Sandiges Ufer am Meer
+INSEL | Land im Wasser
+KUESTE | Rand des Festlands am Meer
+WELLE | Bewegt sich über das Meer
+SAND | Am Strand und im Buddelkasten
+STEIN | Harter Brocken
+FELS | Großer Stein
+HOEHLE | Raum im Berg
+WUESTE | Trockene Sandlandschaft
+OASE | Wasserstelle in der Wüste
+VULKAN | Feuerspeiender Berg
+QUELLE | Ursprung eines Baches
+BAUM | Hat Stamm und Krone
+STAMM | Dicker Teil des Baumes
+AST | Arm des Baumes
+ZWEIG | Kleiner Ast
+BLATT | Grünes am Baum | Seite aus Papier
+WURZEL | Teil der Pflanze in der Erde
+BLUME | Blühende Pflanze
+ROSE | Blume mit Dornen
+TULPE | Frühlingsblume aus Holland
+NELKE | Blume, auch ein Gewürz
+LILIE | Weiße Blume, Wappenblume
+VEILCHEN | Kleine lila Frühlingsblume
+GRAS | Grünes auf der Wiese
+MOOS | Weiches Grün im Wald
+FARN | Pflanze mit gefiederten Blättern
+EICHE | Knorriger Laubbaum, Symbol der Stärke
+BUCHE | Laubbaum mit glatter Rinde
+TANNE | Nadelbaum zu Weihnachten
+FICHTE | Häufiger Nadelbaum
+BIRKE | Baum mit weißer Rinde
+LINDE | Baum mit duftenden Blüten
+KASTANIE | Glänzende braune Frucht im Herbst
+EICHEL | Frucht der Eiche
+ZAPFEN | Frucht des Nadelbaums
+BEERE | Kleine Frucht am Strauch
+DORN | Spitze am Rosenstiel
+KNOSPE | Noch geschlossene Blüte
+BLUETE | Schöner Teil der Pflanze
+SAMEN | Daraus wächst eine Pflanze
+ERDE | Unser Planet | Darin wachsen Pflanzen
+PLANET | Himmelskörper, der um die Sonne kreist
+KOMET | Himmelskörper mit Schweif
+LUFT | Wir atmen sie ein
+FEUER | Brennt und wärmt
+RAUCH | Steigt vom Feuer auf
+ASCHE | Bleibt nach dem Feuer übrig
+
+# --- Zeit, Jahreszeiten, Feste ---
+TAG | Zeit zwischen Morgen und Abend
+NACHT | Dunkle Tageszeit
+MORGEN | Beginn des Tages
+ABEND | Ende des Tages
+MITTAG | Zwölf Uhr am Tag
+WOCHE | Sieben Tage
+MONAT | Etwa vier Wochen
+JAHR | Zwölf Monate
+STUNDE | Sechzig Minuten
+MINUTE | Sechzig Sekunden
+FRUEHLING | Jahreszeit der Blüte
+SOMMER | Warme Jahreszeit
+HERBST | Jahreszeit der bunten Blätter
+WINTER | Kalte Jahreszeit
+MONTAG | Erster Wochentag
+DIENSTAG | Zweiter Wochentag
+MITTWOCH | Mitte der Woche
+FREITAG | Letzter Arbeitstag der Woche
+SAMSTAG | Tag vor Sonntag
+SONNTAG | Ruhetag der Woche
+JANUAR | Erster Monat
+MAERZ | Dritter Monat
+APRIL | Monat mit wechselhaftem Wetter
+MAI | Wonnemonat
+JUNI | Sechster Monat
+JULI | Siebter Monat
+AUGUST | Achter Monat
+OKTOBER | Zehnter Monat
+DEZEMBER | Monat mit Weihnachten
+OSTERN | Fest mit bunten Eiern
+PFINGSTEN | Fest fünfzig Tage nach Ostern
+ADVENT | Zeit vor Weihnachten
+SILVESTER | Letzter Tag des Jahres
+FASCHING | Zeit der Kostüme und Umzüge
+GEBURTSTAG | Jährlicher Ehrentag
+HOCHZEIT | Feier für ein Brautpaar
+URLAUB | Freie Zeit zum Erholen
+FERIEN | Schulfreie Zeit
+FEST | Feier
+PARTY | Feier mit Musik
+KALENDER | Zeigt Tage und Monate
+
+# --- Menschen, Familie, Berufe ---
+MUTTER | Mama
+VATER | Papa
+OMA | Großmutter (kurz)
+OPA | Großvater (kurz)
+KIND | Junger Mensch
+BABY | Neugeborenes
+BRUDER | Männliches Geschwister
+SCHWESTER | Weibliches Geschwister
+ONKEL | Bruder von Mutter oder Vater
+TANTE | Schwester von Mutter oder Vater
+NEFFE | Sohn des Bruders
+NICHTE | Tochter der Schwester
+ENKEL | Kind des eigenen Kindes
+SOHN | Männliches Kind
+TOCHTER | Weibliches Kind
+FAMILIE | Eltern und Kinder
+FREUND | Vertrauter Mensch
+NACHBAR | Wohnt nebenan
+GAST | Besuch zum Essen
+KOENIG | Herrscher mit Krone
+KOENIGIN | Herrscherin mit Krone
+PRINZ | Sohn des Königs
+RITTER | Kämpfer mit Rüstung
+HEXE | Märchenfigur mit Besen
+ZWERG | Kleiner Mann im Märchen
+RIESE | Sehr großer Mensch im Märchen
+FEE | Zauberwesen mit Flügeln
+LEHRER | Unterrichtet in der Schule
+BAECKER | Backt Brot und Brötchen
+KOCH | Bereitet im Restaurant das Essen zu
+GAERTNER | Pflegt Pflanzen
+BAUER | Arbeitet auf dem Hof
+FISCHER | Fängt Fische
+MALER | Streicht Wände oder malt Bilder
+PILOT | Fliegt das Flugzeug
+KAPITAEN | Chef auf dem Schiff
+POLIZIST | Sorgt für Ordnung
+TIERARZT | Heilt Tiere
+FRISEUR | Schneidet Haare
+SCHNEIDER | Näht Kleidung
+TISCHLER | Baut Möbel aus Holz
+FOERSTER | Kümmert sich um den Wald
+SAENGER | Singt Lieder
+MUSIKER | Spielt ein Instrument
+POSTBOTE | Bringt Briefe
+RICHTER | Spricht Urteile vor Gericht
+DIREKTOR | Leiter der Schule
+CLOWN | Spaßmacher im Zirkus
+ZAUBERER | Lässt Dinge verschwinden
+
+# --- Orte, Verkehr, Reisen ---
+STADT | Viele Häuser und Straßen
+DORF | Kleine Siedlung auf dem Land
+STRASSE | Weg für Autos
+WEG | Pfad zum Gehen
+BRUECKE | Führt über den Fluss
+KIRCHE | Gotteshaus mit Turm
+TURM | Hohes, schmales Bauwerk
+BURG | Mittelalterliche Festung
+MARKT | Platz zum Einkaufen
+LADEN | Geschäft
+SCHULE | Ort zum Lernen
+KINO | Ort für Filme
+THEATER | Ort für Schauspiel
+MUSEUM | Ort für Ausstellungen
+ZOO | Tierpark
+ZIRKUS | Zelt mit Clowns und Akrobaten
+BAHNHOF | Hier halten Züge
+HAFEN | Hier legen Schiffe an
+FLUGHAFEN | Hier starten Flugzeuge
+HOTEL | Unterkunft für Reisende
+PARK | Grünanlage in der Stadt
+SPIELPLATZ | Ort mit Schaukel und Rutsche
+AUTO | Fahrzeug mit vier Rädern
+BUS | Großes Fahrzeug für viele Fahrgäste
+ZUG | Fährt auf Schienen
+BAHN | Zug (kurz)
+SCHIFF | Fährt auf dem Meer
+BOOT | Kleines Wasserfahrzeug
+FLUGZEUG | Fliegt durch die Luft
+RAKETE | Fliegt ins Weltall
+FAHRRAD | Zweirad mit Pedalen
+ROLLER | Zweirad zum Abstoßen
+TRAKTOR | Fahrzeug des Bauern
+TAXI | Auto mit Fahrer gegen Geld
+AMPEL | Zeigt Rot, Gelb und Grün
+REIFEN | Gummi am Rad
+RAD | Dreht sich am Fahrzeug
+SCHIENE | Darauf fährt der Zug
+TUNNEL | Weg durch den Berg
+KOMPASS | Zeigt nach Norden
+NORDEN | Himmelsrichtung oben auf der Karte
+SUEDEN | Himmelsrichtung, in der es warm ist
+OSTEN | Dort geht die Sonne auf
+WESTEN | Dort geht die Sonne unter
+REISE | Fahrt in die Ferne
+ZELT | Unterkunft beim Camping
+RUCKSACK | Tasche für den Rücken
+
+# --- Länder, Städte, Flüsse (bekannt) ---
+ROM | Hauptstadt Italiens
+PARIS | Hauptstadt Frankreichs
+WIEN | Hauptstadt Österreichs
+BERLIN | Hauptstadt Deutschlands
+MADRID | Hauptstadt Spaniens
+LONDON | Hauptstadt Großbritanniens
+PRAG | Hauptstadt Tschechiens
+OSLO | Hauptstadt Norwegens
+BERN | Bundesstadt der Schweiz
+ATHEN | Hauptstadt Griechenlands
+HAMBURG | Hansestadt an der Elbe
+BREMEN | Stadt der Stadtmusikanten
+KOELN | Stadt mit großem Dom am Rhein
+DRESDEN | Hauptstadt Sachsens
+RHEIN | Großer Fluss mit der Loreley
+ELBE | Fluss durch Hamburg
+DONAU | Fluss durch Wien
+MAIN | Fluss durch Frankfurt
+ALPEN | Hohes Gebirge im Süden
+HARZ | Gebirge mit dem Brocken
+SYLT | Nordseeinsel mit Westerland
+RUEGEN | Ostseeinsel mit Kreidefelsen
+ITALIEN | Land mit Pizza und Rom
+SPANIEN | Land mit Flamenco
+FRANKREICH | Land des Eiffelturms
+POLEN | Nachbarland im Osten
+JAPAN | Land der aufgehenden Sonne
+CHINA | Land mit der langen Mauer
+INDIEN | Land am Ganges
+KANADA | Land mit Ahornblatt in der Flagge
+AFRIKA | Kontinent mit Savanne
+ASIEN | Größter Kontinent
+EUROPA | Unser Kontinent
+NIL | Längster Fluss Afrikas
+
+# --- Musik, Sport, Freizeit ---
+LIED | Gesungene Melodie
+MUSIK | Klänge und Melodien
+GEIGE | Streichinstrument
+FLOETE | Blasinstrument mit Löchern
+TROMMEL | Schlaginstrument
+GITARRE | Saiteninstrument mit sechs Saiten
+KLAVIER | Instrument mit schwarzen und weißen Tasten
+HARFE | Saiteninstrument der Engel
+ORGEL | Großes Instrument in der Kirche
+TROMPETE | Blechblasinstrument
+CHOR | Gruppe von Sängern
+TANZ | Bewegung zur Musik
+WALZER | Tanz im Dreivierteltakt
+OPER | Gesungenes Theaterstück
+BALLETT | Tanz auf Zehenspitzen
+FILM | Bewegte Bilder im Kino
+ROMAN | Langes Buch mit Geschichte
+GEDICHT | Verse mit Reimen
+MAERCHEN | Es war einmal ...
+SAGE | Alte Erzählung
+RAETSEL | Denkaufgabe
+SPIEL | Zeitvertreib mit Regeln
+SPORT | Bewegung und Wettkampf
+FUSSBALL | Sport mit Ball und zwei Toren
+TENNIS | Sport mit Schläger und Netz
+GOLF | Sport mit Schläger und Loch
+SKI | Bretter für den Schnee
+SCHLITTEN | Fährt im Schnee den Hang hinab
+SCHAUKEL | Hängt am Spielplatz
+RUTSCHE | Abwärts auf dem Spielplatz
+WANDERN | Zu Fuß durch die Natur
+SCHWIMMEN | Fortbewegung im Wasser
+ANGELN | Fische fangen mit Rute
+REITEN | Auf einem Pferd sitzen und fahren
+STRICKEN | Mit Nadeln Wolle verarbeiten
+HAEKELN | Handarbeit mit Haken
+MALEN | Bilder mit Farbe machen
+BACKEN | Kuchen im Ofen zubereiten
+KOCHEN | Essen zubereiten
+LESEN | Bücher anschauen und verstehen
+SINGEN | Lieder vortragen
+TANZEN | Sich zur Musik bewegen
+LACHEN | Fröhlicher Ausdruck
+SPIELEN | Was Kinder gerne tun
+SCHREIBEN | Mit dem Stift Buchstaben machen
+RECHNEN | Mit Zahlen umgehen
+SCHLAFEN | In der Nacht ausruhen
+TRAEUMEN | Im Schlaf Bilder sehen
+
+# --- Farben, Formen, Zahlen, Eigenschaften ---
+ROT | Farbe der Liebe
+BLAU | Farbe des Himmels
+GELB | Farbe der Zitrone
+GRUEN | Farbe des Grases
+WEISS | Farbe des Schnees
+SCHWARZ | Farbe der Nacht
+BRAUN | Farbe der Schokolade
+LILA | Mischung aus Rot und Blau
+ROSA | Zartes Rot
+GRAU | Farbe der Maus
+GOLD | Edelmetall, gelb glänzend
+SILBER | Edelmetall, grau glänzend
+KREIS | Runde Form
+QUADRAT | Viereck mit gleichen Seiten
+DREIECK | Form mit drei Ecken
+KUGEL | Runder Körper
+PUNKT | Steht am Satzende
+EINS | Kleinste natürliche Zahl
+ZWEI | Eins plus eins
+DREI | Zahl nach zwei
+VIER | Zahl der Jahreszeiten
+FUENF | Finger an einer Hand
+SECHS | Seiten eines Würfels
+SIEBEN | Zahl der Zwerge
+ACHT | Beine einer Spinne
+NEUN | Zahl vor zehn
+ZEHN | Finger an beiden Händen
+ZWOELF | Monate im Jahr
+HUNDERT | Zehn mal zehn
+GROSS | Nicht klein
+KLEIN | Nicht groß
+LANG | Nicht kurz
+KURZ | Nicht lang
+ALT | Nicht neu
+NEU | Nicht alt
+WARM | Nicht kalt
+KALT | Nicht warm
+HELL | Nicht dunkel
+DUNKEL | Nicht hell
+LAUT | Nicht leise
+LEISE | Nicht laut
+SCHNELL | Nicht langsam
+LANGSAM | Nicht schnell
+FROH | Heiter, glücklich
+MUTIG | Ohne Angst
+KLUG | Gescheit
+FLEISSIG | Arbeitet viel
+RUHIG | Still und gelassen
+SANFT | Zart und weich
+STARK | Hat viel Kraft
+WEICH | Nicht hart
+HART | Nicht weich
+SUESS | Geschmack von Zucker
+SAUER | Geschmack der Zitrone
+BITTER | Geschmack von dunklem Kakao
+SCHARF | Geschmack von Chili
+FRISCH | Nicht alt, gerade geerntet
+SAUBER | Nicht schmutzig
+LEER | Nicht voll
+VOLL | Nicht leer
+RUND | Wie ein Ball
+GLATT | Ohne Falten
+NASS | Nicht trocken
+TROCKEN | Nicht nass
+
+# --- Verschiedenes ---
+LIEBE | Starkes Gefühl der Zuneigung
+GLUECK | Freude, Erfolg, Kleeblatt
+FREUDE | Gefühl beim Lachen
+ANGST | Gefühl bei Gefahr
+HOFFNUNG | Zuversicht
+FRIEDE | Gegenteil von Krieg
+MUT | Tapferkeit
+GEDULD | Fähigkeit zu warten
+DANK | Antwort auf eine Gabe
+WUNSCH | Was man sich erhofft
+IDEE | Einfall
+FRAGE | Darauf folgt eine Antwort
+ANTWORT | Folgt auf die Frage
+NAME | So heißt man
+WORT | Besteht aus Buchstaben
+SATZ | Besteht aus Wörtern
+BUCHSTABE | A, B oder C
+ZAHL | Zum Zählen
+LICHT | Macht es hell
+SCHATTEN | Dunkle Fläche hinter einem Gegenstand
+ECHO | Widerhall in den Bergen
+MAGNET | Zieht Eisen an
+METALL | Eisen, Kupfer oder Zinn
+EISEN | Metall, das rosten kann
+HOLZ | Material vom Baum
+WOLLE | Material vom Schaf
+SEIDE | Feiner Stoff der Raupe
+LEDER | Material für Schuhe
+STOFF | Material für Kleidung
+GUMMI | Dehnbares Material
+PERLE | Schmuck aus der Muschel
+DIAMANT | Härtester Edelstein
+SCHATZ | Kiste voller Gold
+POST | Bringt Briefe und Pakete
+GRUSS | Hallo
+KUSS | Zärtliche Berührung mit den Lippen
+WITZ | Lustige kurze Geschichte
+LAUNE | Stimmung
+PAUSE | Kurze Unterbrechung
+ARBEIT | Beruf, Tätigkeit
+FERNE | Weit weg
+HEIMAT | Ort, wo man zu Hause ist
+GARTENZAUN | Grenze ums Beet

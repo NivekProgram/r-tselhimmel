@@ -8,6 +8,7 @@ const spiele = [
   { id: 'woertchen', name: 'Wörtchen', text: 'Das Wort des Tages', farbe: 'mint' },
   { id: 'wortgruppen', name: 'Wortgruppen', text: '16 Wörter, 4 Gruppen', farbe: 'lavendel' },
   { id: 'sudoku', name: 'Sudoku', text: 'Leicht, Mittel, Schwer', farbe: 'butter' },
+  { id: 'kreuzwortraetsel', name: 'Kreuzworträtsel', text: '16 Fragen, ein Gitter', farbe: 'pfirsich' },
 ];
 ---
 <dialog class="dialog abschluss" id="dialog-abschluss" aria-labelledby="abschluss-titel">
@@ -93,7 +94,7 @@ const spiele = [
     padding: 0;
     display: grid;
     gap: 0.5rem;
-    grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
   }
   .weiter-spiele li[hidden] {
     display: none;

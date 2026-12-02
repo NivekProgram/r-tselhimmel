@@ -33,3 +33,4 @@ export function archivWoertchenDaten(): string[] {
 }
 
 export const archivSudokuDaten = archivWoertchenDaten;
+export const archivKreuzwortDaten = archivWoertchenDaten;

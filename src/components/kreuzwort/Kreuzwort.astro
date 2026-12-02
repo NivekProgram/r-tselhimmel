@@ -1,0 +1,507 @@
+---
+import '../../styles/spiele.css';
+import Icon from '../Icon.astro';
+import { datumLesbar, nummerFuerDatum } from '../../lib/tag';
+
+interface Props {
+  datum?: string;
+}
+const { datum } = Astro.props;
+const modus = datum ? 'archiv' : 'heute';
+const teilenUrl = new URL('/kreuzwortraetsel/', Astro.site).href;
+const host = new URL(Astro.site!).host.replace(/^www\./, '');
+const tastatur = ['QWERTZUIOP', 'ASDFGHJKL', 'YXCVBNM'];
+---
+<section
+  class="kreuzwort"
+  data-kreuzwort
+  data-modus={modus}
+  data-datum={datum}
+  data-url={teilenUrl}
+  data-dev={import.meta.env.DEV ? 'ja' : undefined}
+>
+  <div class="spiel-kopf">
+    <div>
+      <h1>{datum ? `Kreuzworträtsel vom ${datumLesbar(datum)}` : 'Kreuzworträtsel'}</h1>
+      <p class="unterzeile" data-unterzeile>
+        {datum ? `Rätsel Nr. ${nummerFuerDatum(datum)} · aus dem Archiv` : 'Jeden Tag ein neues Rätsel'}
+      </p>
+    </div>
+    <div class="spiel-knoepfe">
+      <button class="symbolknopf" type="button" data-dialog-oeffnen="kw-anleitung" aria-label="Anleitung"><Icon name="hilfe" /></button>
+      <button class="symbolknopf" type="button" data-statistik-oeffnen aria-label="Statistik"><Icon name="statistik" /></button>
+    </div>
+  </div>
+
+  <p class="hinweisband" data-hinweis hidden></p>
+  <p class="laedt" data-laedt>Rätsel wird geladen …</p>
+
+  <div class="kw-bereich" data-spielbereich hidden>
+    <div class="kw-links">
+      <div class="zeitzeile">
+        <span class="uhr-gruppe" data-uhr-bereich>
+          <span class="uhr"><span aria-hidden="true">⏱</span> <span data-uhr aria-label="Spielzeit">0:00</span></span>
+          <button type="button" class="uhr-knopf" data-uhr-start aria-pressed="false">
+            <span aria-hidden="true" data-uhr-start-symbol>⏸</span> <span data-uhr-start-text>Pause</span>
+          </button>
+          <button type="button" class="uhr-knopf" data-uhr-reset aria-label="Zeit auf 0 zurücksetzen">
+            <span aria-hidden="true">↺</span> <span>Zurücksetzen</span>
+          </button>
+        </span>
+        <span class="leise" data-fortschritt></span>
+      </div>
+
+      <div class="kw-frage" aria-live="polite">
+        <button type="button" class="kw-pfeil" data-wort-zurueck aria-label="Vorherige Frage"><Icon name="zurueck" /></button>
+        <p data-aktuelle-frage>&nbsp;</p>
+        <button type="button" class="kw-pfeil" data-wort-vor aria-label="Nächste Frage"><Icon name="pfeil" /></button>
+      </div>
+
+      <div class="druck-kopf" aria-hidden="true">
+        <strong>Rätselhimmel · Kreuzworträtsel</strong> · <span data-druck-titel></span>
+      </div>
+
+      <div class="kw-huelle">
+        <div class="pause-schleier" data-pause-schleier hidden>
+          <p>Pause</p>
+          <button type="button" class="knopf" data-weiter><span aria-hidden="true">▶</span> Weiter</button>
+        </div>
+        <div class="kw-gitter" data-gitter role="grid" aria-label="Kreuzworträtsel-Gitter"></div>
+      </div>
+      <p class="nur-screenreader" aria-live="polite" data-ansage></p>
+
+      <div class="kw-tastatur" data-tastatur aria-label="Bildschirmtastatur">
+        {tastatur.map((reihe, i) => (
+          <div class="tasten-reihe">
+            {i === 2 && <button type="button" class="kw-taste breit" data-taste="richtung" aria-label="Richtung wechseln">↔ ↕</button>}
+            {[...reihe].map((b) => <button type="button" class="kw-taste" data-taste={b}>{b}</button>)}
+            {i === 2 && <button type="button" class="kw-taste breit" data-taste="zurueck" aria-label="Buchstabe löschen"><Icon name="loeschen" /></button>}
+          </div>
+        ))}
+      </div>
+
+      <div class="kw-hilfen" data-hilfen>
+        <button type="button" class="werkzeug" data-hilfe-buchstabe>Buchstabe zeigen</button>
+        <button type="button" class="werkzeug" data-hilfe-wort>Wort zeigen</button>
+      </div>
+      <div class="optionen">
+        <label class="schalter"><input type="checkbox" data-option="fehlerZeigen" /> <span>Fehler sofort zeigen</span></label>
+        <label class="schalter"><input type="checkbox" data-option="zeitZeigen" /> <span>Zeit anzeigen</span></label>
+        <button type="button" class="knopf knopf-zweit" data-drucken><Icon name="drucker" /> Drucken</button>
+      </div>
+    </div>
+
+    <div class="kw-fragen">
+      <section>
+        <h2>Waagerecht</h2>
+        <ol data-liste="waagerecht"></ol>
+      </section>
+      <section>
+        <h2>Senkrecht</h2>
+        <ol data-liste="senkrecht"></ol>
+      </section>
+    </div>
+  </div>
+
+  <div class="ergebnis" data-ergebnis hidden>
+    <h2>Gelöst – wunderbar!</h2>
+    <p data-ergebnis-text></p>
+    <div class="ergebnis-knoepfe">
+      <button class="knopf" type="button" data-teilen><Icon name="teilen" /> Ergebnis teilen</button>
+      <button class="knopf knopf-zweit" type="button" data-statistik-oeffnen><Icon name="statistik" /> Statistik</button>
+    </div>
+    <div class="weiter-links">
+      <a href="/sudoku/">Sudoku spielen</a>
+      <a href="/kreuzwortraetsel/archiv/">Archiv</a>
+    </div>
+  </div>
+
+  <div class="druck-fuss" aria-hidden="true">Mehr Rätsel jeden Tag auf {host}</div>
+
+  <dialog class="dialog" id="kw-anleitung" aria-labelledby="kw-anleitung-titel">
+    <div class="dialog-kopf">
+      <h2 id="kw-anleitung-titel">So spielst du das Kreuzworträtsel</h2>
+      <button class="symbolknopf" type="button" data-dialog-schliessen aria-label="Schließen"><Icon name="schliessen" /></button>
+    </div>
+    <div class="dialog-inhalt anleitung">
+      <ul>
+        <li>Tippe ein Feld an – oben siehst du die passende Frage.</li>
+        <li>Nochmal auf dasselbe Feld tippen (oder <strong>↔ ↕</strong>) wechselt zwischen waagerecht und senkrecht.</li>
+        <li>Du kannst auch direkt auf eine Frage in der Liste tippen.</li>
+        <li><strong>Ä, Ö, Ü und ß</strong> schreibst du wie in klassischen Kreuzworträtseln als <strong>AE, OE, UE</strong> und <strong>SS</strong>.</li>
+        <li>Nicht weiter? „Buchstabe zeigen“ oder „Wort zeigen“ helfen – das wird beim Teilen vermerkt.</li>
+        <li>Am Computer: Pfeiltasten, Tab für die nächste Frage, Leertaste zum Richtungswechsel.</li>
+      </ul>
+      <button class="knopf" type="button" data-dialog-schliessen>Los geht's!</button>
+    </div>
+  </dialog>
+
+  <dialog class="dialog" id="kw-statistik" aria-labelledby="kw-statistik-titel">
+    <div class="dialog-kopf">
+      <h2 id="kw-statistik-titel">Deine Statistik</h2>
+      <button class="symbolknopf" type="button" data-dialog-schliessen aria-label="Schließen"><Icon name="schliessen" /></button>
+    </div>
+    <div class="dialog-inhalt" data-statistik-inhalt></div>
+  </dialog>
+</section>
+
+<script>
+  import { starteKreuzwort } from '../../scripts/kreuzwort';
+  starteKreuzwort();
+</script>
+
+<style is:global>
+  .kreuzwort .kw-bereich[hidden],
+  .kreuzwort .laedt[hidden] {
+    display: none;
+  }
+  .kw-bereich {
+    display: grid;
+    gap: 1.5rem;
+  }
+  @media (min-width: 56rem) {
+    .kw-bereich {
+      grid-template-columns: minmax(0, 1.25fr) minmax(16rem, 1fr);
+      align-items: start;
+    }
+    .kw-fragen {
+      position: sticky;
+      top: 1rem;
+      max-height: calc(100vh - 2rem);
+      overflow-y: auto;
+    }
+  }
+  .kw-frage {
+    display: grid;
+    grid-template-columns: 44px 1fr 44px;
+    align-items: center;
+    gap: 0.25rem;
+    min-height: 4rem;
+    margin-bottom: 0.6rem;
+    padding: 0.35rem;
+    border-radius: var(--radius-klein);
+    background: var(--himmel);
+  }
+  .kw-frage p {
+    margin: 0;
+    text-align: center;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .kw-frage .nr {
+    font-family: var(--schrift-titel);
+    font-weight: 800;
+    color: var(--akzent);
+  }
+  .kw-pfeil {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .kw-pfeil:hover {
+    background: var(--flaeche);
+  }
+  .kw-pfeil svg {
+    width: 22px;
+    height: 22px;
+  }
+  .kw-huelle {
+    position: relative;
+    margin: 0 auto;
+    width: 100%;
+    container-type: inline-size;
+  }
+  .kw-gitter {
+    display: grid;
+    gap: 0;
+    margin: 0 auto;
+    user-select: none;
+    touch-action: manipulation;
+  }
+  .kw-zelle {
+    position: relative;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--schrift-titel);
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+  .kw-zelle.feld {
+    background: var(--flaeche);
+    outline: 1.5px solid var(--linie-stark);
+    outline-offset: -0.75px;
+    cursor: pointer;
+    --zelle: calc(min(100cqw, var(--spalten) * 2.6rem) / var(--spalten));
+    font-size: calc(var(--zelle) * 0.55);
+  }
+  .kw-zelle .kw-nr {
+    position: absolute;
+    top: 1px;
+    left: 2px;
+    font-family: var(--schrift-text);
+    font-weight: 700;
+    font-size: max(0.5rem, calc(var(--zelle) * 0.26));
+    line-height: 1;
+    color: var(--text-leise);
+  }
+  .kw-zelle.im-wort {
+    background: var(--himmel);
+  }
+  .kw-zelle.gewaehlt {
+    background: var(--himmel-tief);
+  }
+  .kw-zelle:focus-visible {
+    box-shadow: inset 0 0 0 3px var(--fokus);
+  }
+  .kw-zelle.fehler {
+    color: var(--fehler);
+    background: var(--pfirsich);
+  }
+  .kw-zelle.fehler .kw-buchstabe {
+    text-decoration: underline wavy;
+    text-decoration-thickness: 2px;
+  }
+  .kw-zelle.aufgedeckt .kw-buchstabe {
+    color: var(--akzent);
+  }
+  .kw-zelle.aufgedeckt::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 0;
+    border-style: solid;
+    border-width: 0 7px 7px 0;
+    border-color: transparent var(--akzent) transparent transparent;
+  }
+  .kw-zelle.richtig-animation {
+    animation: kw-richtig 0.5s ease both;
+  }
+  @keyframes kw-richtig {
+    50% { background: var(--richtig); }
+  }
+  .kw-tastatur {
+    display: grid;
+    gap: 0.35rem;
+    max-width: 34rem;
+    margin: 1rem auto 0;
+    touch-action: manipulation;
+  }
+  .kw-tastatur .tasten-reihe {
+    display: flex;
+    gap: 0.25rem;
+    justify-content: center;
+  }
+  .kw-taste {
+    flex: 1 1 0;
+    max-width: 3.2rem;
+    min-width: 0;
+    height: 3.2rem;
+    padding: 0;
+    border: 1.5px solid var(--linie);
+    border-radius: 8px;
+    background: var(--grund-sanft);
+    color: var(--text);
+    font-family: var(--schrift-titel);
+    font-weight: 800;
+    font-size: clamp(0.95rem, 4vw, 1.2rem);
+    cursor: pointer;
+  }
+  .kw-taste.breit {
+    flex: 1.5 1 0;
+    max-width: 4.6rem;
+    background: var(--himmel);
+    font-size: 0.95rem;
+  }
+  .kw-taste svg {
+    width: 1.4rem;
+    height: 1.4rem;
+    vertical-align: middle;
+  }
+  @media (pointer: fine) and (min-width: 56rem) {
+    .kw-tastatur {
+      display: none;
+    }
+  }
+  .kw-hilfen {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem;
+    max-width: 34rem;
+    margin: 0.75rem auto 0;
+  }
+  .kw-hilfen[hidden],
+  .kw-tastatur[hidden] {
+    display: none;
+  }
+  .werkzeug {
+    min-height: 48px;
+    border: 1.5px solid var(--linie-stark);
+    border-radius: var(--radius-klein);
+    background: var(--flaeche);
+    color: var(--text);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .kreuzwort .optionen {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem 1.25rem;
+    margin-top: 1rem;
+  }
+  .kreuzwort .optionen .schalter {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    cursor: pointer;
+  }
+  .kreuzwort .optionen .schalter input {
+    width: 1.3rem;
+    height: 1.3rem;
+    accent-color: var(--akzent);
+  }
+  .kw-fragen h2 {
+    font-size: 1.05em;
+    margin: 0 0 0.4rem;
+  }
+  .kw-fragen section + section {
+    margin-top: 1.25rem;
+  }
+  .kw-fragen ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.15rem;
+  }
+  .kw-fragen button {
+    display: grid;
+    grid-template-columns: 2rem 1fr;
+    gap: 0.4rem;
+    width: 100%;
+    min-height: 44px;
+    padding: 0.35rem 0.5rem;
+    border: 0;
+    border-radius: var(--radius-klein);
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .kw-fragen button:hover {
+    background: var(--grund-sanft);
+  }
+  .kw-fragen button.aktiv {
+    background: var(--himmel);
+  }
+  .kw-fragen button.erledigt {
+    color: var(--text-leise);
+  }
+  .kw-fragen button.erledigt .text {
+    text-decoration: line-through;
+  }
+  .kw-fragen .nr {
+    font-family: var(--schrift-titel);
+    font-weight: 800;
+    text-align: right;
+  }
+  .druck-kopf,
+  .druck-fuss {
+    display: none;
+  }
+
+  @media print {
+    @page {
+      size: A4 portrait;
+      margin: 14mm;
+    }
+    body {
+      background: #fff !important;
+      color: #000 !important;
+    }
+    .kopf,
+    .fuss,
+    .zum-inhalt,
+    .brotkrumen,
+    .spiel-kopf,
+    .hinweisband,
+    .zeitzeile,
+    .kw-frage,
+    .kw-tastatur,
+    .kw-hilfen,
+    .optionen,
+    .ergebnis,
+    .info,
+    .buchkasten,
+    .blaettern,
+    .meldung,
+    .pause-schleier,
+    dialog {
+      display: none !important;
+    }
+    .kw-bereich {
+      display: block;
+    }
+    .druck-kopf,
+    .druck-fuss {
+      display: block;
+      text-align: center;
+      font-size: 14pt;
+    }
+    .druck-kopf {
+      margin-bottom: 6mm;
+    }
+    .druck-fuss {
+      margin-top: 6mm;
+      font-size: 10pt;
+    }
+    .kw-gitter {
+      width: 150mm !important;
+    }
+    .kw-zelle.feld {
+      background: #fff !important;
+      color: transparent !important;
+      outline-color: #000;
+    }
+    .kw-zelle.feld .kw-nr {
+      color: #000;
+    }
+    .kw-zelle .kw-buchstabe {
+      visibility: hidden;
+    }
+    .kw-fragen button.aktiv {
+      background: none !important;
+    }
+    .kw-zelle::after {
+      display: none;
+    }
+    .kw-fragen {
+      margin-top: 6mm;
+      columns: 2;
+      column-gap: 10mm;
+      font-size: 10pt;
+    }
+    .kw-fragen button {
+      min-height: 0;
+      padding: 0.5mm 0;
+      color: #000 !important;
+      text-decoration: none !important;
+    }
+    .kw-fragen button .text {
+      text-decoration: none !important;
+    }
+  }
+</style>

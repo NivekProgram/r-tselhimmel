@@ -1,5 +1,5 @@
 {
-  "_hinweis": "Hier trägst du deine Bücher ein. Cover-Bilder in public/buecher/ ablegen (am besten .webp, ca. 300 px breit). 'kategorie' ordnet das Buch auf der Seite /buchempfehlungen/ ein (siehe 'kategorien'). 'zeigeBei' steuert, wo es zusätzlich erscheint: woertchen, wortgruppen, sudoku, ausdrucken, start, abschluss (Pop-up nach dem Lösen), seitenleiste (Werbefläche, solange AdSense aus ist). 'affiliate': true blendet 'Werbung / Affiliate-Link' ein. Mit 'aktiv': false blendest du ein Buch aus.",
+  "_hinweis": "Hier trägst du deine Bücher ein. Cover-Bilder in public/buecher/ ablegen (am besten .webp, ca. 300 px breit). 'kategorie' ordnet das Buch auf der Seite /buchempfehlungen/ ein (siehe 'kategorien'). 'zeigeBei' steuert, wo es zusätzlich erscheint: woertchen, wortgruppen, sudoku, kreuzwortraetsel, ausdrucken, start, abschluss (Pop-up nach dem Lösen), seitenleiste (Werbefläche, solange AdSense aus ist). 'affiliate': true blendet 'Werbung / Affiliate-Link' ein. Mit 'aktiv': false blendest du ein Buch aus.",
   "kategorien": [
     {
       "slug": "raetselbuecher",
@@ -43,7 +43,7 @@
       "link": "https://www.amazon.de/dp/DEINE-ASIN?tag=DEIN-PARTNERTAG-21",
       "affiliate": true,
       "kategorie": "grossdruck",
-      "zeigeBei": ["woertchen", "ausdrucken", "start", "abschluss", "seitenleiste"]
+      "zeigeBei": ["woertchen", "kreuzwortraetsel", "ausdrucken", "start", "abschluss", "seitenleiste"]
     },
     {
       "id": "beispiel-wortsuche",

@@ -1,0 +1,46 @@
+---
+import Basis from '../../layouts/Basis.astro';
+import Kreuzwort from '../../components/kreuzwort/Kreuzwort.astro';
+import Buchkasten from '../../components/Buchkasten.astro';
+import { spielSchema, brotkrumen } from '../../lib/seo';
+
+const beschreibung =
+  'Kreuzworträtsel online: Jeden Tag ein neues, kostenloses Kreuzworträtsel auf Deutsch – mit großer Schrift, Hilfen und Druckfunktion. Ohne Anmeldung.';
+const site = Astro.site!;
+---
+<Basis
+  titel="Kreuzworträtsel – täglich neu und kostenlos"
+  beschreibung={beschreibung}
+  schema={[spielSchema(site, '/kreuzwortraetsel/', 'Kreuzworträtsel', beschreibung), brotkrumen(site, [{ name: 'Kreuzworträtsel', pfad: '/kreuzwortraetsel/' }])]}
+>
+  <div class="huelle-weit">
+    <Kreuzwort />
+    <div class="huelle info-huelle">
+      <section class="info">
+        <h2>Tägliches Kreuzworträtsel</h2>
+        <p>
+          Jeden Tag gibt es ein neues Kreuzworträtsel mit rund 16 Fragen aus Alltag, Natur, Tieren, Essen,
+          Erdkunde und mehr – für Kinder, Erwachsene und Senioren gleichermaßen lösbar. Wie in klassischen
+          Rätselheften schreibst du Ä als AE, Ö als OE, Ü als UE und ß als SS.
+        </p>
+        <p>
+          Lieber auf Papier? Mit „Drucken“ bekommst du Gitter und Fragen auf ein DIN-A4-Blatt. Verpasste Tage
+          findest du im <a href="/kreuzwortraetsel/archiv/">Kreuzworträtsel-Archiv</a>.
+        </p>
+      </section>
+      <Buchkasten kontext="kreuzwortraetsel" />
+    </div>
+  </div>
+</Basis>
+
+<style>
+  .info-huelle {
+    padding-inline: 0;
+  }
+  .info {
+    margin-top: 2.5rem;
+  }
+  .info h2 {
+    font-size: 1.15em;
+  }
+</style>

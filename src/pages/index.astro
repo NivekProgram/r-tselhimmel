@@ -58,6 +58,18 @@ const site = Astro.site!;
         </a>
       </li>
       <li>
+        <a class="spielkarte pastell-himmel" href="/kreuzwortraetsel/">
+          <span class="vorschau vorschau-kreuz" aria-hidden="true">
+            {['K','R','E','U','Z'].map((b, i) => <span data-n={i === 0 ? '1' : undefined}>{b}</span>)}
+          </span>
+          <span class="karten-text">
+            <span class="karten-titel">Kreuzworträtsel</span>
+            <span>Jeden Tag ein neues Rätsel mit 16 Fragen – am Handy, am Computer oder ausgedruckt.</span>
+            <span class="los">Jetzt spielen <Icon name="pfeil" /></span>
+          </span>
+        </a>
+      </li>
+      <li>
         <a class="spielkarte pastell-pfirsich" href="/ausdrucken/">
           <span class="vorschau vorschau-druck" aria-hidden="true"><Icon name="drucker" /></span>
           <span class="karten-text">
@@ -215,6 +227,30 @@ const site = Astro.site!;
     background: var(--flaeche);
     border-right: 1px solid var(--linie-stark);
     border-bottom: 1px solid var(--linie-stark);
+  }
+  .vorschau-kreuz span {
+    position: relative;
+    width: 2rem;
+    height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--flaeche);
+    border: 1.5px solid var(--linie-stark);
+    margin-right: -1.5px;
+    font-family: var(--schrift-titel);
+    font-weight: 800;
+  }
+  .vorschau-kreuz {
+    gap: 0;
+  }
+  .vorschau-kreuz [data-n]::before {
+    content: '1';
+    position: absolute;
+    top: 0;
+    left: 2px;
+    font-size: 0.55rem;
+    font-family: var(--schrift-text);
   }
   .vorschau-druck {
     height: 2.4rem;

@@ -28,5 +28,5 @@ export const WERBUNG = {
 };
 
 export const BESCHREIBUNG =
-  'Jeden Tag neue Rätsel auf Deutsch: Wörtchen, Wortgruppen und Sudoku. Kostenlos und ' +
+  'Jeden Tag neue Rätsel auf Deutsch: Wörtchen, Wortgruppen, Sudoku und Kreuzworträtsel. Kostenlos und ' +
   'ohne Anmeldung – mit großer Schrift für alle Altersgruppen. Dazu Rätsel zum Ausdrucken.';

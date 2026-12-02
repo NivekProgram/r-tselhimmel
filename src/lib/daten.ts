@@ -5,6 +5,7 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import type { WortgruppenRaetsel } from './wortgruppen/spiel';
+import { leseFragenText } from './kreuzwort/liste';
 
 const DATEN = join(process.cwd(), 'daten');
 
@@ -115,4 +116,9 @@ export interface DruckKategorie {
 
 export function ladeAusdrucken(): DruckKategorie[] {
   return JSON.parse(readFileSync(join(DATEN, 'ausdrucken.json'), 'utf8')).kategorien;
+}
+
+/** Wörter und Fragen für das Kreuzworträtsel. */
+export function ladeKreuzwortListe() {
+  return leseFragenText(readFileSync(join(DATEN, 'kreuzwortraetsel', 'fragen.txt'), 'utf8'));
 }
