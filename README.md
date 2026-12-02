@@ -126,12 +126,17 @@ Das Rätsel des Tages baut ein Generator (`src/lib/kreuzwort/generator.ts`) aus 
 **Format der Liste:** eine Zeile pro Wort.
 
 ```
-APFEL | Kernobst
+APFEL | Kernobst | 2: Wurde Schneewittchen zum Verhängnis | 3: Fällt nicht weit vom Stamm
 KARTE | Gruß aus dem Urlaub | Plan zum Wandern
 BÄR | Großes Raubtier, das Honig liebt
 ```
 
-- Mehrere Fragen trennst du mit `|`. Pro Tag wird zufällig eine davon gewählt.
+- Mehrere Fragen trennst du mit `|`.
+- **Schwierigkeit:** Fragen ohne Vorsatz sind leicht. `2:` steht für mittel, `3:` für knifflig.
+  Jedes Tagesrätsel mischt automatisch **2–3 knifflige**, etwa ein Drittel leichte und sonst mittlere Fragen.
+  Knifflige Fragen sind im Rätsel mit „knifflig“ markiert.
+- Dasselbe Wort darf in mehreren Zeilen stehen, die Fragen werden zusammengeführt. So kannst du später einfach
+  unten neue Fragen ergänzen, zum Beispiel `ROM | 3: Ewige Stadt`.
 - Umlaute und ß darfst du normal schreiben. Im Gitter werden daraus AE, OE, UE und SS.
 - Erlaubt sind 3 bis 10 Buchstaben. Jedes Wort darf nur einmal vorkommen.
 - Die Frage darf das Wort nicht verraten, also etwa „Steinpilz“ als Frage zu PILZ ist nicht erlaubt.

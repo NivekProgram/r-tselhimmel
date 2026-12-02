@@ -779,3 +779,1479 @@ ARBEIT | Beruf, Tätigkeit
 FERNE | Weit weg
 HEIMAT | Ort, wo man zu Hause ist
 GARTENZAUN | Grenze ums Beet
+
+# --- Erweiterung: Tiere ---
+AAL | Schlangenförmiger Fisch
+ALLIGATOR | Panzerechse aus Amerika
+ANTILOPE | Flinke Huftiere der Savanne
+AUSTER | Muschel, manchmal mit Perle
+BACHSTELZE | Vogel, der mit dem Schwanz wippt
+BARSCH | Stacheliger Süßwasserfisch
+BÜFFEL | Wildrind mit großen Hörnern
+BUSSARD | Häufiger Greifvogel über Feldern
+CHAMÄLEON | Echse, die ihre Farbe wechselt
+DROSSEL | Singvogel, z. B. Amsel-Verwandte
+ELCH | Großer Hirsch des Nordens
+ERPEL | Männliche Ente
+FINK | Kleiner Singvogel mit kurzem Schnabel
+FLAMINGO | Rosa Vogel, steht auf einem Bein
+FLEDERMAUS | Säugetier, das nachts fliegt
+FLOH | Springendes Insekt im Fell
+GAZELLE | Zierliche Antilope
+GEIER | Aasfressender Greifvogel
+GEPARD | Schnellstes Landtier
+GORILLA | Größter Menschenaffe
+GRILLE | Zirpt in Sommernächten
+HABICHT | Greifvogel, Namensgeber eines Spiels mit Hühnern
+HAMMEL | Kastrierter Schafbock
+HECHT | Räuberischer Süßwasserfisch
+HORNISSE | Größte Wespe
+HUMMEL | Pelzige, brummende Biene
+HUMMER | Meerestier mit großen Scheren
+HYÄNE | Lachendes Raubtier der Savanne
+JAGUAR | Gefleckte Raubkatze Südamerikas
+KAKADU | Papagei mit Federhaube
+KANINCHEN | Kleines Langohr im Stall
+KATER | Männliche Katze
+KAULQUAPPE | Froschbaby
+KOLIBRI | Kleinster Vogel der Welt
+KRANICH | Großer Zugvogel, Glückssymbol
+KRÄHE | Schwarzer Vogel auf dem Acker
+LEOPARD | Gefleckte Großkatze
+LERCHE | Singvogel, der hoch aufsteigt
+MAULESEL | Kreuzung aus Pferd und Esel
+NACHTIGALL | Vogel mit wunderschönem Gesang
+NERZ | Marderart mit wertvollem Fell
+OKAPI | Waldgiraffe aus Afrika
+ORCA | Schwarz-weißer Schwertwal
+PAVIAN | Affe mit rotem Hinterteil
+PELIKAN | Vogel mit Kehlsack
+PFAU | Vogel, der ein Rad schlägt
+PIRANHA | Fisch mit scharfen Zähnen
+PUMA | Raubkatze, auch Berglöwe genannt
+PUTE | Weiblicher Truthahn
+RAUPE | Wird zum Schmetterling
+REGENWURM | Wühlt nach Regen an der Oberfläche
+RENTIER | Zieht den Schlitten des Weihnachtsmanns
+RIND | Kuh oder Stier
+SALAMANDER | Schwarz-gelber Lurch
+SARDINE | Kleiner Fisch aus der Dose
+SCHWALBE | Zugvogel, der tief fliegt, wenn es regnet
+SEEHUND | Robbe an der Nordsee
+SEESTERN | Meerestier mit fünf Armen
+SKORPION | Spinnentier mit Giftstachel
+SPERLING | Anderes Wort für Spatz
+STIEGLITZ | Bunter Finkenvogel
+STINKTIER | Verteidigt sich mit üblem Geruch
+STRAUSS | Größter Vogel der Welt
+TAPIR | Tier mit kurzem Rüssel
+THUNFISCH | Großer Meeresfisch, oft in Dosen
+TRUTHAHN | Großer Hühnervogel, Festbraten in Amerika
+UHU | Größte Eule Europas
+VIPER | Giftschlange
+WACHTEL | Kleiner Hühnervogel mit winzigen Eiern
+WALROSS | Robbe mit langen Stoßzähnen
+WASCHBÄR | Tier mit Maske im Gesicht
+WIESEL | Flinkes kleines Raubtier
+WOMBAT | Australisches Beuteltier
+YAK | Langhaariges Rind aus Tibet
+ZANDER | Speisefisch aus Seen
+ZAUNKÖNIG | Winziger Singvogel
+ZIKADE | Zirpendes Insekt im Süden
+TERRIER | Kleiner, mutiger Jagdhund
+MOPS | Hund mit plattem Gesicht
+EIDECHSE | Flinkes Kriechtier, sonnt sich gern
+# --- Erweiterung: Pflanzen & Garten ---
+AHORN | Baum mit gezackten Blättern, auf Kanadas Flagge
+AKAZIE | Baum der Savanne
+ALOE | Heilpflanze, gut für die Haut
+BAMBUS | Riesengras, Futter des Pandas
+BASILIKUM | Kräuter für Tomaten mit Mozzarella
+BEET | Gartenstück mit Blumen oder Gemüse
+BUCHSBAUM | Immergrüner Strauch für Hecken
+DAHLIE | Prächtige Spätsommerblume
+DILL | Kraut für Gurkensalat
+DISTEL | Stachelige Pflanze
+EFEU | Kletterpflanze an Mauern
+ENZIAN | Blaue Alpenblume
+ERLE | Baum am Wasser
+FLIEDER | Duftender Frühlingsstrauch
+GERANIE | Balkonblume
+HAGEBUTTE | Frucht der Heckenrose
+HASELNUSS | Nuss vom Strauch
+HECKE | Lebender Zaun aus Sträuchern
+HOLUNDER | Strauch mit schwarzen Beeren
+HORTENSIE | Blühender Strauch mit großen Dolden
+KAKTUS | Stachelige Wüstenpflanze
+KAMILLE | Blume für Tee bei Bauchweh
+KIEFER | Nadelbaum | Teil des Gesichts mit den Zähnen
+KLEE | Pflanze mit drei oder vier Blättern
+KRESSE | Kraut aufs Butterbrot
+KROKUS | Früher Frühlingsblüher
+LAVENDEL | Lila duftende Pflanze aus der Provence
+LÄRCHE | Nadelbaum, der im Herbst kahl wird
+LÖWENZAHN | Pusteblume
+MAGNOLIE | Baum mit großen Blüten
+MARGERITE | Weiße Wiesenblume
+MINZE | Erfrischendes Kraut für Tee
+MISTEL | Pflanze, unter der man sich küsst
+MOHN | Rote Feldblume
+NARZISSE | Osterglocke
+OLEANDER | Kübelpflanze aus dem Süden
+ORCHIDEE | Edle Zimmerblume
+PALME | Baum am Strand im Süden
+PAPPEL | Hoher, schlanker Baum
+PETERSILIE | Grünes Küchenkraut
+PRIMEL | Bunte Frühlingsblume im Topf
+RASEN | Kurz gemähte Grasfläche
+REBE | Pflanze, an der Trauben wachsen
+ROSMARIN | Würziges Kraut mit Nadeln
+SALBEI | Heilkraut für den Hals
+SCHILF | Pflanze am Ufer
+SEEROSE | Blume auf dem Teich
+STRAUCH | Busch
+THYMIAN | Würzkraut aus dem Mittelmeerraum
+ULME | Laubbaum
+WEIDE | Baum am Bach | Grasland für Kühe
+WEINSTOCK | Pflanze für Trauben
+ZEDER | Nadelbaum des Libanon
+ZYPRESSE | Schlanker Baum in der Toskana
+KOMPOST | Haufen aus Gartenabfällen
+GIESSKANNE | Gefäß zum Blumengießen
+HARKE | Gartengerät mit Zinken
+SPATEN | Werkzeug zum Umgraben
+SCHUBKARRE | Einrädriges Transportgerät im Garten
+SAAT | Ausgestreute Samen
+ERNTE | Einbringen der Feldfrüchte
+UNKRAUT | Ungewolltes Grün im Beet
+VOGELHAUS | Futterstelle für Vögel
+# --- Erweiterung: Natur, Erde, Himmel ---
+ATLANTIK | Ozean zwischen Europa und Amerika
+BUCHT | Meeresarm im Land
+DÜNE | Sandhügel am Meer
+EBBE | Niedrigwasser
+FLUT | Hochwasser im Gezeitenwechsel
+FJORD | Meeresarm in Norwegen
+GEBIRGE | Viele Berge zusammen
+GEZEITEN | Ebbe und Flut
+GIPFEL | Höchster Punkt des Berges
+GLETSCHER | Eisstrom im Gebirge
+GRANIT | Hartes Gestein
+HALBINSEL | Land, fast von Wasser umgeben
+HORIZONT | Linie zwischen Himmel und Erde
+KLIPPE | Steiler Fels am Meer
+KONTINENT | Erdteil
+KRATER | Trichter im Vulkan
+LAVA | Glühendes Gestein aus dem Vulkan
+LAWINE | Schneemassen, die den Berg hinabstürzen
+MARMOR | Edles Gestein für Statuen
+MOOR | Sumpfige Landschaft
+OZEAN | Weltmeer
+PAZIFIK | Größter Ozean
+PRÄRIE | Grasland in Nordamerika
+SAVANNE | Grasland in Afrika
+SCHLUCHT | Enges, tiefes Tal
+STEPPE | Weites, trockenes Grasland
+SUMPF | Nasser, weicher Boden
+UFER | Rand eines Gewässers
+URWALD | Dichter Wald in den Tropen
+WASSERFALL | Wasser, das in die Tiefe stürzt
+ARKTIS | Gebiet am Nordpol
+POL | Nord- oder Südende der Erde
+ÄQUATOR | Linie um die Mitte der Erde
+GALAXIE | Sternsystem wie die Milchstraße
+UNIVERSUM | Weltall
+ASTRONAUT | Raumfahrer
+MARS | Roter Planet
+VENUS | Abendstern
+JUPITER | Größter Planet
+SATURN | Planet mit Ringen
+MERKUR | Planet, der der Sonne am nächsten ist
+NEPTUN | Blauer, äußerer Planet
+SATELLIT | Kreist um die Erde
+TELESKOP | Fernrohr für die Sterne
+FINSTERNIS | Verdunkelung von Sonne oder Mond
+ORKAN | Sehr schwerer Sturm
+TORNADO | Wirbelsturm
+GRAUPEL | Kleine Eiskörner
+REIF | Gefrorener Tau
+TAUWETTER | Wenn Schnee schmilzt
+DÜRRE | Lange Trockenheit
+HITZE | Große Wärme
+KÄLTE | Starke Kühle
+DÄMMERUNG | Zwischen Tag und Nacht
+# --- Erweiterung: Essen & Trinken ---
+APRIKOSE | Orange Steinfrucht, auch Marille
+AUBERGINE | Lila Gemüse
+AVOCADO | Grüne Frucht für Guacamole
+BACKPULVER | Lässt den Kuchen aufgehen
+BAGUETTE | Langes französisches Brot
+BLAUBEERE | Färbt die Zunge blau
+BLUMENKOHL | Weißes Kohlgemüse
+BOULETTE | Gebratenes Hackfleischbällchen
+BRATAPFEL | Winterlicher Ofenapfel
+BRATWURST | Wurst vom Grill
+BROKKOLI | Grünes Röschen-Gemüse
+BRÜHE | Klare Suppe
+CURRY | Gewürzmischung aus Indien
+ESPRESSO | Kleiner, starker Kaffee
+FENCHEL | Gemüse mit Anisgeschmack
+FRIKADELLE | Hackfleischbällchen
+GOULASCH | Ungarischer Fleischeintopf
+GRAUPEN | Gerstenkörner für Suppe
+GRIESS | Grob gemahlenes Getreide für Brei
+GUGELHUPF | Napfkuchen mit Loch
+HEFE | Lässt den Teig aufgehen
+INGWER | Scharfe Knolle
+KAPERN | Würzige Knospen in Essig
+KARAMELL | Gebrannter Zucker
+KEFIR | Gegorenes Milchgetränk
+KNÖDEL | Kloß
+KOMPOTT | Gekochtes Obst
+KOTELETT | Fleischstück mit Knochen
+KRAPFEN | Gefülltes Siedegebäck
+KRÄUTER | Petersilie, Schnittlauch und Co.
+LAKRITZ | Schwarze Süßigkeit
+LASAGNE | Nudelauflauf in Schichten
+LEBKUCHEN | Weihnachtsgebäck aus Nürnberg
+MAKRONE | Gebäck aus Kokos oder Mandeln
+MANDEL | Nuss, auch als Marzipan
+MARZIPAN | Süßes aus Mandeln
+MILCHREIS | Süßer Reisbrei
+MOZZARELLA | Italienischer Weichkäse
+MUSKAT | Gewürznuss
+NOUGAT | Nussiges Konfekt
+OREGANO | Pizzagewürz
+PASTA | Italienisch für Nudeln
+PILZSUPPE | Suppe aus dem Wald
+PISTAZIE | Grüne Nuss
+PLÄTZCHEN | Kekse zur Weihnachtszeit
+POMMES | Frittierte Kartoffelstäbchen
+PORRIDGE | Haferbrei
+QUICHE | Herzhafter Kuchen aus Frankreich
+RAVIOLI | Gefüllte Teigtaschen
+RHABARBER | Saures Stangengemüse für Kuchen
+ROSINE | Getrocknete Weintraube
+ROULADE | Gefüllte, gerollte Fleischscheibe
+RÜHREI | Verquirlte Eier aus der Pfanne
+SAUERKRAUT | Gegorener Weißkohl
+SCHNITZEL | Paniertes Fleisch, Wiener Art
+SEMMEL | Brötchen in Bayern
+SPAGHETTI | Lange, dünne Nudeln
+SPÄTZLE | Schwäbische Eiernudeln
+STOLLEN | Weihnachtsgebäck aus Dresden
+STRUDEL | Apfelgebäck aus Wien
+TOAST | Geröstetes Brot
+TOFU | Quark aus Sojabohnen
+VANILLE | Gewürzschote für Pudding
+WALNUSS | Nuss, die aussieht wie ein Gehirn
+WIENER | Würstchenart
+ZUCCHINI | Grünes Kürbisgemüse
+ZWIEBACK | Zweimal gebackenes Brot
+SIRUP | Dickflüssiger Zuckersaft
+MOST | Frisch gepresster Fruchtsaft
+SCHORLE | Saft mit Sprudel
+SMOOTHIE | Püriertes Obstgetränk
+LEBERWURST | Streichwurst
+SALAMI | Luftgetrocknete Wurst
+GOUDA | Holländischer Käse
+ABENDBROT | Mahlzeit am Abend
+PICKNICK | Essen im Grünen
+NACHTISCH | Süßes nach dem Essen
+BUFFET | Essen zur Selbstbedienung
+REZEPT | Anleitung zum Kochen
+KOCHBUCH | Buch voller Rezepte
+SCHÜSSEL | Tiefes Gefäß für Salat
+SIEB | Lässt Wasser durch, hält Nudeln zurück
+TOASTER | Gerät für knuspriges Brot
+MIXER | Küchengerät zum Pürieren
+SERVIETTE | Tuch zum Mundabwischen
+TABLETT | Brett zum Servieren
+# --- Erweiterung: Haus, Möbel, Alltag ---
+BALKON | Austritt an der Hauswand
+TERRASSE | Platz vor dem Haus zum Sitzen
+GARAGE | Haus für das Auto
+DACHBODEN | Raum unter dem Dach
+FLUR | Gang in der Wohnung
+DIELE | Eingangsbereich | Holzbrett im Boden
+KAMIN | Offene Feuerstelle im Haus
+HEIZUNG | Wärmt im Winter
+GARDINE | Vorhang am Fenster
+VORHANG | Stoff vor dem Fenster
+JALOUSIE | Lamellen vor dem Fenster
+KOMMODE | Möbel mit Schubladen
+SCHUBLADE | Ausziehbares Fach
+VITRINE | Glasschrank
+HOCKER | Stuhl ohne Lehne
+LIEGESTUHL | Stuhl für den Strand
+MATRATZE | Liegt im Bett
+BETTDECKE | Wärmt beim Schlafen
+STECKDOSE | Hier kommt der Strom heraus
+SCHALTER | Macht das Licht an
+GLÜHBIRNE | Leuchtmittel in der Lampe
+WÄSCHE | Kleidung, die gewaschen wird
+KLAMMER | Hält Wäsche auf der Leine
+LEINE | Seil für Wäsche oder Hund
+MÜLLEIMER | Behälter für Abfall
+PUTZLAPPEN | Tuch zum Wischen
+SCHWAMM | Saugt Wasser auf
+HANDCREME | Pflegt die Haut der Hände
+SHAMPOO | Haarwaschmittel
+DUSCHE | Wasser von oben im Bad
+WANNE | Gefäß zum Baden
+HAUSTÜR | Eingangstür
+TÜRKLINKE | Griff an der Tür
+AUFZUG | Fährt Personen nach oben
+FAHRSTUHL | Anderes Wort für Aufzug
+NOTIZBLOCK | Zettel zum Aufschreiben
+BLEISTIFT | Stift mit Mine aus Graphit
+ANSPITZER | Macht den Bleistift spitz
+KLEBSTOFF | Leim
+UMSCHLAG | Hülle für den Brief
+POSTKARTE | Karte mit Gruß
+KOPFHÖRER | Musik nur für die eigenen Ohren
+TASTATUR | Eingabegerät mit Buchstaben
+BILDSCHIRM | Anzeige am Computer
+DRUCKER | Bringt Text aufs Papier
+TABLET | Flacher Computer zum Wischen
+LADEKABEL | Lädt das Handy auf
+WECKRUF | Klingeln am Morgen
+FEUERZEUG | Macht Feuer auf Knopfdruck
+WAAGE | Zeigt das Gewicht an
+GELDBEUTEL | Hier steckt das Geld
+ARMBANDUHR | Uhr am Handgelenk
+OHRRING | Schmuck am Ohr
+ARMBAND | Schmuck am Handgelenk
+BROSCHE | Anstecknadel als Schmuck
+HALSKETTE | Schmuck um den Hals
+# --- Erweiterung: Berufe, Menschen, Gesellschaft ---
+APOTHEKER | Verkauft Arzneimittel
+ARCHITEKT | Plant Häuser
+ASTRONOM | Erforscht die Sterne
+AUTOR | Schreibt Bücher
+BANKER | Arbeitet bei der Bank
+BILDHAUER | Erschafft Statuen
+BOTE | Überbringt Nachrichten
+DACHDECKER | Arbeitet oben auf dem Haus
+DETEKTIV | Löst Kriminalfälle
+DIRIGENT | Leitet das Orchester
+ELEKTRIKER | Verlegt Leitungen
+ERFINDER | Denkt sich Neues aus
+FAHRER | Lenkt das Fahrzeug
+FEUERWEHR | Löscht Brände
+FLEISCHER | Metzger
+FORSCHER | Sucht nach neuem Wissen
+FOTOGRAF | Macht Bilder mit der Kamera
+GÄRTNERIN | Pflegt den Garten
+HANDWERKER | Arbeitet mit den Händen
+HEBAMME | Hilft bei der Geburt
+HIRTE | Hütet die Schafe
+IMKER | Hält Bienen
+INGENIEUR | Konstruiert Maschinen
+JOURNALIST | Schreibt für die Zeitung
+KASSIERER | Sitzt an der Kasse
+KELLNER | Bringt das Essen ins Restaurant
+KONDITOR | Macht Torten und Pralinen
+KÜNSTLER | Malt, singt oder bildhauert
+LOKFÜHRER | Fährt den Zug
+MATROSE | Seemann
+MAURER | Baut Mauern
+MECHANIKER | Repariert Autos
+METZGER | Verkauft Fleisch und Wurst
+MÜLLER | Mahlt das Korn
+NOTAR | Beglaubigt Verträge
+OPTIKER | Verkauft Brillen
+PFARRER | Geistlicher in der Kirche
+PFLEGER | Kümmert sich um Kranke
+PROFESSOR | Lehrt an der Universität
+RICHTERIN | Urteilt vor Gericht
+SCHÄFER | Hütet Schafe
+SCHMIED | Bearbeitet glühendes Eisen
+SCHREINER | Tischler in Süddeutschland
+SOLDAT | Dient in der Armee
+STEWARDESS | Begleitet Fluggäste
+TÄNZERIN | Bewegt sich kunstvoll zur Musik
+TÖPFER | Formt Gefäße aus Ton
+TRAINER | Leitet das Training
+UHRMACHER | Repariert Uhren
+VERKÄUFER | Bedient im Laden
+WINZER | Baut Wein an
+ZAHNARZT | Kümmert sich um die Zähne
+ZIMMERMANN | Baut Dachstühle aus Holz
+ZÖLLNER | Kontrolliert an der Grenze
+NACHBARIN | Wohnt nebenan
+EHEMANN | Gatte
+EHEFRAU | Gattin
+GROSSVATER | Opa
+ENKELIN | Tochter des eigenen Kindes
+COUSIN | Sohn von Onkel oder Tante
+COUSINE | Tochter von Onkel oder Tante
+SCHWAGER | Bruder des Ehepartners
+PATE | Begleitet ein Kind ab der Taufe
+ZWILLING | Geschwister, am selben Tag geboren
+WITWER | Mann, dessen Frau gestorben ist
+BRAUTPAAR | Die beiden bei der Hochzeit
+BRÄUTIGAM | Mann bei der Hochzeit
+JUGEND | Zeit zwischen Kindheit und Erwachsensein
+KINDHEIT | Die ersten Lebensjahre
+SENIOR | Älterer Mensch
+RENTNER | Nicht mehr berufstätig
+MANNSCHAFT | Team
+VEREIN | Gruppe mit gemeinsamem Hobby
+GEMEINDE | Dorf oder kleine Stadt als Verwaltung
+RATHAUS | Sitz des Bürgermeisters
+BÜRGER | Einwohner
+NACHRICHT | Neuigkeit
+GESCHICHTE | Erzählung | Schulfach über die Vergangenheit
+ERINNERUNG | Gedanke an Vergangenes
+ABENTEUER | Spannendes Erlebnis
+AUSFLUG | Kurze Reise für einen Tag
+EINLADUNG | Bitte, zu Besuch zu kommen
+GESPRÄCH | Unterhaltung zwischen Menschen
+GEHEIMNIS | Was niemand wissen soll
+VERTRAUEN | Glaube an die Ehrlichkeit eines anderen
+ZUFALL | Was ohne Absicht geschieht
+ERFOLG | Gutes Ergebnis
+GEWINN | Was man beim Lotto bekommt
+PREIS | Belohnung im Wettbewerb | Was etwas kostet
+MEDAILLE | Auszeichnung beim Sport
+POKAL | Siegerpreis in Becherform
+URKUNDE | Bescheinigung auf Papier
+ZEUGNIS | Bekommt man am Ende des Schuljahres
+KLASSE | Gruppe von Schülern | Prima, toll
+PRÜFUNG | Test, Examen
+DIKTAT | Schreibübung nach Ansage
+ALPHABET | Alle Buchstaben von A bis Z
+MATHEMATIK | Schulfach mit Zahlen
+ERDKUNDE | Schulfach über Länder
+BIOLOGIE | Lehre vom Leben
+CHEMIE | Lehre von den Stoffen
+PHYSIK | Lehre von Kräften und Energie
+STUDENT | Lernt an der Universität
+SCHÜLER | Lernt in der Schule
+SCHULHOF | Platz für die Pause
+FÜLLER | Schreibgerät mit Tinte
+ATLAS | Buch mit Landkarten
+LEXIKON | Nachschlagewerk
+BIBLIOTHEK | Haus voller Bücher
+# --- Erweiterung: Freizeit, Kultur, Sport ---
+AKKORDEON | Zieh-Instrument mit Tasten
+CELLO | Großes Streichinstrument zwischen den Knien
+HARMONIKA | Instrument zum Ziehen oder Blasen
+KONTRABASS | Größtes Streichinstrument
+POSAUNE | Blechblasinstrument mit Zug
+SAXOFON | Blasinstrument im Jazz
+TUBA | Tiefstes Blechblasinstrument
+XYLOFON | Schlaginstrument mit Holzplatten
+ORCHESTER | Großes Musikensemble
+KONZERT | Musikaufführung
+MELODIE | Tonfolge eines Liedes
+NOTE | Musikzeichen | Schulbewertung
+REFRAIN | Kehrreim im Lied
+RHYTHMUS | Takt der Musik
+SCHLAGER | Beliebtes deutsches Lied
+VOLKSLIED | Altes, überliefertes Lied
+KINDERLIED | Lied für die Kleinen
+OPERETTE | Leichte Oper
+MUSICAL | Bühnenstück mit Gesang und Tanz
+BÜHNE | Hier treten Schauspieler auf
+APPLAUS | Beifall
+PUBLIKUM | Zuschauer
+KOMÖDIE | Lustiges Theaterstück
+TRAGÖDIE | Trauriges Theaterstück
+REGISSEUR | Leitet die Dreharbeiten
+DREHBUCH | Text für den Film
+KOSTÜM | Verkleidung
+MASKE | Bedeckt das Gesicht
+GEMÄLDE | Gemaltes Bild
+AQUARELL | Bild mit Wasserfarben
+SKULPTUR | Kunstwerk aus Stein oder Holz
+GALERIE | Ausstellungsraum für Kunst
+LEINWAND | Darauf malt der Künstler | Hier läuft der Film
+STAFFELEI | Gestell für das Gemälde
+PALETTE | Brett für die Farben des Malers
+FARBKASTEN | Malkasten
+ZEICHNUNG | Bild mit dem Stift
+COMIC | Bildergeschichte mit Sprechblasen
+FABEL | Tiergeschichte mit Moral
+LEGENDE | Alte Erzählung | Erklärung auf der Karte
+KRIMI | Spannende Geschichte um ein Verbrechen
+BIOGRAFIE | Lebensgeschichte
+TAGEBUCH | Buch für persönliche Notizen
+POESIE | Dichtkunst
+REIM | Gleichklang am Versende
+STROPHE | Abschnitt eines Gedichts
+KAPITEL | Abschnitt eines Buches
+SEITE | Blatt im Buch
+TITEL | Name eines Buches
+DICHTER | Schreibt Gedichte
+BUCHHANDEL | Verkauft Bücher
+HANDBALL | Mannschaftssport mit Wurf
+VOLLEYBALL | Ballsport über das Netz
+BASKETBALL | Ball in den Korb
+HOCKEY | Sport mit Schläger und kleinem Ball
+BADMINTON | Federballsport
+BOXEN | Kampfsport mit Handschuhen
+RINGEN | Kampfsport auf der Matte
+JUDO | Japanischer Kampfsport
+TURNEN | Sport an Reck und Barren
+MARATHON | Langer Lauf über 42 Kilometer
+SPRINT | Kurzer, schneller Lauf
+STAFFEL | Lauf mit Stabübergabe
+HÜRDE | Hindernis beim Laufen
+KEGELN | Sport mit neun Pins
+BOWLING | Kegeln mit zehn Pins
+SEGELN | Mit dem Wind übers Wasser
+RUDERN | Boot mit Riemen fortbewegen
+SURFEN | Auf Wellen reiten
+TAUCHEN | Unter Wasser schwimmen
+ANGELRUTE | Gerät zum Fische fangen
+SCHWIMMBAD | Ort zum Baden
+SAUNA | Heißer Raum zum Schwitzen
+JOGGEN | Gemütlich laufen
+RADFAHREN | Auf dem Zweirad unterwegs
+KLETTERN | An Felsen hinaufsteigen
+SKIFAHREN | Auf Brettern den Hang hinab
+RODELN | Schlittenfahren
+EISLAUF | Sport auf Kufen
+SPIELKARTE | Karte für Skat und Co.
+DOMINO | Spiel mit Steinen und Punkten
+MEMORY | Paare finden mit Karten
+MURMEL | Kleine Glaskugel zum Spielen
+JOJO | Spielzeug an der Schnur
+SANDKASTEN | Hier spielen Kinder mit Sand
+WIPPE | Spielgerät für zwei
+KARUSSELL | Dreht sich auf dem Jahrmarkt
+RIESENRAD | Großes Rad auf dem Rummel
+JAHRMARKT | Rummel mit Fahrgeschäften
+LUFTBALLON | Aufgeblasener Ballon
+GIRLANDE | Bunte Dekoration für Feste
+KONFETTI | Bunte Papierschnipsel
+LAMPION | Papierlaterne
+LATERNE | Licht beim Martinsumzug
+FEUERWERK | Bunte Raketen an Silvester
+NIKOLAUS | Kommt am 6. Dezember
+CHRISTKIND | Bringt die Geschenke am Heiligabend
+OSTERHASE | Versteckt die Eier
+OSTEREI | Bemaltes Ei zu Ostern
+TANNENBAUM | Weihnachtsbaum
+SCHNEEMANN | Figur aus Schnee mit Karottennase
+KARNEVAL | Fasching im Rheinland
+MUTTERTAG | Tag im Mai für die Mama
+ERNTEDANK | Fest im Herbst
+# --- Erweiterung: Reisen, Verkehr, Orte ---
+AUTOBAHN | Schnellstraße
+BAUSTELLE | Hier wird gebaut
+BENZIN | Treibstoff fürs Auto
+FÄHRE | Schiff für Autos und Menschen
+FAHRKARTE | Ticket für Bus und Bahn
+FAHRPLAN | Zeigt, wann der Bus kommt
+GEPÄCK | Koffer und Taschen
+GRENZE | Linie zwischen zwei Ländern
+KREUZUNG | Hier treffen sich Straßen
+LANDKARTE | Zeigt Länder und Städte
+LASTWAGEN | Großes Transportfahrzeug
+LEUCHTTURM | Weist Schiffen den Weg
+MOTORRAD | Zweirad mit Motor
+PARKPLATZ | Hier stellt man das Auto ab
+PASS | Ausweis für Reisen | Weg über den Berg
+POLIZEI | Sorgt für Sicherheit
+REISEBUS | Bus für Ausflüge
+SEILBAHN | Fährt am Seil den Berg hinauf
+SPEDITION | Transportunternehmen
+STAU | Autos stehen still
+SURFBRETT | Brett für die Wellen
+TANKSTELLE | Hier gibt es Benzin
+WOHNMOBIL | Auto mit Bett und Küche
+WOHNWAGEN | Anhänger zum Campen
+CAMPING | Urlaub mit Zelt
+PENSION | Kleines Gasthaus | Rente
+SOUVENIR | Andenken aus dem Urlaub
+SANDBURG | Bauwerk am Strand
+AUSSICHT | Blick in die Ferne
+WANDERWEG | Pfad durch die Natur
+BERGHÜTTE | Unterkunft in den Bergen
+DORFPLATZ | Mitte des Dorfes
+MARKTPLATZ | Platz mit Ständen
+SPIELWIESE | Rasen zum Toben
+FRIEDHOF | Ort der Gräber
+KAPELLE | Kleine Kirche | Musikgruppe
+KLOSTER | Hier leben Mönche
+DOM | Große Kirche
+PALAST | Prächtiger Herrschersitz
+FESTUNG | Befestigte Burg
+RUINE | Überrest eines Bauwerks
+PYRAMIDE | Bauwerk der alten Ägypter
+DENKMAL | Erinnerungsbau
+BRUNNEN | Wasserstelle | Zierwasser auf dem Platz
+APOTHEKE | Hier gibt es Medizin
+BÄCKEREI | Hier gibt es frisches Brot
+METZGEREI | Hier gibt es Wurst
+SUPERMARKT | Großes Lebensmittelgeschäft
+SPARKASSE | Bank
+POSTAMT | Hier gibt man Pakete auf
+TIERHEIM | Zuhause für Tiere ohne Besitzer
+BAUERNHOF | Hof mit Kühen und Hühnern
+SCHEUNE | Lager für Heu
+MÜHLE | Hier wird Korn gemahlen
+WINDMÜHLE | Mühle mit Flügeln
+LEUCHTE | Lampe
+# --- Erweiterung: Geografie ---
+AMSTERDAM | Hauptstadt der Niederlande
+BRÜSSEL | Hauptstadt Belgiens
+DUBLIN | Hauptstadt Irlands
+HELSINKI | Hauptstadt Finnlands
+KOPENHAGEN | Hauptstadt Dänemarks
+LISSABON | Hauptstadt Portugals
+STOCKHOLM | Hauptstadt Schwedens
+WARSCHAU | Hauptstadt Polens
+BUDAPEST | Hauptstadt Ungarns
+MOSKAU | Hauptstadt Russlands
+KAIRO | Hauptstadt Ägyptens
+TOKIO | Hauptstadt Japans
+PEKING | Hauptstadt Chinas
+OTTAWA | Hauptstadt Kanadas
+CANBERRA | Hauptstadt Australiens
+MÜNCHEN | Hauptstadt Bayerns
+STUTTGART | Hauptstadt Baden-Württembergs
+HANNOVER | Hauptstadt Niedersachsens
+KIEL | Hauptstadt Schleswig-Holsteins
+MAINZ | Hauptstadt von Rheinland-Pfalz
+ERFURT | Hauptstadt Thüringens
+SCHWERIN | Hauptstadt Mecklenburg-Vorpommerns
+POTSDAM | Hauptstadt Brandenburgs
+WIESBADEN | Hauptstadt Hessens
+MAGDEBURG | Hauptstadt Sachsen-Anhalts
+LEIPZIG | Messestadt in Sachsen
+NÜRNBERG | Stadt des Christkindlesmarkts
+FRANKFURT | Bankenstadt am Main
+HEIDELBERG | Romantische Universitätsstadt am Neckar
+LÜBECK | Stadt des Marzipans
+AACHEN | Stadt Karls des Großen
+WEIMAR | Stadt Goethes und Schillers
+VENEDIG | Stadt der Gondeln
+FLORENZ | Hauptstadt der Toskana
+NEAPEL | Stadt am Vesuv
+MAILAND | Modestadt in Norditalien
+ZÜRICH | Größte Stadt der Schweiz
+SALZBURG | Geburtsstadt Mozarts
+INNSBRUCK | Stadt in Tirol
+GRAZ | Stadt in der Steiermark
+BODENSEE | Großer See an drei Ländern
+CHIEMSEE | Bayerisches Meer
+NORDSEE | Meer mit Ebbe und Flut
+OSTSEE | Meer im Norden ohne große Gezeiten
+MOSEL | Weinfluss zum Rhein
+WESER | Fluss durch Bremen
+ODER | Grenzfluss zu Polen
+NECKAR | Fluss durch Heidelberg
+ISAR | Fluss durch München
+SPREE | Fluss durch Berlin
+EMS | Fluss in Niedersachsen
+INN | Alpenfluss, mündet bei Passau in die Donau
+THEMSE | Fluss durch London
+SEINE | Fluss durch Paris
+TIBER | Fluss durch Rom
+WOLGA | Längster Fluss Europas
+AMAZONAS | Riesiger Fluss in Südamerika
+ZUGSPITZE | Höchster Berg Deutschlands
+BROCKEN | Höchster Berg im Harz
+EIFEL | Mittelgebirge mit Maaren
+TAUNUS | Mittelgebirge bei Frankfurt
+ALLGÄU | Voralpenland in Bayern
+NORWEGEN | Land der Fjorde
+SCHWEDEN | Land der Elche
+FINNLAND | Land der tausend Seen
+DÄNEMARK | Nördlicher Nachbar Deutschlands
+ENGLAND | Teil Großbritanniens mit London
+IRLAND | Grüne Insel
+SCHOTTLAND | Land der Dudelsäcke
+PORTUGAL | Land am Atlantik mit Lissabon
+SCHWEIZ | Alpenland mit Bern
+UNGARN | Land mit Budapest
+TÜRKEI | Land zwischen Europa und Asien
+ÄGYPTEN | Land der Pyramiden
+MAROKKO | Land in Nordafrika
+BRASILIEN | Größtes Land Südamerikas
+MEXIKO | Land der Azteken
+PERU | Land der Inka
+AUSTRALIEN | Kontinent der Kängurus
+AMERIKA | Kontinent im Westen
+ANTARKTIS | Eiskontinent am Südpol
+MALLORCA | Beliebte Ferieninsel
+KRETA | Größte Insel Griechenlands
+SIZILIEN | Insel vor der Stiefelspitze Italiens
+HELGOLAND | Hochseeinsel in der Nordsee
+FEHMARN | Ostseeinsel mit Brücke
+ISLAND | Insel der Geysire
+GRÖNLAND | Größte Insel der Welt
+
+# ======================================================================
+# Mittlere (2:) und knifflige (3:) Fragen – eigene Texte von Rätselhimmel
+# Stilmittel: Umschreibung, Doppeldeutigkeit, Lückensatz, Fachbegriff, Augenzwinkern
+# ======================================================================
+# --- Klassische Rätselwörter (kurz und knifflig) ---
+ARA | 2: Großer, bunter Papagei | 3: Papageienart mit drei Buchstaben
+KEA | 2: Bergpapagei aus Neuseeland | 3: Papagei, der gern Autos zerlegt
+GNU | 2: Afrikanische Antilope mit Bart | 3: Huftier auf großer Wanderung durch die Serengeti
+EHE | Bund fürs Leben | 2: Wird vor dem Standesamt geschlossen | 3: Silber nach 25, Gold nach 50 Jahren
+AHR | 2: Weinfluss in der Eifel | 3: Linker Nebenfluss des Rheins bei Remagen
+LAHN | 2: Fluss durch Marburg und Gießen | 3: Rechter Nebenfluss des Rheins bei Koblenz
+SAALE | 2: Fluss durch Halle und Jena | 3: Größter Nebenfluss der Elbe aus Thüringen
+ILLER | 2: Fluss im Allgäu | 3: Mündet bei Ulm in die Donau
+ELLE | 2: Knochen im Unterarm | 3: Altes Längenmaß, auch ein Unterarmknochen
+ODE | 2: Feierliches Gedicht | 3: Schillers „An die Freude“ ist eine
+EMU | 2: Großer Laufvogel aus Australien | 3: Wappentier Australiens neben dem Känguru
+ELAN | 2: Schwung, Begeisterung | 3: Wer ihn hat, legt los
+ETUI | 2: Kleines Futteral für die Brille | 3: Schutzhülle, nicht nur für Stifte
+OASE | Wasserstelle in der Wüste | 2: Grüner Fleck im Sand | 3: Ruhiger Ort inmitten von Hektik
+AGAVE | 2: Wüstenpflanze, aus der Tequila gemacht wird | 3: Sukkulente mit dicken, spitzen Blättern
+ADER | 2: Blutgefäß | 3: Hat der Erfinder für Technik, der Musiker für Musik
+ALM | 2: Bergweide im Sommer | 3: Dort sitzt der Senner, wenn die Kühe oben sind
+ARIE | 2: Sologesang in der Oper | 3: Glanznummer der Sopranistin
+ASS | 2: Höchste Spielkarte | 3: Ein Meister seines Fachs – oder ein Aufschlag, den keiner kriegt
+ATOM | 2: Kleinster Baustein eines Elements | 3: Griechisch „das Unteilbare“
+AXT | 2: Werkzeug des Holzfällers | 3: Im Haus erspart sie angeblich den Zimmermann
+BOA | 2: Riesenschlange | 3: Federschal und Würgeschlange zugleich
+DUO | 2: Paar auf der Bühne | 3: Zwei, die zusammen auftreten
+EBER | 2: Männliches Schwein | 3: Keiler im Hausstall
+EGEL | 2: Blutsauger im Teich | 3: Wurm, der früher in der Medizin eingesetzt wurde
+EKEL | 2: Starke Abneigung | 3: Bei Spinnen empfinden ihn viele
+ENTE | Quakender Wasservogel | 2: Falschmeldung in der Zeitung | 3: Französisches Kultauto (Spitzname)
+ERZ | 2: Gestein mit Metall | 3: Wird im Bergwerk gefördert und im Hochofen geschmolzen
+ESPE | 2: Zitterpappel | 3: Ihr Laub zittert sprichwörtlich
+EULE | Nachtvogel mit großen Augen | 2: Vogel der Weisheit | 3: Wer sie nach Athen trägt, tut Überflüssiges
+GAUL | 2: Altes Pferd | 3: Einem geschenkten schaut man nicht ins Maul
+GIER | 2: Maßloses Verlangen | 3: Eine der sieben Todsünden, auch Habsucht
+HAI | Raubfisch mit spitzen Zähnen | 2: Weißer Jäger der Meere | 3: In der Finanzwelt ein skrupelloser Investor
+HERD | Darauf wird gekocht | 2: Mittelpunkt der Küche | 3: Eigener ist Goldes wert
+IGLU | 2: Haus aus Schneeblöcken | 3: Kuppelbau der Inuit
+IRIS | 2: Regenbogenhaut im Auge | 3: Schwertlilie und Teil des Auges
+KAJAK | 2: Paddelboot der Inuit | 3: Wort, das man vorwärts und rückwärts gleich liest – auf dem Wasser
+KIEL | 2: Längsbalken am Schiffsboden | 3: Landeshauptstadt und Rückgrat des Schiffes
+KNIRPS | 2: Kleines Kind | 3: Kleiner Kerl – und ein Taschenschirm
+LAUS | 2: Kleiner Parasit im Haar | 3: Ist einem über die Leber gelaufen
+LEU | 2: Löwe (dichterisch) | 3: Rumänische Währung
+LIDO | 2: Badestrand bei Venedig | 3: Italienisch für Strand, berühmt bei Venedig
+LOK | 2: Zieht den Zug | 3: Kurzform des Schienenzugpferds
+MOTTE | Nachtfalter, der Kleidung anknabbert | 3: Sie lässt sich im Pullover die Fäden schmecken
+NIL | Längster Fluss Afrikas | 2: Fluss der Pharaonen | 3: Hier fließt Wasser durch Kairo
+OBOE | 2: Holzblasinstrument mit Doppelrohrblatt | 3: Gibt im Orchester den Stimmton an
+OPAL | 2: Schillernder Edelstein | 3: Edelstein, der in allen Farben spielt
+ORT | 2: Platz, Stelle
+PEST | 2: Schwarzer Tod
+POL | 2: Ende der Erdachse | 3: Plus oder minus an der Batterie
+REH | Scheues Waldtier | 2: Bambis Mutter war eins | 3: Kitz als Kind, Bock als Vater
+ROSS | 2: Stolzes Pferd | 3: Darauf sitzt, wer überheblich ist
+RUM | 2: Getränk aus Zuckerrohr
+SPAT | 3: Glänzendes Mineral mit gut spaltbaren Kristallen
+STAR | 2: Berühmter Künstler | 3: Singvogel und Berühmtheit zugleich
+TANG | 2: Alge am Meeresgrund | 3: Grüner Bart der Felsen am Strand
+TAPIR | Tier mit kurzem Rüssel | 3: Rüsselträger, aber kein Elefant
+TEER | 2: Schwarze Masse für Straßen | 3: Klebriger Rest in der Raucherlunge
+TOGA | 2: Gewand der alten Römer | 3: Faltenreiches Obergewand im antiken Senat
+TUBA | Tiefstes Blechblasinstrument | 3: Das Schwergewicht der Blaskapelle
+UFO | 2: Unbekanntes Flugobjekt | 3: Kommt angeblich von weit her, gesichtet über Feldern
+ULME | Laubbaum | 2: Baum mit schiefen Blatträndern | 3: Baum, der von einem Pilz bedroht wird
+URNE | 2: Wahlbehälter | 3: Hier werfen wir am Wahlsonntag unsere Stimme hinein
+UHU | Größte Eule Europas | 2: Nachtjäger mit Federohren | 3: Größter Kauz – und Name eines Klebers
+VASE | 2: Gefäß für Blumen | 3: Steht auf dem Tisch und hält den Strauß
+ZAR | 2: Russischer Herrscher | 3: Kaiser im alten Russland
+ZEBU | 2: Buckelrind | 3: Rind mit Höcker aus Indien
+ZINK | 2: Bläulich-weißes Metall | 3: Metall für Dachrinnen
+ZINN | 2: Weiches Metall für Becher | 3: Daraus gegossen: Soldaten und Teller
+# --- Tiere ---
+HUND | Bellendes Haustier | 2: Vierbeiner, der Gassi geht | 3: Bester Freund des Menschen auf vier Pfoten
+KATZE | Schnurrendes Haustier | 2: Hat sieben Leben, sagt man | 3: Im Sack sollte man sie nicht kaufen
+MAUS | Kleines Nagetier mit langem Schwanz | 2: Zeigegerät am Computer | 3: Nagt in Kirche und Computer
+PFERD | Reittier mit Mähne | 2: Turngerät und Schachfigur | 3: Springt im Schach um die Ecke
+KUH | Milchgebendes Hoftier | 2: Weibliches Rind | 3: Heilig in Indien, lila in der Werbung
+SCHAF | Wolllieferant auf der Weide | 2: Gezählt beim Einschlafen | 3: Schwarzes gibt es in jeder Familie
+ZIEGE | Meckerndes Tier mit Bart | 2: Geiß | 3: Tier, das Heidi und Peter auf die Alm brachten
+SCHWEIN | Ringelschwanz-Tier auf dem Bauernhof | 2: Glücksbringer an Silvester | 3: Wer es hat, hat Glück gehabt
+HAHN | Er kräht am Morgen | 2: Gockel | 3: Dreht sich auf dem Kirchturm im Wind
+ESEL | Grautier mit langen Ohren | 2: Störrisches Lasttier | 3: Brücke für Vergessliche
+IGEL | Stacheliges Gartentier | 3: Rollt sich bei Gefahr zur Kugel
+FUCHS | Rotpelziger Schlaumeier im Märchen | 2: Reineke | 3: Schlauer Kopf mit buschigem Schwanz
+WOLF | Wildtier, das den Mond anheult | 2: Isegrim | 3: Kreidefresser im Märchen
+BAER | Großes Raubtier, das Honig liebt | 2: Petz | 3: Wer ihn aufbindet, erzählt Lügen
+LOEWE | König der Tiere | 2: Sternzeichen im Hochsommer | 3: Wappentier mit Mähne
+TIGER | Gestreifte Großkatze | 3: Freund von Winnie Puuh, der gern hüpft
+ZEBRA | Gestreiftes Pferd der Savanne | 2: Fußgängerüberweg (Tier) | 3: Schwarz auf weiß oder weiß auf schwarz?
+GIRAFFE | Tier mit dem längsten Hals | 3: Sieht im Zoo jedem über den Zaun
+ELEFANT | Dickhäuter mit Rüssel | 2: Vergisst nie etwas | 3: Gerät im Porzellanladen in Schwierigkeiten
+KAMEL | Wüstentier mit Höckern | 2: Wüstenschiff | 3: Geht leichter durch ein Nadelöhr als ein Reicher
+KROKODIL | Panzerechse im Fluss | 3: Weint angeblich falsche Tränen
+SCHLANGE | Kriechtier ohne Beine | 2: Wartereihe an der Kasse | 3: Steht man in ihr, wird man nicht gebissen
+FROSCH | Quakender Teichbewohner | 2: Im Hals hat ihn der Heisere | 3: Verwunschener Prinz im Märchen
+SCHNECKE | Langsames Tier mit Haus | 2: Zimtgebäck oder Weichtier | 3: Trägt ihr Eigenheim immer bei sich
+BIENE | Honigsammlerin | 2: Fleißiges Insekt im Stock | 3: Maja ist die bekannteste
+WESPE | Gelb-schwarzes Insekt mit Stachel | 3: Ungebetener Gast am Kuchenbuffet
+AMEISE | Fleißiges Krabbeltier im Hügel | 3: Trägt das Vielfache ihres Gewichts
+SPINNE | Achtbeiniger Netzbauer | 2: Webt ohne Webstuhl | 3: Morgens bringt sie Kummer und Sorgen
+KAEFER | Insekt mit Panzerflügeln | 2: Kultauto von VW (Spitzname) | 3: Insekt, das als Auto um die Welt fuhr
+ADLER | Greifvogel, Wappentier | 2: König der Lüfte | 3: Schwarzer Vogel im Bundeswappen
+EULE | Nachtvogel mit großen Augen
+RABE | Schwarzer, kluger Vogel | 2: Begleiter der Hexe | 3: Schlechte Eltern werden nach ihm benannt
+STORCH | Vogel, der der Sage nach die Babys bringt | 2: Adebar | 3: Klappert auf dem Dach
+SCHWAN | Weißer Wasservogel mit langem Hals
+TAUBE | Vogel auf dem Marktplatz | 2: Symbol des Friedens | 3: Lieber den Spatz in der Hand als sie auf dem Dach
+PINGUIN | Vogel im Frack, der nicht fliegt | 3: Befrackter Bewohner der Antarktis
+KUCKUCK | Vogel, der seine Eier fremden Nestern unterjubelt | 3: Ruft aus der Uhr
+SPECHT | Vogel, der an Bäume klopft | 3: Zimmermann des Waldes
+HIRSCH | Waldtier mit Geweih | 3: Röhrt im Herbst
+DACHS | Waldtier mit schwarz-weißem Kopf | 2: Grimbart | 3: Wer müde ist, schläft wie er
+BIBER | Baumeister mit plattem Schwanz | 3: Nagender Dammbauer
+MAULWURF | Unterirdischer Gräber | 3: Hinterlässt Hügel im Rasen
+WAL | Größtes Meerestier | 2: Säugetier, das Fontänen bläst | 3: Moby Dick war einer
+DELFIN | Kluger Meeressäuger, der springt | 3: Flipper war einer
+LACHS | Fisch, der flussaufwärts schwimmt | 3: Rosa Fisch für Bagels und Kanapees
+HERING | Fisch, oft eingelegt | 2: Hält die Zeltschnur | 3: Fisch und Zeltpflock zugleich
+KRAKE | Meerestier mit acht Armen | 2: Oktopus | 3: Tintenfisch mit acht Fangarmen
+PANDA | Schwarz-weißer Bambusfresser | 3: Wappentier eines großen Naturschutzverbands
+KOALA | Australischer Baumbewohner | 3: Verschläft den Tag im Eukalyptus
+KAENGURU | Hüpfendes Tier mit Beutel | 3: Trägt sein Kind im Bauchbeutel
+LAMA | Spuckendes Tier aus Südamerika | 2: Tibetischer Mönch | 3: Tier und Mönch mit gleichem Namen
+PONY | Kleines Pferd | 2: Frisur in die Stirn | 3: Kleines Pferd und Stirnfrisur
+FOHLEN | Pferdekind | 3: Gladbach-Spieler (Spitzname)
+DRACHE | Feuerspeiendes Fabeltier | 2: Fafnir war einer | 3: Siegfried besiegte ihn
+EINHORN | Fabelpferd mit einem Horn | 3: Fabelwesen und Bezeichnung für milliardenschwere Firmen
+OCHSE | Kastrierter Stier | 3: Steht sprichwörtlich wie vorm Berg
+LUCHS | Wildkatze mit Pinselohren | 3: Wer gut aufpasst, hat Augen wie er
+MARDER | Kleines Raubtier, das Autokabel anknabbert | 3: Nachtaktiver Kabelknabberer
+DACKEL | Kurzbeiniger Jagdhund | 2: Teckel | 3: Wurst auf vier Beinen
+PUDEL | Hund mit lockigem Fell | 3: Des ... Kern (Goethe)
+FLAMINGO | Rosa Vogel, steht auf einem Bein | 3: Wird rosa durch kleine Krebse
+FLEDERMAUS | Säugetier, das nachts fliegt | 3: Operette von Johann Strauss
+GEPARD | Schnellstes Landtier | 3: Sprintet mit über 100 Stundenkilometern
+GORILLA | Größter Menschenaffe | 3: Türsteher (umgangssprachlich)
+HUMMEL | Pelzige, brummende Biene | 3: Hat sie im Hintern, wer nicht stillsitzen kann
+HUMMER | Meerestier mit großen Scheren | 3: Wird vor dem Festessen rot
+NACHTIGALL | Vogel mit wunderschönem Gesang | 3: „Ick hör dir trapsen“
+PFAU | Vogel, der ein Rad schlägt | 3: Eitler Vogel mit Augen auf den Federn
+RAUPE | Wird zum Schmetterling | 2: Nimmersatt im Kinderbuch | 3: Kettenfahrzeug auf der Baustelle
+RENTIER | Zieht den Schlitten des Weihnachtsmanns | 3: Rudolph war eines
+SCHWALBE | Zugvogel, der tief fliegt, wenn es regnet | 2: Gespielter Sturz im Fußball | 3: Eine macht noch keinen Sommer
+STRAUSS | Größter Vogel der Welt | 2: Blumenbund | 3: Steckt den Kopf in den Sand (angeblich)
+WIESEL | Flinkes kleines Raubtier | 3: Wer flink ist, ist es wie dieses Tier
+ELCH | Großer Hirsch des Nordens | 3: Bekannt aus dem Test für Autos
+KATER | Männliche Katze | 2: Morgen nach dem Feiern | 3: Gestiefelt im Märchen
+# --- Natur & Wetter ---
+SONNE | Stern am Taghimmel | 2: Zentrum unseres Planetensystems | 3: Bringt es an den Tag
+MOND | Leuchtet nachts am Himmel | 2: Erdtrabant | 3: Hat ein Gesicht, aber nur eine sichtbare Seite
+STERN | Funkelt nachts am Himmel | 2: Leuchtet über dem Stall in Bethlehem | 3: Fünf davon gibt es für ein Spitzenhotel
+WOLKE | Weißes Gebilde am Himmel | 3: Auf der siebten schwebt der Verliebte
+REGEN | Wasser von oben | 3: Vom ihm in die Traufe kommen
+SCHNEE | Weiße Flocken im Winter | 3: Von gestern ist er, wenn er niemanden mehr interessiert
+NEBEL | Trübe Luft am Morgen | 3: Waschküche im Herbst
+WIND | Bewegte Luft | 3: Wird gemacht, wenn man übertreibt
+STURM | Sehr starker Wind | 3: Tobt im Wasserglas
+BLITZ | Lichtstrahl im Gewitter | 2: Fotolicht | 3: Schlägt nie zweimal an derselben Stelle ein
+DONNER | Grollen nach dem Blitz | 3: Folgt dem Wetter im Fluch
+REGENBOGEN | Bunter Bogen nach dem Regen | 3: An seinem Ende soll ein Topf Gold stehen
+BERG | Hohe Erhebung | 3: Über ihn ist, wer das Schlimmste hinter sich hat
+TAL | Senke zwischen Bergen | 3: Wer es durchschreitet, hat schwere Zeiten
+WALD | Viele Bäume | 3: Den sieht man vor lauter Bäumen nicht
+WIESE | Grasfläche mit Blumen | 3: Oktoberfestgelände in München (Kurzform)
+FLUSS | Fließendes Gewässer | 3: Kommt ins Rollen, was in ihn kommt
+SEE | Stehendes Gewässer | 2: Meer (die ...) | 3: Als Er ein Gewässer, als Sie das Meer
+MEER | Großes Salzwasser | 3: Wie Sand am ... – also in rauen Mengen
+STRAND | Sandiges Ufer am Meer | 3: Hier liegt man unter dem Pflaster, sagten die 68er
+INSEL | Land im Wasser | 3: Reif für sie ist, wer Urlaub braucht
+WELLE | Bewegt sich über das Meer | 2: Frisur oder Radiofrequenz | 3: Rollt durchs Stadion
+STEIN | Harter Brocken | 3: Fällt einem vom Herzen
+FELS | Großer Stein | 3: In der Brandung steht er unerschütterlich
+HOEHLE | Raum im Berg | 3: Hier wohnt der Löwe – sprichwörtlich
+WUESTE | Trockene Sandlandschaft | 3: Wohin man jemanden schickt, den man loswerden will
+VULKAN | Feuerspeiender Berg | 3: Ätna oder Vesuv
+QUELLE | Ursprung eines Baches | 2: Herkunft einer Information | 3: Muss der Journalist nennen – oder schützen
+BAUM | Hat Stamm und Krone | 3: Wer Bäume ausreißen will, fühlt sich stark wie er
+BLATT | Grünes am Baum | 2: Seite aus Papier | 3: Kein ... vor den Mund nehmen
+WURZEL | Teil der Pflanze in der Erde | 2: Rechenzeichen | 3: Mathematiker ziehen sie
+ROSE | Blume mit Dornen | 3: Keine ohne Dornen
+EICHE | Knorriger Laubbaum, Symbol der Stärke | 3: Baum auf alten Pfennigstücken
+TANNE | Nadelbaum zu Weihnachten | 3: Grün sind ihre Blätter (Lied)
+LINDE | Baum mit duftenden Blüten | 3: Baum am Brunnen vor dem Tore
+KASTANIE | Glänzende braune Frucht im Herbst | 3: Wird für andere aus dem Feuer geholt
+ERDE | Unser Planet | 2: Darin wachsen Pflanzen | 3: Der blaue Planet
+FEUER | Brennt und wärmt | 3: Wer für jemanden hineingeht, ist ihm treu
+ASCHE | Bleibt nach dem Feuer übrig | 2: Geld (umgangssprachlich)
+# --- Essen & Trinken ---
+APFEL | Kernobst | 2: Wurde Schneewittchen zum Verhängnis | 3: Fällt nicht weit vom Stamm
+BIRNE | Kernobst, auch eine Lampe | 2: Kopf (umgangssprachlich) | 3: Obst, Leuchtmittel und Kopf in einem
+KIRSCHE | Rote Steinfrucht mit Stiel | 3: Mit ihr ist nicht gut essen, wenn man streitet
+BANANE | Gelbe, krumme Frucht | 3: Namensgeberin einer instabilen Republik
+ZITRONE | Saure gelbe Frucht | 3: Wird ausgepresst, wer ausgenutzt wird
+TRAUBE | Frucht des Weinstocks | 3: Hängt dem Fuchs zu hoch und ist ihm deshalb zu sauer
+NUSS | Hartschalige Frucht | 3: Harte ist schwer zu knacken
+GURKE | Langes grünes Gemüse | 2: Schlechtes Auto (umgangssprachlich) | 3: Im Sommerloch ist ihre Zeit in der Zeitung
+TOMATE | Rotes Gemüse für Salat und Soße | 3: Hat sie auf den Augen, wer nichts merkt
+MOEHRE | Orangefarbenes Wurzelgemüse | 3: Nase des Schneemanns
+ERBSE | Kleines grünes Hülsengemüse | 3: Lag unter vielen Matratzen der Prinzessin
+BOHNE | Hülsenfrucht, grün oder getrocknet
+KOHL | Gemüse mit großem Kopf | 3: Wer ihn redet, erzählt Unsinn
+SPINAT | Grünes Blattgemüse | 3: Macht Popeye stark
+ZWIEBEL | Gemüse, das zum Weinen bringt | 2: Kirchturmform in Bayern | 3: Hat viele Schichten und bringt Köche zum Weinen
+KARTOFFEL | Erdapfel | 3: Die dümmsten Bauern haben die dicksten
+PILZ | Wächst im Wald, z. B. Pfifferling | 3: Schießt aus dem Boden wie er
+BROT | Gebackenes aus Mehl | 3: Der Mensch lebt nicht von ihm allein
+KUCHEN | Gebäck zum Kaffee | 3: Ein Stück vom ... abhaben wollen
+KEKS | Kleines Gebäck | 3: Geht einem auf ihn, wer nervt
+WURST | Fleischware in Darm | 3: Alles hat ein Ende, nur sie hat zwei
+KAESE | Milchprodukt, z. B. Gouda | 2: Unsinn (umgangssprachlich) | 3: Hat Löcher in der Schweiz
+BUTTER | Brotaufstrich aus Sahne | 3: Alles in ihr – dann ist alles gut
+SAHNE | Wird geschlagen und auf Kuchen gegeben | 3: Erste ... ist erstklassig
+MILCH | Weißes Getränk von der Kuh | 3: Fließt im Schlaraffenland neben dem Honig
+HONIG | Süßes von der Biene | 3: Wird ums Maul geschmiert
+SALZ | Weißes Gewürz aus dem Meer | 3: Gehört in die Suppe und in die Wunde (Redewendung)
+PFEFFER | Scharfes Gewürz in Körnern | 3: Wo er wächst, soll man jemanden hinschicken
+SENF | Gelbe Würze zur Wurst | 3: Seinen eigenen gibt der Besserwisser dazu
+SUPPE | Flüssige Mahlzeit aus dem Teller | 3: Wer sie sich eingebrockt hat, muss sie auslöffeln
+TEE | Heißgetränk aus Blättern | 3: Abwarten und ihn trinken
+KAFFEE | Heißgetränk aus Bohnen | 2: Mokka | 3: Kalter ... ist eine alte Geschichte
+EIS | Gefrorenes Wasser | 2: Bricht beim Kennenlernen | 3: Liegt auf ihm, was verschoben wird
+SCHOKOLADE | Süßigkeit aus Kakao | 3: Zeigt sich von ihrer besten Seite, wer sich gut präsentiert
+PIZZA | Italienischer Teigfladen mit Belag | 3: Margherita ist die bekannteste
+NUDEL | Teigware, z. B. Spaghetti | 2: Lustige Person (umgangssprachlich) | 3: Ulkige Person und Teigware
+BREZEL | Verschlungenes Laugengebäck | 3: Bäckerzeichen mit verschlungenen Armen
+WAFFEL | Gebäck mit Gittermuster | 3: Einen an ihr hat, wer nicht ganz bei Trost ist
+SCHNITZEL | Paniertes Fleisch, Wiener Art | 2: Papierfetzen | 3: Bei der Jagd danach folgt man Papierspuren
+STRUDEL | Apfelgebäck aus Wien | 2: Wasserwirbel | 3: Gebäck und Wirbel im Wasser
+KRAPFEN | Gefülltes Siedegebäck | 3: In Berlin heißt er Pfannkuchen
+OLIVE | Kleine Frucht vom Mittelmeer | 3: Zweig mit ihr bringt die Taube zurück
+INGWER | Scharfe Knolle | 3: Wurzel für Shots in der Erkältungszeit
+VANILLE | Gewürzschote für Pudding | 3: Gewürz aus einer Orchidee
+LAKRITZ | Schwarze Süßigkeit | 3: Süßholzraspler machen es aus seiner Wurzel
+MARZIPAN | Süßes aus Mandeln | 3: Lübecker Spezialität
+SAUERKRAUT | Gegorener Weißkohl | 3: Spitzname der Deutschen im Ausland
+TOAST | Geröstetes Brot | 2: Trinkspruch | 3: Wird ausgebracht, wenn man das Glas hebt
+# --- Haus & Dinge ---
+HAUS | Gebäude zum Wohnen | 3: Mein ... ist meine Burg
+DACH | Oberster Teil des Hauses | 3: Wer eins aufs ... bekommt, wird getadelt
+TUER | Durch sie geht man ins Zimmer | 3: Wer mit ihr ins Haus fällt, kommt gleich zur Sache
+FENSTER | Glasöffnung in der Wand | 3: Wer Geld dorthinaus wirft, verschwendet es
+KELLER | Raum unter dem Haus | 3: Leichen liegen bei manchem darin
+TREPPE | Stufen nach oben | 3: Der Witz an ihr kommt angeblich zu spät
+GARTEN | Grünes Stück Land am Haus | 3: Eden war einer
+ZAUN | Begrenzung um den Garten | 3: Mit dem Pfahl wird an ihm gewinkt
+TOR | Große Einfahrt | 2: Treffer beim Fußball | 3: Gehäuse des Keepers
+BETT | Möbel zum Schlafen | 3: Wer mit dem falschen Fuß aus ihm steigt, hat schlechte Laune
+SCHRANK | Möbel für Kleidung | 3: Großer, kräftiger Mann (umgangssprachlich)
+SPIEGEL | Zeigt das eigene Bild | 3: Wer ist die Schönste im ganzen Land? fragt man ihn
+KERZE | Wachslicht mit Docht | 2: Turnübung mit Beinen in der Luft | 3: An beiden Enden brennt sie bei dem, der sich verausgabt
+UHR | Zeigt die Zeit an | 3: Tickt bei dem, der nicht richtig ist
+TOPF | Kochgeschirr mit Deckel | 3: Jeder findet seinen Deckel
+PFANNE | Kochgeschirr zum Braten | 3: In sie gehauen zu werden, ist unangenehm
+LOEFFEL | Besteck für Suppe | 2: Hasenohr (Jägersprache) | 3: Wer ihn abgibt, ist gestorben
+GABEL | Besteck mit Zinken | 3: Weggabelung oder Heugerät
+MESSER | Besteck zum Schneiden | 3: Steht auf seiner Schneide, was knapp ist
+NADEL | Zum Nähen | 2: Blatt der Tanne | 3: Im Heuhaufen sucht man sie vergeblich
+FADEN | Wird in die Nadel gefädelt | 3: Verliert ihn, wer nicht mehr weiterweiß
+KNOPF | Hält die Jacke zu | 3: Kleiner Junge (umgangssprachlich)
+SCHLUESSEL | Öffnet das Schloss | 2: Zeichen am Notenanfang | 3: Zum Erfolg gibt es angeblich einen
+SCHLOSS | Gebäude eines Königs | 3: Wird mit dem Schlüssel geöffnet und von Königen bewohnt
+BESEN | Zum Fegen | 3: Neue kehren gut
+EIMER | Gefäß mit Henkel für Wasser | 3: Im ... ist, was kaputt ist
+HAMMER | Werkzeug für Nägel | 2: Teil im Ohr | 3: Das ist der ...! – sagt der Erstaunte
+LEITER | Zum Hinaufsteigen | 2: Chef einer Abteilung | 3: Stufengerät oder Chef
+KORB | Geflochtener Behälter | 3: Bekommt der Abgewiesene
+KOFFER | Gepäckstück für die Reise | 3: Hat einer in Berlin stehen (Lied)
+SCHIRM | Schützt vor Regen | 3: Rettet den Fallschirmspringer
+BRILLE | Hilft beim Sehen | 3: Durch die rosarote sieht der Verliebte
+BUCH | Viele bedruckte Seiten zum Lesen | 3: Mit sieben Siegeln versehen ist es unverständlich
+BRIEF | Post im Umschlag | 3: Wer ihn und Siegel gibt, garantiert etwas
+STIFT | Zum Schreiben | 2: Lehrling (umgangssprachlich) | 3: Auszubildender und Schreibgerät
+TAFEL | Darauf schreibt der Lehrer | 2: Festlich gedeckter Tisch | 3: Schokolade gibt es auch in dieser Form
+GLOCKE | Läutet im Kirchturm | 3: An die große hängt man, was alle erfahren sollen
+BALL | Rundes Spielzeug | 2: Tanzfest | 3: Fest im Saal oder Spielgerät
+PUPPE | Spielzeug mit Gesicht und Kleidern | 3: Die Raupe wird zu ihr, bevor sie fliegt
+WUERFEL | Spielstein mit sechs Seiten | 3: Ist gefallen, wenn die Entscheidung steht
+GELD | Damit bezahlt man | 3: Stinkt nicht (römische Weisheit)
+MUENZE | Geldstück aus Metall | 3: Für bare nimmt der Leichtgläubige alles
+KETTE | Schmuck um den Hals | 2: Viele Filialen eines Unternehmens | 3: Hält das Fahrrad am Laufen
+RING | Schmuck am Finger | 2: Boxkampffläche | 3: Der Herr der ... (Buch)
+KRONE | Kopfschmuck der Königin | 2: Zahnersatz
+ANKER | Hält das Schiff fest | 3: Symbol der Hoffnung auf Seemannstattoos
+SEGEL | Tuch, das das Boot antreibt | 3: Streicht der Aufgebende
+RUDER | Damit lenkt man das Boot | 3: Ans ... kommt, wer die Macht übernimmt
+# --- Menschen & Körper ---
+KOPF | Oberster Körperteil | 3: Kann man verlieren, ohne ihn abzugeben
+NASE | Zum Riechen | 3: Wer sie voll hat, will nicht mehr
+MUND | Zum Essen und Sprechen | 3: Wer ihn zu voll nimmt, übertreibt
+AUGE | Zum Sehen | 2: Punkt auf dem Würfel | 3: Um ... für ... (Bibel)
+OHR | Zum Hören
+ZAHN | Zum Beißen | 2: Hohes Tempo (umgangssprachlich) | 3: Wird gefühlt, wer überprüft wird
+ZUNGE | Zum Schmecken | 3: Liegt einem darauf, was man vergessen hat
+HALS | Verbindet Kopf und Rumpf | 3: Bekommt nicht voll, wer unersättlich ist
+HAND | Hat fünf Finger | 3: Eine wäscht die andere
+DAUMEN | Dicker Finger | 3: Wird für Glück gedrückt
+KNIE | Gelenk in der Mitte des Beins | 3: Übers ... brechen sollte man nichts
+FUSS | Darauf steht man | 2: Altes Längenmaß | 3: Kalte bekommt, wer zögert
+HERZ | Pumpt das Blut | 2: Spielkartenfarbe | 3: Auf der Zunge trägt es der Offene
+HAAR | Wächst auf dem Kopf | 3: Findet man in der Suppe des Nörglers
+BART | Haare am Kinn | 3: Hat einen, was alt ist (Witz)
+LIPPE | Rand des Mundes | 3: Riskiert eine dicke, wer frech ist
+MUTTER | Mama | 2: Gegenstück zur Schraube | 3: Gehört zur Schraube und zum Kind
+VATER | Papa | 3: ... Staat sorgt für alle
+OMA | Großmutter (kurz) | 3: Strickt angeblich gerne Socken
+KIND | Junger Mensch | 3: Das ... im Manne
+BRUDER | Männliches Geschwister | 3: Großer ... beobachtet dich (Roman)
+TANTE | Schwester von Mutter oder Vater | 3: ... Emma hatte einen Laden
+KOENIG | Herrscher mit Krone | 2: Wichtigste Schachfigur | 3: Der Kunde ist es
+PRINZ | Sohn des Königs | 3: Der kleine reiste zu vielen Planeten
+RITTER | Kämpfer mit Rüstung | 3: Der von der traurigen Gestalt hieß Don Quijote
+HEXE | Märchenfigur mit Besen | 3: Wohnt im Lebkuchenhaus
+ZWERG | Kleiner Mann im Märchen | 3: Sieben arbeiteten hinter den Bergen
+RIESE | Sehr großer Mensch im Märchen | 3: Auf den Schultern von ihnen stehen die Forscher
+FEE | Zauberwesen mit Flügeln | 3: Hat drei Wünsche frei – im Märchen
+LEHRER | Unterrichtet in der Schule | 3: Lämpel war einer bei Max und Moritz
+KOCH | Bereitet im Restaurant das Essen zu | 3: Viele verderben den Brei
+BAUER | Arbeitet auf dem Hof | 2: Kleinste Schachfigur | 3: Was er nicht kennt, frisst er nicht
+FISCHER | Fängt Fische | 3: Hatte im Märchen eine unzufriedene Frau
+MALER | Streicht Wände oder malt Bilder | 3: Dürer oder Rembrandt
+PILOT | Fliegt das Flugzeug | 2: Testversion einer Serie | 3: Erste Folge einer Fernsehserie
+CLOWN | Spaßmacher im Zirkus | 3: Hat ihn gefrühstückt, wer albern ist
+SCHNEIDER | Näht Kleidung | 3: Aus dem ... ist, wer es überstanden hat
+# --- Orte, Zeit, Verschiedenes ---
+STADT | Viele Häuser und Straßen
+DORF | Kleine Siedlung auf dem Land | 3: Böhmische sind unverständlich
+BRUECKE | Führt über den Fluss | 2: Zahnersatz | 3: Wer sie hinter sich abbricht, kann nicht zurück
+KIRCHE | Gotteshaus mit Turm | 3: Sollte man im Dorf lassen
+TURM | Hohes, schmales Bauwerk | 2: Schachfigur | 3: Schachfigur, die gern rochiert
+BURG | Mittelalterliche Festung | 3: Ein feste ... ist unser Gott (Lied)
+MARKT | Platz zum Einkaufen | 3: Wer seine Haut zu ihm trägt, riskiert etwas
+SCHULE | Ort zum Lernen | 3: Macht ... – was sich herumspricht
+ZIRKUS | Zelt mit Clowns und Akrobaten | 3: Großes Getue, Theater
+ZUG | Fährt auf Schienen | 2: Schachbewegung | 3: Ist abgefahren, wenn es zu spät ist
+SCHIFF | Fährt auf dem Meer | 2: Langer Teil der Kirche | 3: Kirchenteil oder Ozeanriese
+AUTO | Fahrzeug mit vier Rädern | 3: Griechisch: selbst
+RAD | Dreht sich am Fahrzeug | 3: Schlägt der Pfau und der Turner
+AMPEL | Zeigt Rot, Gelb und Grün | 3: Koalition aus drei Farben
+REISE | Fahrt in die Ferne | 3: Wer sie tut, kann was erzählen
+NORDEN | Himmelsrichtung oben auf der Karte | 3: Zeigt die Kompassnadel an
+OSTEN | Dort geht die Sonne auf | 3: Ex oriente lux – Licht aus dieser Richtung
+WINTER | Kalte Jahreszeit | 3: Märchen von Shakespeare (Das ...märchen)
+SOMMER | Warme Jahreszeit | 3: Eine Schwalbe macht noch keinen
+HERBST | Jahreszeit der bunten Blätter | 3: Lebensabend (bildlich)
+FRUEHLING | Jahreszeit der Blüte | 3: Zweiten erlebt, wer sich im Alter neu verliebt
+MAI | Wonnemonat | 3: Um ihn tanzt man um den Baum
+APRIL | Monat mit wechselhaftem Wetter | 3: In ihn schickt man Leichtgläubige
+TAG | Zeit zwischen Morgen und Abend | 3: Man soll ihn nicht vor dem Abend loben
+NACHT | Dunkle Tageszeit | 3: Eine darüber schlafen hilft bei Entscheidungen
+MORGEN | Beginn des Tages | 2: Altes Flächenmaß | 3: Hat Gold im Mund
+ABEND | Ende des Tages | 3: Lebensabschnitt im Alter
+STUNDE | Sechzig Minuten | 3: Null war 1945
+JAHR | Zwölf Monate | 3: Galt für die Schwestern ein Lied (... für ...)
+OSTERN | Fest mit bunten Eiern | 3: Wenn es und Weihnachten zusammenfallen, geschieht nie etwas
+ADVENT | Zeit vor Weihnachten | 3: Lateinisch: Ankunft
+FASCHING | Zeit der Kostüme und Umzüge | 3: Fünfte Jahreszeit
+HOCHZEIT | Feier für ein Brautpaar | 3: Auf zweien tanzt, wer sich nicht entscheiden kann
+URLAUB | Freie Zeit zum Erholen
+FEST | Feier | 2: Nicht locker | 3: Feier oder nicht beweglich
+# --- Farben, Zahlen, Eigenschaften ---
+ROT | Farbe der Liebe | 3: Sieht der Wütende
+BLAU | Farbe des Himmels | 2: Betrunken (umgangssprachlich) | 3: Macht ihn, wer schwänzt
+GELB | Farbe der Zitrone | 3: Karte für die Verwarnung
+GRUEN | Farbe des Grases | 3: Hinter den Ohren ist es der Unerfahrene
+SCHWARZ | Farbe der Nacht | 3: Ins ... trifft der Meisterschütze
+WEISS | Farbe des Schnees | 3: Steht in der Fahne der Aufgebenden
+GRAU | Farbe der Maus | 3: Ist alle Theorie (Goethe)
+GOLD | Edelmetall, gelb glänzend | 3: Ist das Schweigen
+SILBER | Edelmetall, grau glänzend | 3: Ist das Reden
+KREIS | Runde Form | 2: Verwaltungsbezirk | 3: Die Quadratur des ... ist unmöglich
+PUNKT | Steht am Satzende | 3: Ohne Komma reden heißt ohne ihn
+EINS | Kleinste natürliche Zahl | 3: Beste Schulnote
+DREI | Zahl nach zwei | 3: Aller guten Dinge sind es
+SIEBEN | Zahl der Zwerge | 2: Durch ein Netz schütteln | 3: Zahl der Todsünden
+ACHT | Beine einer Spinne | 2: Aufmerksamkeit | 3: Geben soll man auf sich selbst
+ZEHN | Finger an beiden Händen | 3: Gebote in der Bibel
+DUNKEL | Nicht hell | 3: Im ... ist gut munkeln
+LEISE | Nicht laut | 3: Rieselt der Schnee
+SCHNELL | Nicht langsam | 3: Wer ... gibt, gibt doppelt
+LANGSAM | Nicht schnell | 3: Komme ich auch ans Ziel, wenn ich ... gehe
+KLUG | Gescheit | 3: Der Klügere gibt nach – er ist es
+STARK | Hat viel Kraft
+SUESS | Geschmack von Zucker | 3: Ist das Nichtstun (italienisch: dolce far niente)
+SAUER | Geschmack der Zitrone | 2: Verärgert | 3: Macht lustig
+BITTER | Geschmack von dunklem Kakao | 3: Ist die Pille, die man schlucken muss
+SCHARF | Geschmack von Chili | 3: Ist das Foto, das gelungen ist
+# --- Abstraktes ---
+LIEBE | Starkes Gefühl der Zuneigung | 3: Geht durch den Magen
+GLUECK | Freude, Erfolg, Kleeblatt | 3: Ist mit den Dummen, sagt man
+ANGST | Gefühl bei Gefahr | 3: Hat große Augen
+MUT | Tapferkeit | 3: Wer ihn sich antrinkt, wird kühn
+GEDULD | Fähigkeit zu warten | 3: Bringt Rosen
+WUNSCH | Was man sich erhofft | 3: Ist der Vater des Gedankens
+IDEE | Einfall | 3: Fixe hat, wer sich verrannt hat
+FRAGE | Darauf folgt eine Antwort | 3: Wer sie stellt, ist zwischen Sein und Nichtsein (Hamlet)
+NAME | So heißt man | 3: Ist Schall und Rauch
+WORT | Besteht aus Buchstaben | 3: Ein Mann, ein ...
+ZAHL | Zum Zählen | 3: Kopf oder ...
+LICHT | Macht es hell | 3: Geht dem Verstehenden auf
+SCHATTEN | Dunkle Fläche hinter einem Gegenstand | 3: Springt darüber, wer sich überwindet
+ECHO | Widerhall in den Bergen | 3: Nymphe, die sich in Narziss verliebte
+HOLZ | Material vom Baum | 3: Klopft man drauf für Glück
+EISEN | Metall, das rosten kann | 3: Muss man schmieden, solange es heiß ist
+GLAS | Durchsichtiges Trinkgefäß | 3: Wer darin sitzt, soll nicht mit Steinen werfen
+PERLE | Schmuck aus der Muschel | 3: Vor die Säue wirft sie der Verschwender
+DIAMANT | Härtester Edelstein | 3: Der beste Freund einer Frau (Lied)
+SCHATZ | Kiste voller Gold | 2: Liebling | 3: Liegt im Silbersee
+POST | Bringt Briefe und Pakete | 3: Geht ab, wenn es lebhaft wird
+WITZ | Lustige kurze Geschichte | 3: Ist der, dass die Pointe zuletzt kommt
+PAUSE | Kurze Unterbrechung | 3: Schönste Schulstunde
+HEIMAT | Ort, wo man zu Hause ist | 3: Wo man versteht, und wo man verstanden wird
+SPORT | Bewegung und Wettkampf | 3: Ist Mord (Spruch der Unsportlichen)
+SPIEL | Zeitvertreib mit Regeln | 3: Steht auf dem ..., was gefährdet ist
+MUSIK | Klänge und Melodien | 3: Ist in den Ohren, was gefällt
+LIED | Gesungene Melodie | 3: Davon kann man eins singen, wenn man es erlebt hat
+GEIGE | Streichinstrument | 3: Spielt die erste, wer den Ton angibt
+TROMMEL | Schlaginstrument | 3: Gerührt wird sie für Werbung
+KLAVIER | Instrument mit schwarzen und weißen Tasten | 3: Flügel ohne Federn
+HARFE | Saiteninstrument der Engel | 3: Wappeninstrument Irlands
+ORGEL | Großes Instrument in der Kirche | 3: Königin der Instrumente
+OPER | Gesungenes Theaterstück | 3: Erzähl keine ... – also nicht so lang
+MAERCHEN | Es war einmal ... | 3: Die Brüder Grimm sammelten sie
+RAETSEL | Denkaufgabe | 3: Gab die Sphinx auf
+SCHACH | Brettspiel mit König und Dame
+FILM | Bewegte Bilder im Kino | 3: Ist gerissen, wenn man sich an nichts erinnert
+ROMAN | Langes Buch mit Geschichte | 3: Wer einen erzählt, redet zu viel
+
+# --- Mittlere Fragen (Synonyme, Zweitbedeutungen, Umschreibungen) ---
+HUHN | 2: Federvieh, das gackert
+GANS | 2: Festbraten zu Sankt Martin
+ENTE | 2: Fortbewegt sich watschelnd
+HASE | 2: Meister Lampe
+AFFE | 2: Primat im Zoo
+FALTER | 2: Schmetterling
+MUECKE | 2: Plagegeist in Sommernächten
+FLIEGE | 2: Schleife am Hemdkragen
+AMSEL | 2: Schwarzdrossel
+MEISE | 2: Einen Vogel hat, wer eine hat (umgangssprachlich)
+SPATZ | 2: Frecher Vogel, auch Kosename
+MOEWE | 2: Vogel, der Pommes am Strand stiehlt
+PAPAGEI | 2: Plappert alles nach
+FALKE | 2: Jagdvogel des Mittelalters
+REH | 2: Wild mit Kitz
+OTTER | 2: Wassermarder
+HAMSTER | 2: Wer Vorräte anlegt, tut es wie er
+ROBBE | 2: Seehund-Verwandte
+FORELLE | 2: Fisch in Schuberts Lied
+KARPFEN | 2: Teichfisch mit Barteln
+QUALLE | 2: Nesseltier im Meer
+MUSCHEL | 2: Hörer am alten Telefon
+KALB | 2: Junges Rind
+LAMM | 2: Sanftes Opfertier
+KUEKEN | 2: Flauschiges Osterbild
+WELPE | 2: Junghund
+STIER | 2: Sternzeichen im Mai
+FASAN | 2: Bunter Vogel mit langem Schwanz
+DOHLE | 2: Rabenvogel mit hellen Augen
+KOBRA | 2: Schlange des Schlangenbeschwörers
+BIRNE | 2: Leuchtmittel
+PFLAUME | 2: Zwetschge
+PFIRSICH | 2: Samtige Haut hat sie
+ANANAS | 2: Frucht mit Krone
+ORANGE | 2: Apfelsine
+MELONE | 2: Runder Herrenhut
+ERDBEERE | 2: Frucht im Juni aus dem Beet
+HIMBEERE | 2: Beere für Sirup
+KIWI | 2: Neuseeländischer Vogel und Frucht
+FEIGE | 2: Ihr Blatt bedeckt Adam
+DATTEL | 2: Wüstenfrucht
+KAROTTE | 2: Hängt vor der Nase des Esels
+LINSE | 2: Teil der Kamera
+SALAT | 2: Durcheinander (umgangssprachlich)
+LAUCH | 2: Dünner Mensch (Jugendsprache)
+SPARGEL | 2: Königsgemüse
+MAIS | 2: Popcorn-Rohstoff
+REIS | 2: Wird bei Hochzeiten geworfen
+KUCHEN | 2: Kann man nicht essen und behalten
+TORTE | 2: Fliegt bei Slapstick ins Gesicht
+EINTOPF | 2: Gericht für alle aus einem Gefäß
+SOSSE | 2: Tunke
+SCHINKEN | 2: Dickes Buch (umgangssprachlich)
+QUARK | 2: Unsinn (umgangssprachlich)
+JOGHURT | 2: Becher mit Kulturen
+ZUCKER | 2: Süßes in Würfeln
+ZIMT | 2: Gewürz aus Baumrinde
+ESSIG | 2: Damit ist es, wenn etwas scheitert
+MEHL | 2: Fein gemahlenes Korn
+MUESLI | 2: Frühstücksmischung aus der Schweiz
+MARMELADE | 2: Konfitüre
+KAKAO | 2: Durch ihn zieht man jemanden (Redewendung)
+SAFT | 2: Strom (umgangssprachlich)
+WASSER | 2: H2O
+LIMONADE | 2: Brause
+PUDDING | 2: Wackelpeter-Verwandter
+BONBON | 2: Zuckerl
+CHIPS | 2: Spielmarken im Casino
+HAFER | 2: Sticht das übermütige Pferd
+WEIZEN | 2: Bier aus Bayern (kurz)
+GERSTE | 2: Malzlieferant
+OBST | 2: Früchte
+GEMUESE | 2: Junges ... (unerfahrene Leute)
+WAND | 2: An sie wird der Teufel gemalt
+STUBE | 2: Gute ... – das schönste Zimmer
+SOFA | 2: Couch
+SESSEL | 2: Fauteuil
+STUHL | 2: Hier sitzt der Papst (heiliger ...)
+TISCH | 2: Wird für Gäste gedeckt
+REGAL | 2: Bücherbord
+LAMPE | 2: Leuchte
+TEPPICH | 2: Unter ihn wird gekehrt, was keiner sehen soll
+KISSEN | 2: Polster
+WECKER | 2: Geht einem auf ihn, wer nervt
+TELEFON | 2: Fernsprecher
+RADIO | 2: Rundfunkgerät
+HERD | 2: Feuerstelle in der Küche
+OFEN | 2: Aus ist er, wenn es vorbei ist
+TELLER | 2: Flache Speiseunterlage
+TASSE | 2: Nicht alle im Schrank hat der Verrückte
+KANNE | 2: Gießt es wie aus ihr bei Starkregen
+SCHERE | 2: Klaffende Lücke (Arm-und-Reich-...)
+SEIFE | 2: Oper im Fernsehen (... oper)
+HANDTUCH | 2: Wird geworfen, wenn man aufgibt
+KAMM | 2: Gebirgsgrat
+SAEGE | 2: Werkzeug mit Zähnen
+ZANGE | 2: In sie nimmt man jemanden
+KISTE | 2: Altes Auto (umgangssprachlich)
+TASCHE | 2: Hier steckt die Hand des Lässigen
+BUCH | 2: Wälzer
+ZEITUNG | 2: Blatt am Kiosk
+PAPIER | 2: Ist geduldig (Sprichwort)
+HEFT | 2: Griff am Messer
+KREIDE | 2: Steht in ihr, wer Schulden hat
+LINEAL | 2: Zeichenhilfe mit Zentimetern
+KLINGEL | 2: Glocke an der Tür
+PUZZLE | 2: Geduldsspiel aus vielen Teilen
+GESCHENK | 2: Präsent
+PAKET | 2: Päckchen in groß
+FOTO | 2: Lichtbild
+KAMERA | 2: Läuft bei Dreharbeiten
+HANDY | 2: Mobiltelefon
+KABEL | 2: Strippe
+BATTERIE | 2: Geschützgruppe beim Militär
+SEIL | 2: Tau
+FAHNE | 2: Riecht man nach zu viel Alkohol
+HOSE | 2: Die hat an, wer bestimmt
+ROCK | 2: Musikrichtung
+KLEID | 2: Robe
+HEMD | 2: Näher als der Rock (Sprichwort)
+JACKE | 2: Wie Hose ist es, wenn es egal ist
+MANTEL | 2: Reifendecke
+SCHAL | 2: Fanartikel im Stadion
+MUETZE | 2: Haube
+HUT | 2: Auf ihm ist, wer aufpasst
+SCHUH | 2: Wer ihn sich anzieht, fühlt sich angesprochen
+SOCKE | 2: Strumpf
+HANDSCHUH | 2: Wird hingeworfen bei der Herausforderung
+ARM | 2: Mittellos
+FINGER | 2: Lässt man davon, wenn man es sein lässt
+BAUCH | 2: Aus ihm heraus entscheidet man nach Gefühl
+LUNGE | 2: Grüne einer Stadt: der Park
+STIRN | 2: Bietet man dem Gegner
+WANGE | 2: Backe
+SCHULTER | 2: Kalte zeigt man dem Ignorierten
+ARZT | 2: Mediziner
+PFLASTER | 2: Straßenbelag aus Steinen
+TRAUM | 2: Wunschvorstellung
+HIMMEL | 2: Firmament
+HAGEL | 2: Graupelschauer
+FROST | 2: Väterchen ... (Winter)
+TAU | 2: Schiffsseil
+HUEGEL | 2: Anhöhe
+ACKER | 2: Feldstück
+BACH | 2: Komponist der Toccata
+TEICH | 2: Der große ... ist der Atlantik
+KUESTE | 2: Gestade
+SAND | 2: Streut man in die Augen
+OASE | 2: Grünes Paradies im Sand
+STAMM | 2: Volksgruppe
+AST | 2: Wer ihn absägt, auf dem er sitzt, schadet sich
+ZWEIG | 2: Auf keinen grünen kommt der Erfolglose
+TULPE | 2: Holländischer Blumenstolz
+NELKE | 2: Gewürz in der Weihnachtsküche
+LILIE | 2: Wappenblume Frankreichs
+GRAS | 2: Wächst über eine Sache
+MOOS | 2: Geld (umgangssprachlich)
+BUCHE | 2: Baum für Brennholz
+FICHTE | 2: Philosoph (Johann Gottlieb)
+BIRKE | 2: Baum mit schwarz-weißem Stamm
+EICHEL | 2: Spielkartenfarbe beim Skat
+ZAPFEN | 2: Hängt vom Dach im Winter (Eis...)
+BEERE | 2: Kleine runde Frucht
+DORN | 2: Ist einem im Auge, was stört
+KNOSPE | 2: Noch geschlossene Blüte
+SAMEN | 2: Saatkorn
+PLANET | 2: Wandelstern
+KOMET | 2: Schweifstern
+LUFT | 2: Ist dick, wenn Ärger droht
+RAUCH | 2: Kein Feuer ohne ihn
+WOCHE | 2: Sieben Tage am Stück
+MONAT | 2: Rund dreißig Tage
+MINUTE | 2: Gradteil auf der Uhr
+MONTAG | 2: Blauer Tag nach dem Wochenende
+DIENSTAG | 2: Tag nach Montag
+MITTWOCH | 2: Wochenmitte
+FREITAG | 2: Robinsons Gefährte
+SAMSTAG | 2: Sonnabend
+SONNTAG | 2: Tag des Herrn
+JANUAR | 2: Hartung (alter Name)
+AUGUST | 2: Dummer ... im Zirkus
+OKTOBER | 2: Monat des Erntedankfestes
+DEZEMBER | 2: Christmonat
+PFINGSTEN | 2: Fest des Heiligen Geistes
+SILVESTER | 2: Jahreswechsel
+GEBURTSTAG | 2: Wiegenfest
+FERIEN | 2: Schulfreie Zeit
+PARTY | 2: Fete
+KALENDER | 2: Hängt an der Wand und zählt Tage
+OPA | 2: Großvater
+BABY | 2: Säugling
+SCHWESTER | 2: Krankenpflegerin
+ONKEL | 2: Ohm (alt)
+NEFFE | 2: Brudersohn
+NICHTE | 2: Schwestertochter
+ENKEL | 2: Kindeskind
+SOHN | 2: Verlorener kehrte heim (Gleichnis)
+FAMILIE | 2: Sippe
+FREUND | 2: Kumpel
+NACHBAR | 2: Anrainer
+GAST | 2: Besucher
+KOENIGIN | 2: Wichtigste Biene im Stock
+LEHRER | 2: Pauker
+BAECKER | 2: Ofenmeister in der Backstube
+GAERTNER | 2: Hat einen grünen Daumen
+KAPITAEN | 2: Spielführer der Mannschaft
+POLIZIST | 2: Ordnungshüter
+FRISEUR | 2: Coiffeur
+TISCHLER | 2: Schreiner
+FOERSTER | 2: Waidmann im Staatsdienst
+SAENGER | 2: Vokalist
+MUSIKER | 2: Instrumentalist
+POSTBOTE | 2: Briefträger
+RICHTER | 2: Urteilt im Gerichtssaal
+ZAUBERER | 2: Magier
+STRASSE | 2: Fahrbahn
+WEG | 2: Fort, nicht mehr da
+LADEN | 2: Den Akku füllen
+KINO | 2: Lichtspielhaus
+THEATER | 2: Großes Getue
+MUSEUM | 2: Haus der Ausstellungen
+ZOO | 2: Tiergarten
+BAHNHOF | 2: Verstehe nur ihn, wer nichts kapiert
+HAFEN | 2: Den der Ehe steuert man an
+HOTEL | 2: Herberge
+PARK | 2: Grünanlage
+BOOT | 2: Wer im selben sitzt, teilt das Schicksal
+FLUGZEUG | 2: Flieger
+RAKETE | 2: Silvesterknaller
+FAHRRAD | 2: Drahtesel
+TRAKTOR | 2: Trecker
+TAXI | 2: Mietwagen mit Fahrer
+REIFEN | 2: Pneu
+TUNNEL | 2: Licht am Ende von ihm macht Hoffnung
+KOMPASS | 2: Moralischer Wegweiser
+ZELT | 2: Wer es abbricht, zieht weiter
+RUCKSACK | 2: Ranzen
+ROM | 2: Stadt am Tiber
+PARIS | 2: Trojanischer Prinz
+WIEN | 2: Walzerstadt
+BERLIN | 2: Spreemetropole
+LONDON | 2: Themsestadt
+MADRID | 2: Stadt mit Real
+PRAG | 2: Goldene Stadt
+OSLO | 2: Stadt des Friedensnobelpreises
+ATHEN | 2: Stadt der Akropolis
+HAMBURG | 2: Tor zur Welt
+BREMEN | 2: Stadt mit dem Roland
+KOELN | 2: Domstadt
+DRESDEN | 2: Elbflorenz
+RHEIN | 2: Vater ... (Fluss)
+ELBE | 2: Fluss durch Dresden und Hamburg
+DONAU | 2: Blauer Fluss im Walzer
+MAIN | 2: Fluss mit dem Weißwurstäquator
+ALPEN | 2: Gebirge mit dem Mont Blanc
+HARZ | 2: Baumsaft
+ITALIEN | 2: Stiefelland
+SPANIEN | 2: Land der Stierkämpfe
+POLEN | 2: Land mit Warschau
+JAPAN | 2: Land des Sushi
+CHINA | 2: Reich der Mitte
+INDIEN | 2: Land des Taj Mahal
+KANADA | 2: Land der Mounties
+AFRIKA | 2: Schwarzer Kontinent (alt)
+EUROPA | 2: Geliebte des Zeus in der Sage
+FLOETE | 2: Zauberinstrument bei Mozart
+GITARRE | 2: Klampfe
+TROMPETE | 2: Instrument von Louis Armstrong
+CHOR | 2: Sängergemeinschaft
+TANZ | 2: Um das goldene Kalb ging es
+WALZER | 2: Wiener Tanz
+BALLETT | 2: Schwanensee wird so aufgeführt
+GEDICHT | 2: Poem
+SAGE | 2: Mythos
+TENNIS | 2: Weißer Sport
+GOLF | 2: Meeresbucht
+SKI | 2: Brettl
+SCHLITTEN | 2: Rodel
+SCHAUKEL | 2: Hängender Sitz im Garten
+WANDERN | 2: Des Müllers Lust
+ANGELN | 2: Petri Heil
+REITEN | 2: Hoch zu Ross sein
+STRICKEN | 2: Maschen machen
+MALEN | 2: Pinseln
+BACKEN | 2: Wange (Plural)
+LACHEN | 2: Ist die beste Medizin
+SCHLAFEN | 2: Schlummern
+ROSA | 2: Pink
+LILA | 2: Violett
+BRAUN | 2: Gebräunt
+QUADRAT | 2: Zahl mal sich selbst
+DREIECK | 2: Beziehung zu dritt
+KUGEL | 2: Wird beim Stoßen geworfen
+VIER | 2: Gewinnt im Spiel mit Chips
+FUENF | 2: Lässt der Nachsichtige gerade sein
+SECHS | 2: Schlechteste Schulnote
+NEUN | 2: Kegel beim Kegeln
+ZWOELF | 2: Dutzend
+HUNDERT | 2: Zentner in Pfund
+GROSS | 2: Hochgewachsen
+KLEIN | 2: Winzig
+ALT | 2: Betagt
+NEU | 2: Frisch
+KALT | 2: Frostig
+HELL | 2: Licht
+LAUT | 2: Lärmend
+FROH | 2: Heiter
+MUTIG | 2: Beherzt
+FLEISSIG | 2: Emsig
+RUHIG | 2: Gelassen
+SANFT | 2: Behutsam
+WEICH | 2: Nachgiebig
+HART | 2: Unnachgiebig
+FRISCH | 2: Knackig, neu
+SAUBER | 2: Reinlich
+LEER | 2: Hohl
+RUND | 2: Kugelförmig
+GLATT | 2: Rutschig
+NASS | 2: Feucht
+TROCKEN | 2: Dürr
+FREUDE | 2: Wonne
+HOFFNUNG | 2: Stirbt zuletzt
+FRIEDE | 2: Eintracht
+DANK | 2: Gotteslohn
+ANTWORT | 2: Erwiderung
+SATZ | 2: Sprung | Tennisabschnitt
+BUCHSTABE | 2: Letter
+MAGNET | 2: Publikumsliebling (... für die Massen)
+METALL | 2: Werkstoff aus der Erde
+WOLLE | 2: In die geraten sich Streithähne
+SEIDE | 2: Stoff der Raupe
+LEDER | 2: Fußball (umgangssprachlich)
+STOFF | 2: Material, Gewebe
+GRUSS | 2: Servus
+KUSS | 2: Busserl
+LAUNE | 2: Stimmung
+ARBEIT | 2: Job
+FERNE | 2: Weite

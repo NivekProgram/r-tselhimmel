@@ -25,7 +25,9 @@ describe('Kreuzworträtsel – Wortliste', () => {
   it('erkennt Fehler in der Liste', () => {
     const r = leseFragenText('APFEL | Obst\nAPFEL | Nochmal\nXY | zu kurz\nPILZ | z. B. Steinpilz\nOHNEFRAGE\n');
     expect(r.eintraege).toHaveLength(1);
-    expect(r.fehler.join('\n')).toMatch(/doppelt/);
+    const s = leseFragenText('ROM | Hauptstadt Italiens | 2: Stadt am Tiber | 3: Ewige Stadt');
+    expect(s.eintraege[0].stufen).toEqual([1, 2, 3]);
+    expect(r.eintraege[0].fragen).toEqual(['Obst', 'Nochmal']); // doppelte Wörter werden zusammengeführt
     expect(r.fehler.join('\n')).toMatch(/3–10/);
     expect(r.fehler.join('\n')).toMatch(/verrät/);
     expect(r.fehler.join('\n')).toMatch(/Format/);
@@ -54,6 +56,23 @@ describe('Kreuzworträtsel – Generator', () => {
       // Kein Wort doppelt
       expect(new Set(soll).size).toBe(soll.length);
     }
+  });
+
+  it('mischt die Schwierigkeit: 2–3 knifflige, einige leichte, viele mittlere', () => {
+    let schwer = 0;
+    let mittel = 0;
+    let leicht = 0;
+    for (const d of tage) {
+      const kw = erzeugeKreuzwort(d, eintraege);
+      const s3 = kw.woerter.filter((w) => w.stufe === 3).length;
+      expect(s3, d).toBeGreaterThanOrEqual(2);
+      expect(s3, d).toBeLessThanOrEqual(3);
+      schwer += s3;
+      mittel += kw.woerter.filter((w) => w.stufe === 2).length;
+      leicht += kw.woerter.filter((w) => w.stufe === 1).length;
+    }
+    expect(mittel).toBeGreaterThan(leicht * 0.8);
+    expect(leicht).toBeGreaterThan(schwer);
   });
 
   it('nummeriert in Lesereihenfolge', () => {

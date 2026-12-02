@@ -135,6 +135,7 @@ export async function starteKreuzwort(): Promise<void> {
     b.type = 'button';
     b.innerHTML = `<span class="nr">${w.nr}</span><span class="text"></span>`;
     b.querySelector('.text')!.textContent = `${w.frage} (${w.laenge})`;
+    if (w.stufe === 3) b.querySelector('.text')!.insertAdjacentHTML('beforeend', ' <span class="knifflig">knifflig</span>');
     b.addEventListener('click', () => {
       richtung = w.richtung;
       waehle(ersteLeere(w) ?? zellenJeWort.get(w)![0]);
@@ -171,6 +172,7 @@ export async function starteKreuzwort(): Promise<void> {
     }
     $<HTMLElement>('[data-aktuelle-frage]').innerHTML = `<span class="nr">${w.nr} ${w.richtung}</span><br>`;
     $<HTMLElement>('[data-aktuelle-frage]').append(`${w.frage} (${w.laenge})`);
+    if (w.stufe === 3) $<HTMLElement>('[data-aktuelle-frage]').insertAdjacentHTML('beforeend', ' <span class="knifflig">knifflig</span>');
     for (const [x, b] of frageKnoepfe) {
       b.classList.toggle('aktiv', x === w);
       b.classList.toggle('erledigt', wortFertig(x));

@@ -1,3 +1,3 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`Kreuzworträtsel – Generator > Fingerabdruck 1. Januar 2027 1`] = `"1w:STIRN 5w:HEFT 7w:HOSE 8w:SALAT 9w:DEZEMBER 10w:LINEAL 12w:FUCHS 13w:NUDEL 1s:SOHN 2s:SCHARF 3s:KARTE 4s:NEFFE 6s:TULPE 8s:SAMEN 9s:DORF 11s:EICHE"`;
+exports[`Kreuzworträtsel – Generator > Fingerabdruck 1. Januar 2027 1`] = `"3w:MAUS 5w:SCHAF 6w:ESEL 9w:OBOE 11w:STIFT 12w:HAHN 13w:TEER 14w:TOGA 16w:KATER 1s:LAUS 2s:KAFFEE 4s:SCHLUESSEL 7s:KOENIG 8s:TOAST 10s:UFO 15s:AHR"`;

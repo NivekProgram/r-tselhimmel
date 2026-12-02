@@ -23,12 +23,13 @@
 
 ## Kreuzworträtsel
 
-- [ ] Fragenliste `daten/kreuzwortraetsel/fragen.txt` (750 Einträge) durchsehen und nach und nach erweitern.
+- [ ] Fragenliste `daten/kreuzwortraetsel/fragen.txt` durchsehen: 1.501 Wörter, davon 492 mit mittlerer und 403 mit
+      kniffliger Frage. Vor allem die kniffligen Fragen bitte prüfen, ob sie fair und eindeutig sind.
       Je mehr Wörter, desto seltener wiederholt sich etwas.
 
 ## Kreuzworträtsel-Hilfe
 
-- [ ] Die Fragensammlung ist mit 750 Einträgen noch klein. Je mehr eigene Fragen in `fragen.txt` stehen, desto öfter findet die
+- [ ] Die Fragensammlung (1.501 Wörter) weiter ausbauen. Je mehr eigene Fragen in `fragen.txt` stehen, desto öfter findet die
       Hilfe eine Lösung zur Frage, und es entstehen mehr Seiten für Google. Gute Quelle: deine eigenen Rätselbücher.
 - [ ] Optional: Formular „Lösung vorschlagen“ (bräuchte einen Dienst wie Netlify Forms, dann Datenschutz ergänzen).
 

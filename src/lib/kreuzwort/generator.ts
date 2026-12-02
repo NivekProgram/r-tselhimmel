@@ -13,7 +13,7 @@
  */
 
 import { mischen, saatAusText, zufall } from '../wortgruppen/spiel';
-import type { Eintrag } from './liste';
+import type { Eintrag, Stufe } from './liste';
 
 export type Richtung = 'waagerecht' | 'senkrecht';
 
@@ -25,6 +25,8 @@ export interface KwWort {
   laenge: number;
   loesung: string;
   frage: string;
+  /** 1 = leicht, 2 = mittel, 3 = knifflig */
+  stufe: Stufe;
 }
 
 export interface Kreuzwort {
@@ -85,7 +87,12 @@ function baue(rng: () => number, liste: Eintrag[]): Platz[] {
     }
   };
 
-  const kandidaten = mischen(liste, rng);
+  // Wörter mit mittleren und kniffligen Fragen werden bevorzugt, damit die Mischung stimmt
+  const bonus = (e: Eintrag) => (e.stufen?.includes(2) ? 0.35 : 0) + (e.stufen?.includes(3) ? 0.35 : 0);
+  const kandidaten = mischen(liste, rng)
+    .map((e) => ({ e, k: rng() + bonus(e) }))
+    .sort((a, b) => b.k - a.k)
+    .map((x) => x.e);
   const start = kandidaten.find((e) => e.wort.length >= 7 && e.wort.length <= 10) ?? kandidaten[0];
   const r0: Richtung = rng() < 0.5 ? 'waagerecht' : 'senkrecht';
   const mitte = Math.floor((N - start.wort.length) / 2);
@@ -184,6 +191,33 @@ export function erzeugeKreuzwort(saat: string, liste: Eintrag[]): Kreuzwort {
     }
   }
 
+  // Schwierigkeit mischen: 2–3 knifflige Fragen, einige leichte, der Rest mittel
+  const stufeJe = new Map<Platz, Stufe>();
+  const reihe = mischen(beste, rng);
+  const hat = (p: Platz, s: Stufe) => p.eintrag.stufen?.includes(s) ?? s === 1;
+  const zielSchwer = beste.length >= 14 ? 3 : 2;
+  const zielLeicht = Math.round(beste.length * 0.3);
+  for (const p of reihe) {
+    if ([...stufeJe.values()].filter((s) => s === 3).length >= zielSchwer) break;
+    if (hat(p, 3)) stufeJe.set(p, 3);
+  }
+  for (const p of reihe) {
+    if (stufeJe.has(p)) continue;
+    if ([...stufeJe.values()].filter((s) => s === 1).length >= zielLeicht) break;
+    if (hat(p, 1)) stufeJe.set(p, 1);
+  }
+  for (const p of reihe) {
+    if (stufeJe.has(p)) continue;
+    stufeJe.set(p, hat(p, 2) ? 2 : hat(p, 1) ? 1 : 3);
+  }
+  const frageFuer = (p: Platz): { frage: string; stufe: Stufe } => {
+    const s = stufeJe.get(p)!;
+    const st = p.eintrag.stufen ?? p.eintrag.fragen.map(() => 1 as Stufe);
+    const moegliche = p.eintrag.fragen.filter((_, i) => st[i] === s);
+    const liste = moegliche.length ? moegliche : p.eintrag.fragen;
+    return { frage: liste[Math.floor(rng() * liste.length)], stufe: moegliche.length ? s : st[0] };
+  };
+
   // Nummerieren in Lesereihenfolge
   const starts = [...new Set(beste.map((p) => (p.y - minY) * breite + (p.x - minX)))].sort((a, b) => a - b);
   const nummer = new Map(starts.map((s, i) => [s, i + 1]));
@@ -198,7 +232,7 @@ export function erzeugeKreuzwort(saat: string, liste: Eintrag[]): Kreuzwort {
         y,
         laenge: p.eintrag.wort.length,
         loesung: p.eintrag.wort,
-        frage: p.eintrag.fragen[Math.floor(rng() * p.eintrag.fragen.length)],
+        ...frageFuer(p),
       };
     })
     .sort((a, b) => (a.richtung === b.richtung ? a.nr - b.nr : a.richtung === 'waagerecht' ? -1 : 1));
