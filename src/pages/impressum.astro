@@ -1,29 +1,51 @@
 ---
 import Textseite from '../components/Textseite.astro';
+import { ANBIETER } from '../config-rechtliches';
 ---
-<Textseite titel="Impressum" beschreibung="Impressum von Rätselhimmel">
-  <div class="platzhalter">
-    <p><strong>PLATZHALTER – bitte selbst ausfüllen.</strong> Diese Seite ist noch nicht rechtsgültig.</p>
-    <p>
-      Ein Impressum brauchst du nach § 5 Digitale-Dienste-Gesetz (DDG), sobald die Seite geschäftsmäßig ist –
-      der Verkauf eigener Bücher zählt dazu. Lass dich im Zweifel beraten oder nutze einen seriösen Impressum-Generator.
-    </p>
-  </div>
-
+<Textseite titel="Impressum" beschreibung="Impressum von Rätselhimmel – Angaben gemäß § 5 DDG.">
   <h2>Angaben gemäß § 5 DDG</h2>
-  <p>[Vor- und Nachname]<br />[Straße und Hausnummer]<br />[PLZ Ort]<br />Deutschland</p>
+  <p>
+    {ANBIETER.name}<br />
+    {ANBIETER.zeilen.map((z) => <>{z}<br /></>)}
+  </p>
 
   <h2>Kontakt</h2>
-  <p>E-Mail: [deine E-Mail-Adresse]<br />[ggf. Telefon oder Kontaktformular]</p>
+  <p>E-Mail: <a href={`mailto:${ANBIETER.email}`}>{ANBIETER.email}</a></p>
 
   <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
-  <p>[Vor- und Nachname, Anschrift wie oben]</p>
+  <p>
+    {ANBIETER.name}<br />
+    {ANBIETER.zeilen.map((z) => <>{z}<br /></>)}
+  </p>
+
+  <h2>Zuständige Regulierungs- und Aufsichtsbehörde</h2>
+  <p>Medienanstalt Hamburg / Schleswig-Holstein (MA HSH)<br />Sitz: Deutschland</p>
 
   <h2>Hinweis zu den Buchtipps</h2>
   <p>
-    Die vorgestellten Rätselbücher sind meine eigenen Veröffentlichungen. Die Links führen zu den Buchseiten bei Amazon.
+    Die auf dieser Website vorgestellten Rätselbücher sind eigene Veröffentlichungen des Anbieters. Die Links führen
+    zu den jeweiligen Buchseiten bei Amazon.
   </p>
 
   <h2>Verbraucherstreitbeilegung</h2>
-  <p>[Hinweis, ob du an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilnimmst.]</p>
+  <p>
+    Ich bin nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle
+    teilzunehmen.
+  </p>
+
+  <h2>Haftung für Inhalte und Links</h2>
+  <p>
+    Die Inhalte dieser Website wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und
+    Aktualität kann jedoch keine Gewähr übernommen werden. Für Inhalte externer Websites, auf die verlinkt wird, sind
+    ausschließlich deren Betreiber verantwortlich. Zum Zeitpunkt der Verlinkung waren keine Rechtsverstöße erkennbar;
+    bei Bekanntwerden solcher Verstöße werden die Links umgehend entfernt.
+  </p>
+
+  <h2>Urheberrecht</h2>
+  <p>
+    Die Rätsel, Texte und Gestaltung dieser Website sind urheberrechtlich geschützt. Ausgenommen sind die unter
+    <a href="/lizenzen/">Lizenzen &amp; Quellen</a> genannten frei lizenzierten Wortlisten und Schriftarten.
+    Die Rätsel zum Ausdrucken dürfen für private Zwecke sowie in Schule, Seniorenarbeit und Pflege kostenlos
+    ausgedruckt und genutzt werden.
+  </p>
 </Textseite>

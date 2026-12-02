@@ -8,8 +8,8 @@
 - [ ] **Lösungswörter sichten** (`daten/woertchen/loesungen.txt`, 862 Wörter, reicht bis etwa Mai 2029).
       Die ersten 14 Tage sind bewusst leichte Wörter (STERN, WOLKE, KATZE …). Ungeeignete Wörter weiter
       unten einfach durch andere aus `erlaubt.txt` ersetzen.
-- [ ] **Impressum** ausfüllen (`src/pages/impressum.astro`).
-- [ ] **Datenschutzerklärung** ausfüllen bzw. prüfen lassen (`src/pages/datenschutz.astro`), inkl. Hoster.
+- [x] Impressum eingetragen.
+- [x] Datenschutzerklärung geschrieben (passt sich automatisch an, wenn AdSense eingeschaltet wird). Optional von einem Anwalt oder einem Generator gegenprüfen lassen.
 - [ ] **Domain** kaufen und als `SITE_URL` bei Netlify eintragen. Der Standard im Code ist `https://www.raetselhimmel.de`.
 - [ ] Prüfen, ob der Name „Rätselhimmel“ markenrechtlich frei ist (DPMA-Register, EUIPO).
 - [ ] **Netlify und GitHub einrichten**, inklusive Build-Hook-Secret (siehe README, Abschnitt 7).
@@ -18,7 +18,6 @@
 
 - [ ] AdSense-Konto beantragen (geht erst mit eigener Domain und etwas Inhalt).
 - [ ] DSGVO-Einwilligungsmitteilung in AdSense einrichten, Anzeigenblöcke anlegen, IDs in `src/config.ts` eintragen und `aktiv: true` setzen.
-- [ ] Datenschutzerklärung Abschnitt 4 (AdSense) ausfüllen bzw. prüfen lassen.
 - [ ] In AdSense ungeeignete Werbekategorien sperren (Kinder als Zielgruppe!).
 
 ## Kreuzworträtsel

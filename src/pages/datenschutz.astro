@@ -1,53 +1,154 @@
 ---
 import Textseite from '../components/Textseite.astro';
+import { ANBIETER, STAND_DATENSCHUTZ } from '../config-rechtliches';
+import { WERBUNG } from '../config';
+const mail = ANBIETER.email;
 ---
-<Textseite titel="Datenschutzerklärung" beschreibung="Datenschutzerklärung von Rätselhimmel">
-  <div class="platzhalter">
-    <p><strong>PLATZHALTER – bitte selbst ausfüllen bzw. prüfen lassen.</strong></p>
-    <p>
-      Die Stichpunkte unten beschreiben, was die Website technisch tut. Sie helfen dir beim Ausfüllen,
-      ersetzen aber keine Rechtsberatung.
-    </p>
-  </div>
-
-  <h2>1. Verantwortliche Stelle</h2>
-  <p>[Name, Anschrift, E-Mail – wie im Impressum]</p>
-
-  <h2>2. Hosting</h2>
-  <p>
-    [Name des Hosters, z. B. Netlify, Inc., USA. Beim Aufruf der Seite verarbeitet der Hoster technisch
-    notwendige Daten wie IP-Adresse, Datum/Uhrzeit, aufgerufene Seite und Browser (Server-Logfiles).
-    Rechtsgrundlage, Speicherdauer, Auftragsverarbeitungsvertrag und Drittlandübermittlung ergänzen.]
+<Textseite titel="Datenschutzerklärung" beschreibung="Datenschutzerklärung von Rätselhimmel: welche Daten beim Besuch verarbeitet werden – kurz und verständlich.">
+  <p class="kurz">
+    <strong>Kurz gesagt:</strong> Du kannst alle Rätsel ohne Anmeldung nutzen. Wir setzen
+    {WERBUNG.aktiv ? ' nur nach deiner Einwilligung Cookies für Werbung ein' : ' keine Cookies und kein Tracking ein'}.
+    Spielstände und Einstellungen bleiben auf deinem Gerät. Beim Aufruf der Seite verarbeitet unser Hoster technisch
+    notwendige Daten wie deine IP-Adresse.
   </p>
 
-  <h2>3. Lokaler Speicher im Browser (localStorage)</h2>
+  <h2>1. Verantwortlicher (Art. 13 DSGVO)</h2>
   <p>
-    Damit du ein angefangenes Rätsel fortsetzen kannst und deine Statistik siehst, speichert die Website
-    Spielstände, Statistik und deine Anzeige-Einstellungen (Schriftgröße, Farben) im lokalen Speicher deines
-    Browsers. Diese Daten verlassen dein Gerät nicht und werden nicht an uns übertragen. Du kannst sie
-    jederzeit über die Einstellungen deines Browsers löschen. [Rechtsgrundlage: § 25 Abs. 2 Nr. 2 TDDDG –
-    unbedingt erforderlich für den von dir gewünschten Dienst – bitte prüfen.]
+    Verantwortlich für die Datenverarbeitung auf dieser Website ist:<br /><br />
+    {ANBIETER.name}<br />
+    {ANBIETER.zeilen.map((z) => <>{z}<br /></>)}
+    <br />E-Mail: <a href={`mailto:${mail}`}>{mail}</a>
+  </p>
+  <p>Ein Datenschutzbeauftragter ist nicht bestellt, da hierzu keine gesetzliche Pflicht besteht.</p>
+
+  <h2>2. Hosting und Server-Logfiles</h2>
+  <p>
+    Diese Website wird bei <strong>Netlify, Inc.</strong> (San Francisco, USA) gehostet und über deren weltweites
+    Netzwerk (Content Delivery Network) ausgeliefert. Bei jedem Aufruf verarbeitet Netlify automatisch Daten, die dein
+    Browser übermittelt (Server-Logfiles):
+  </p>
+  <ul>
+    <li>IP-Adresse,</li>
+    <li>Datum und Uhrzeit des Abrufs,</li>
+    <li>aufgerufene Seite bzw. Datei und übertragene Datenmenge,</li>
+    <li>Browsertyp, Betriebssystem und die zuvor besuchte Seite (Referrer).</li>
+  </ul>
+  <p>
+    Diese Daten sind erforderlich, um die Website auszuliefern und ihre Sicherheit zu gewährleisten (z. B. Abwehr von
+    Angriffen). Rechtsgrundlage ist unser berechtigtes Interesse an einem sicheren und stabilen Betrieb
+    (Art. 6 Abs. 1 lit. f DSGVO). Die Logfiles werden von Netlify nur für einen begrenzten Zeitraum gespeichert und
+    nicht mit anderen Daten zusammengeführt. Wir werten sie nicht zu Statistik- oder Werbezwecken aus.
+  </p>
+  <p>
+    Mit Netlify besteht ein Vertrag zur Auftragsverarbeitung (Art. 28 DSGVO). Da Netlify seinen Sitz in den USA hat,
+    kann eine Übermittlung in die USA stattfinden. Sie stützt sich auf das EU-U.S. Data Privacy Framework bzw. die
+    EU-Standardvertragsklauseln (Art. 45, 46 DSGVO). Weitere Informationen:
+    <a href="https://www.netlify.com/privacy/" rel="noopener">netlify.com/privacy</a>.
   </p>
 
-  <h2>4. Werbung (Google AdSense) und Einwilligung</h2>
+  <h2>3. Lokaler Speicher deines Browsers (localStorage)</h2>
   <p>
-    [NUR AUSFÜLLEN, WENN WERBUNG AKTIV IST – sonst Abschnitt durch „Keine Cookies, kein Tracking“ ersetzen.]
-    Diese Website nutzt Google AdSense der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland.
-    Google setzt dafür Cookies bzw. ähnliche Technologien und verarbeitet z. B. IP-Adresse und Geräteinformationen,
-    auch in den USA. Personalisierte Werbung erfolgt nur mit deiner Einwilligung (Art. 6 Abs. 1 lit. a DSGVO,
-    § 25 Abs. 1 TDDDG), die über die Einwilligungsmitteilung von Google (zertifizierte Consent-Management-Plattform)
-    eingeholt wird. Deine Auswahl kannst du jederzeit über „Datenschutz-Einstellungen“ im Seitenfuß ändern.
-    [Angaben zu Speicherdauer, Drittlandübermittlung (EU-US Data Privacy Framework) und Link zur Google-
-    Datenschutzerklärung ergänzen.]
+    Damit du ein angefangenes Rätsel fortsetzen kannst und deine Statistik siehst, speichert die Website folgende
+    Informationen im lokalen Speicher deines Browsers:
   </p>
-  <p>Schriftarten werden von unserem eigenen Server geladen, nicht von Google.</p>
-
-  <h2>5. Links zu Amazon</h2>
+  <ul>
+    <li>Spielstände der Rätsel (z. B. deine Eingaben und ob ein Rätsel gelöst ist),</li>
+    <li>deine Statistik (gelöste Rätsel, Serie, Zeiten),</li>
+    <li>deine Einstellungen (Schriftgröße, Farben, Kontrast, Optionen der Spiele),</li>
+    <li>ob du die Anleitung eines Spiels schon gesehen hast.</li>
+  </ul>
   <p>
-    Die Buchtipps verlinken auf Amazon. Erst wenn du auf einen Buch-Link klickst, wirst du zu Amazon weitergeleitet;
-    ab dann gilt die Datenschutzerklärung von Amazon. Vorher werden keine Daten an Amazon übertragen.
+    Diese Daten bleiben ausschließlich auf deinem Gerät. Sie werden <strong>nicht an uns oder Dritte übertragen</strong>
+    und nicht zur Wiedererkennung oder Analyse genutzt. Die Speicherung ist für die von dir ausdrücklich gewünschte
+    Funktion unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG); Rechtsgrundlage für die weitere Verarbeitung ist
+    Art. 6 Abs. 1 lit. f DSGVO. Du kannst die Daten jederzeit über die Einstellungen deines Browsers löschen
+    („Websitedaten löschen“). Danach beginnst du mit leerer Statistik.
   </p>
 
-  <h2>6. Deine Rechte</h2>
-  <p>[Auskunft, Berichtigung, Löschung, Einschränkung, Widerspruch, Beschwerde bei einer Aufsichtsbehörde.]</p>
+  {WERBUNG.aktiv ? (
+    <>
+      <h2>4. Werbung mit Google AdSense und Einwilligung</h2>
+      <p>
+        Auf breiten Bildschirmen zeigt diese Website Anzeigen über <strong>Google AdSense</strong> der Google Ireland
+        Limited, Gordon House, Barrow Street, Dublin 4, Irland („Google“). Dafür setzt Google Cookies und ähnliche
+        Technologien ein und verarbeitet z. B. IP-Adresse, Geräte- und Browserinformationen sowie Informationen zu
+        angezeigten und angeklickten Anzeigen. Dabei kann es zu einer Übermittlung an Google LLC in den USA kommen
+        (EU-U.S. Data Privacy Framework, Art. 45 DSGVO).
+      </p>
+      <p>
+        Cookies für Werbung werden nur gesetzt, wenn du über die Einwilligungsmitteilung von Google zustimmst
+        (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Ohne Einwilligung können nicht personalisierte Anzeigen
+        erscheinen, für die Google nur technisch notwendige Daten verwendet. Deine Entscheidung kannst du jederzeit
+        über den Link „Datenschutz-Einstellungen“ im Seitenfuß ändern oder widerrufen.
+      </p>
+      <p>
+        Mehr dazu: <a href="https://policies.google.com/technologies/ads" rel="noopener">policies.google.com/technologies/ads</a>
+        und <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a>.
+      </p>
+    </>
+  ) : (
+    <>
+      <h2>4. Keine Cookies, kein Tracking, keine Werbenetzwerke</h2>
+      <p>
+        Diese Website setzt keine Cookies, verwendet keine Analyse- oder Statistikdienste (wie Google Analytics),
+        keine Werbenetzwerke und keine Social-Media-Plugins. Ein Cookie-Banner ist daher nicht erforderlich.
+      </p>
+    </>
+  )}
+
+  <h2>5. Schriftarten</h2>
+  <p>
+    Die verwendeten Schriftarten (Nunito und Atkinson Hyperlegible) werden von unserem eigenen Server geladen.
+    Es findet keine Verbindung zu Google Fonts oder anderen Schriftanbietern statt.
+  </p>
+
+  <h2>6. Links zu Amazon</h2>
+  <p>
+    Die Buchtipps verlinken auf die Buchseiten bei Amazon. Beim bloßen Anzeigen der Buchtipps werden keine Daten an
+    Amazon übertragen – die Cover-Bilder liegen auf unserem eigenen Server. Erst wenn du einen Link anklickst, wirst
+    du zu Amazon weitergeleitet; ab dann gilt die Datenschutzerklärung von Amazon.
+  </p>
+
+  <h2>7. Kontakt per E-Mail</h2>
+  <p>
+    Wenn du uns per E-Mail schreibst, verarbeiten wir deine E-Mail-Adresse und den Inhalt deiner Nachricht, um dein
+    Anliegen zu beantworten (Art. 6 Abs. 1 lit. b bzw. f DSGVO). Die Daten werden gelöscht, sobald sie dafür nicht
+    mehr benötigt werden und keine gesetzlichen Aufbewahrungspflichten bestehen.
+  </p>
+
+  <h2>8. Kinder</h2>
+  <p>
+    Die Rätsel können ohne Anmeldung und ohne Angabe persönlicher Daten genutzt werden. Wir erheben bewusst keine
+    Daten von Kindern.
+  </p>
+
+  <h2>9. Deine Rechte</h2>
+  <p>Du hast im Rahmen der gesetzlichen Vorgaben das Recht auf</p>
+  <ul>
+    <li>Auskunft über deine bei uns verarbeiteten Daten (Art. 15 DSGVO),</li>
+    <li>Berichtigung unrichtiger Daten (Art. 16 DSGVO),</li>
+    <li>Löschung (Art. 17 DSGVO) und Einschränkung der Verarbeitung (Art. 18 DSGVO),</li>
+    <li>Datenübertragbarkeit (Art. 20 DSGVO),</li>
+    <li>Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen (Art. 21 DSGVO),</li>
+    <li>Widerruf einer erteilten Einwilligung mit Wirkung für die Zukunft (Art. 7 Abs. 3 DSGVO).</li>
+  </ul>
+  <p>
+    Wende dich dazu einfach per E-Mail an <a href={`mailto:${mail}`}>{mail}</a>. Außerdem hast du das Recht, dich bei
+    einer Datenschutz-Aufsichtsbehörde zu beschweren (Art. 77 DSGVO), insbesondere in dem Bundesland bzw. Mitgliedstaat
+    deines Aufenthaltsorts.
+  </p>
+
+  <h2>10. Änderungen</h2>
+  <p>
+    Wir passen diese Datenschutzerklärung an, wenn sich die Website oder die Rechtslage ändert. Es gilt die jeweils
+    hier veröffentlichte Fassung. Stand: {STAND_DATENSCHUTZ}.
+  </p>
 </Textseite>
+
+<style>
+  .kurz {
+    padding: 1rem 1.2rem;
+    border-radius: var(--radius-klein);
+    background: var(--mint);
+  }
+</style>
