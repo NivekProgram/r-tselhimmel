@@ -47,7 +47,15 @@ const host = new URL(Astro.site!).host.replace(/^www\./, '');
   </div>
 
   <div class="zeitzeile">
-    <span class="uhr" data-uhr-bereich><span aria-hidden="true">⏱</span> <span data-uhr aria-label="Spielzeit">0:00</span></span>
+    <span class="uhr-gruppe" data-uhr-bereich>
+      <span class="uhr"><span aria-hidden="true">⏱</span> <span data-uhr aria-label="Spielzeit">0:00</span></span>
+      <button type="button" class="uhr-knopf" data-uhr-start aria-pressed="false">
+        <span aria-hidden="true" data-uhr-start-symbol>⏸</span> <span data-uhr-start-text>Pause</span>
+      </button>
+      <button type="button" class="uhr-knopf" data-uhr-reset aria-label="Zeit auf 0 zurücksetzen">
+        <span aria-hidden="true">↺</span> <span>Zurücksetzen</span>
+      </button>
+    </span>
     <span class="leise" data-vorgaben></span>
   </div>
 
@@ -55,6 +63,11 @@ const host = new URL(Astro.site!).host.replace(/^www\./, '');
     <strong>Rätselhimmel · Sudoku</strong> · <span data-druck-titel></span>
   </div>
 
+  <div class="feld-huelle">
+  <div class="pause-schleier" data-pause-schleier hidden>
+    <p>Pause</p>
+    <button type="button" class="knopf" data-weiter><span aria-hidden="true">▶</span> Weiter</button>
+  </div>
   <div class="feld" id="sudoku-feld" role="grid" aria-label="Sudoku-Feld, 9 mal 9" data-feld>
     {Array.from({ length: 9 }, (_, z) => (
       <div class="feld-zeile" role="row">
@@ -66,6 +79,7 @@ const host = new URL(Astro.site!).host.replace(/^www\./, '');
         ))}
       </div>
     ))}
+  </div>
   </div>
   <p class="nur-screenreader" aria-live="polite" data-ansage></p>
 
@@ -187,6 +201,8 @@ const host = new URL(Astro.site!).host.replace(/^www\./, '');
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
     min-height: 1.8rem;
     margin-bottom: 0.4rem;
     font-size: 0.95em;
@@ -196,9 +212,63 @@ const host = new URL(Astro.site!).host.replace(/^www\./, '');
     font-weight: 800;
     font-variant-numeric: tabular-nums;
   }
-  .uhr[hidden] {
-    display: inline-block;
+  .uhr-gruppe {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .uhr-gruppe[hidden] {
+    display: inline-flex;
     visibility: hidden;
+  }
+  .uhr {
+    min-width: 3.6rem;
+  }
+  .uhr-knopf {
+    min-height: 40px;
+    padding: 0.2rem 0.7rem;
+    border: 1.5px solid var(--linie-stark);
+    border-radius: 999px;
+    background: var(--flaeche);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.9em;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .uhr-knopf[aria-pressed='true'] {
+    background: var(--butter);
+    border-color: var(--vorhanden-rand);
+  }
+  .uhr-knopf[hidden] {
+    display: none;
+  }
+  .feld-huelle {
+    position: relative;
+    width: min(100%, 30rem);
+    margin: 0 auto;
+  }
+  .pause-schleier {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    border-radius: 6px;
+    background: var(--himmel);
+    font-family: var(--schrift-titel);
+    font-weight: 800;
+    font-size: 1.5em;
+  }
+  .pause-schleier[hidden] {
+    display: none;
+  }
+  .pause-schleier p {
+    margin: 0;
   }
 
   .feld {
@@ -401,6 +471,7 @@ const host = new URL(Astro.site!).host.replace(/^www\./, '');
     .hinweisband,
     .stufen,
     .zeitzeile,
+    .pause-schleier,
     .steuerung,
     .optionen,
     .ergebnis,

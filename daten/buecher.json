@@ -1,5 +1,37 @@
 {
-  "_hinweis": "Hier trägst du deine Bücher ein. Cover-Bilder legst du in public/buecher/ ab (am besten .webp, ca. 300 px breit). 'zeigeBei' steuert, wo das Buch erscheint: woertchen, wortgruppen, sudoku, ausdrucken, start. 'affiliate': true blendet 'Werbung / Affiliate-Link' ein. Mit 'aktiv': false blendest du ein Buch aus.",
+  "_hinweis": "Hier trägst du deine Bücher ein. Cover-Bilder in public/buecher/ ablegen (am besten .webp, ca. 300 px breit). 'kategorie' ordnet das Buch auf der Seite /buchempfehlungen/ ein (siehe 'kategorien'). 'zeigeBei' steuert, wo es zusätzlich erscheint: woertchen, wortgruppen, sudoku, ausdrucken, start, abschluss (Pop-up nach dem Lösen), seitenleiste (Werbefläche, solange AdSense aus ist). 'affiliate': true blendet 'Werbung / Affiliate-Link' ein. Mit 'aktiv': false blendest du ein Buch aus.",
+  "kategorien": [
+    {
+      "slug": "raetselbuecher",
+      "titel": "Rätselbücher",
+      "beschreibung": "Bunte Rätselmischungen für gemütliche Stunden – Kreuzworträtsel, Wortsuche und mehr."
+    },
+    {
+      "slug": "grossdruck",
+      "titel": "Großdruck für Senioren",
+      "beschreibung": "Extra große Schrift und klare Gestaltung – angenehm für die Augen."
+    },
+    {
+      "slug": "raetsel-duell",
+      "titel": "Rätsel-Duelle",
+      "beschreibung": "Rätseln zu zweit: Wer ist schneller? Ideal für Paare, Familien und Freunde."
+    },
+    {
+      "slug": "quiz",
+      "titel": "Quizbücher",
+      "beschreibung": "Wissensfragen zum Mitraten – allein, zu zweit oder in der Runde."
+    },
+    {
+      "slug": "sudoku",
+      "titel": "Sudoku",
+      "beschreibung": "Zahlenrätsel von leicht bis knifflig – für unterwegs und zu Hause."
+    },
+    {
+      "slug": "kinder",
+      "titel": "Für Kinder",
+      "beschreibung": "Kindgerechte Rätsel zum Knobeln, Lernen und Spaß haben."
+    }
+  ],
   "buecher": [
     {
       "id": "beispiel-grossdruck",
@@ -10,7 +42,8 @@
       "coverAlt": "Platzhalter-Cover",
       "link": "https://www.amazon.de/dp/DEINE-ASIN?tag=DEIN-PARTNERTAG-21",
       "affiliate": true,
-      "zeigeBei": ["woertchen", "ausdrucken", "start"]
+      "kategorie": "grossdruck",
+      "zeigeBei": ["woertchen", "ausdrucken", "start", "abschluss", "seitenleiste"]
     },
     {
       "id": "beispiel-wortsuche",
@@ -21,7 +54,32 @@
       "coverAlt": "Platzhalter-Cover",
       "link": "https://www.amazon.de/dp/DEINE-ASIN?tag=DEIN-PARTNERTAG-21",
       "affiliate": true,
-      "zeigeBei": ["wortgruppen", "sudoku", "ausdrucken", "start"]
+      "kategorie": "raetselbuecher",
+      "zeigeBei": ["wortgruppen", "sudoku", "ausdrucken", "start", "seitenleiste"]
+    },
+    {
+      "id": "beispiel-duell",
+      "titel": "Das große Rätsel-Duell",
+      "untertitel": "Beispiel – bitte durch dein Buch ersetzen",
+      "beschreibung": "Zwei Spieler, gleiche Rätsel – wer löst zuerst? Mit Punktetabelle.",
+      "cover": "/buecher/platzhalter.svg",
+      "coverAlt": "Platzhalter-Cover",
+      "link": "https://www.amazon.de/dp/DEINE-ASIN?tag=DEIN-PARTNERTAG-21",
+      "affiliate": true,
+      "kategorie": "raetsel-duell",
+      "zeigeBei": []
+    },
+    {
+      "id": "beispiel-quiz",
+      "titel": "Quiz für die ganze Familie",
+      "untertitel": "Beispiel – bitte durch dein Buch ersetzen",
+      "beschreibung": "Viele Wissensfragen in drei Schwierigkeitsstufen.",
+      "cover": "/buecher/platzhalter.svg",
+      "coverAlt": "Platzhalter-Cover",
+      "link": "https://www.amazon.de/dp/DEINE-ASIN?tag=DEIN-PARTNERTAG-21",
+      "affiliate": true,
+      "kategorie": "quiz",
+      "zeigeBei": []
     }
   ]
 }

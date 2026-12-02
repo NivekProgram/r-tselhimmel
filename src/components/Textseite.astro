@@ -4,7 +4,7 @@ import Brotkrumen from './Brotkrumen.astro';
 interface Props { titel: string; beschreibung?: string; keinIndex?: boolean }
 const { titel, beschreibung, keinIndex } = Astro.props;
 ---
-<Basis titel={titel} beschreibung={beschreibung} keinIndex={keinIndex}>
+<Basis titel={titel} beschreibung={beschreibung} keinIndex={keinIndex} werbung={false}>
   <article class="huelle prosa">
     <Brotkrumen schritte={[{ name: titel }]} />
     <h1>{titel}</h1>

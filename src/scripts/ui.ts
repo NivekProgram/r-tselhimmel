@@ -87,7 +87,7 @@ export function initEinstellungen(): void {
     const el = form.querySelector<HTMLInputElement>(`input[name="${name}"][value="${wert}"]`);
     if (el) el.checked = true;
   };
-  setze('theme', e.theme ?? 'system');
+  setze('theme', e.theme ?? 'hell');
   setze('schrift', e.schrift ?? '');
   (form.elements.namedItem('kontrast') as HTMLInputElement).checked = !!e.kontrast;
   (form.elements.namedItem('ruhig') as HTMLInputElement).checked = !!e.ruhig;
@@ -95,7 +95,7 @@ export function initEinstellungen(): void {
   form.addEventListener('change', () => {
     const daten = new FormData(form);
     const neu: Einstellungen = {
-      theme: (daten.get('theme') as Einstellungen['theme']) ?? 'system',
+      theme: (daten.get('theme') as Einstellungen['theme']) ?? 'hell',
       schrift: (daten.get('schrift') as Einstellungen['schrift']) ?? '',
       kontrast: daten.get('kontrast') === 'on',
       ruhig: daten.get('ruhig') === 'on',
@@ -166,4 +166,46 @@ export function zeichneStatistik(
         .join('')}
     </ol>
     <p class="leise stat-hinweis">Gezählt werden nur Tagesrätsel. Gespeichert nur auf diesem Gerät.</p>`;
+}
+
+/* ---------- Datenschutz-Einstellungen (Google-Einwilligung erneut öffnen) ---------- */
+
+export function initDatenschutzEinstellungen(): void {
+  document.querySelector('[data-datenschutz-einstellungen]')?.addEventListener('click', () => {
+    const w = window as unknown as { googlefc?: { callbackQueue?: unknown[]; showRevocationMessage?: () => void } };
+    w.googlefc = w.googlefc || {};
+    w.googlefc.callbackQueue = w.googlefc.callbackQueue || [];
+    w.googlefc.callbackQueue.push(() => w.googlefc?.showRevocationMessage?.());
+  });
+}
+
+/* ---------- Pop-up nach Abschluss eines Rätsels ---------- */
+
+export function zeigeAbschluss(o: {
+  spiel: 'woertchen' | 'wortgruppen' | 'sudoku';
+  symbol: string;
+  titel: string;
+  text: string;
+  teilenText: () => string;
+  countdown: boolean;
+}): void {
+  const d = document.getElementById('dialog-abschluss') as HTMLDialogElement | null;
+  if (!d) return;
+  const $ = (sel: string) => d.querySelector<HTMLElement>(sel)!;
+  $('[data-abschluss-symbol]').textContent = o.symbol;
+  $('[data-abschluss-titel]').textContent = o.titel;
+  $('[data-abschluss-text]').textContent = o.text;
+  d.querySelectorAll<HTMLElement>('[data-abschluss-spiel]').forEach((li) => {
+    li.hidden = li.dataset.abschlussSpiel === o.spiel;
+  });
+  const teilenKnopf = $('[data-abschluss-teilen]') as HTMLButtonElement;
+  teilenKnopf.onclick = () => void teilen(o.teilenText());
+  const zeile = $('[data-abschluss-countdown-zeile]');
+  zeile.hidden = !o.countdown;
+  if (o.countdown && !zeile.dataset.laeuft) {
+    startCountdown($('[data-abschluss-countdown]'));
+    zeile.dataset.laeuft = 'ja';
+  }
+  if (!d.open) d.showModal();
+  teilenKnopf.focus();
 }

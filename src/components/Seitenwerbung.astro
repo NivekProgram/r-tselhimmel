@@ -1,0 +1,100 @@
+---
+/**
+ * Werbefläche am linken bzw. rechten Rand (nur auf breiten Bildschirmen sichtbar).
+ * Mit aktivem AdSense: Google-Anzeige. Sonst: eigene Buchempfehlung aus daten/buecher.json.
+ */
+import { WERBUNG } from '../config';
+import { ladeBuecher } from '../lib/daten';
+
+interface Props {
+  seite: 'links' | 'rechts';
+}
+const { seite } = Astro.props;
+const slot = seite === 'links' ? WERBUNG.slotLinks : WERBUNG.slotRechts;
+const kandidaten = ladeBuecher().filter((b) => b.zeigeBei.includes('seitenleiste'));
+const buch = kandidaten.length ? kandidaten[(seite === 'links' ? 0 : 1) % kandidaten.length] : null;
+---
+<aside class={`seitenwerbung seitenwerbung-${seite}`} aria-label="Werbung">
+  {WERBUNG.aktiv ? (
+    <div class="flaeche">
+      <span class="kennung">Anzeige</span>
+      <ins
+        class="adsbygoogle"
+        style="display:block;width:160px;height:600px"
+        data-ad-client={WERBUNG.adsenseClient}
+        data-ad-slot={slot}
+      ></ins>
+    </div>
+  ) : (
+    buch && (
+      <a class="flaeche haus" href={buch.link} rel={buch.affiliate ? 'sponsored noopener' : 'noopener'} target="_blank">
+        <span class="kennung">{buch.affiliate ? 'Werbung / Affiliate-Link' : 'Buchtipp'}</span>
+        <img src={buch.cover} alt={buch.coverAlt ?? `Cover: ${buch.titel}`} width="140" height="210" loading="lazy" decoding="async" />
+        <strong>{buch.titel}</strong>
+        <span class="los">Bei Amazon ansehen<span class="nur-screenreader"> (öffnet in neuem Tab)</span></span>
+      </a>
+    )
+  )}
+</aside>
+
+{WERBUNG.aktiv && (
+  <script is:inline>
+    (function () {
+      // Anzeigen nur laden, wenn die Seitenleisten sichtbar sind (breite Bildschirme)
+      if (!window.matchMedia('(min-width: 75rem)').matches) return;
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    })();
+  </script>
+)}
+
+<style>
+  .seitenwerbung {
+    display: none;
+  }
+  @media (min-width: 75rem) {
+    .seitenwerbung {
+      display: block;
+      position: sticky;
+      top: 1.25rem;
+      align-self: start;
+      width: 172px;
+    }
+  }
+  @media print {
+    .seitenwerbung {
+      display: none !important;
+    }
+  }
+  .flaeche {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.6rem;
+    border: 1.5px solid var(--linie);
+    border-radius: var(--radius);
+    background: var(--grund-sanft);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.85rem;
+    line-height: 1.35;
+  }
+  .kennung {
+    font-size: 0.72rem;
+    color: var(--text-leise);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .haus img {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    background: var(--lavendel);
+  }
+  .haus:hover {
+    border-color: var(--linie-stark);
+  }
+  .los {
+    color: var(--akzent);
+    font-weight: 700;
+  }
+</style>

@@ -22,6 +22,7 @@ import {
   startCountdown,
   teilen,
   zeichneStatistik,
+  zeigeAbschluss,
   zeigeMeldung,
 } from './ui';
 
@@ -35,8 +36,9 @@ const LOB = ['Genial!', 'Großartig!', 'Klasse!', 'Sehr gut!', 'Geschafft!', 'Pu
 const BUCHSTABE = /^[a-zäöü]$/;
 
 export async function starteWoertchen(): Promise<void> {
-  const wurzel = document.querySelector<HTMLElement>('[data-woertchen]');
-  if (!wurzel) return;
+  const gefunden = document.querySelector<HTMLElement>('[data-woertchen]');
+  if (!gefunden) return;
+  const wurzel: HTMLElement = gefunden;
 
   const $ = <T extends HTMLElement>(sel: string) => wurzel.querySelector<T>(sel)!;
   const reihen = [...wurzel.querySelectorAll<HTMLElement>('[data-reihe]')];
@@ -251,6 +253,19 @@ export async function starteWoertchen(): Promise<void> {
       }
       zeigeMeldung(stand.gewonnen ? LOB[zeile] : loesung.toUpperCase(), 2500);
       window.setTimeout(zeigeErgebnis, 600);
+      window.setTimeout(() => {
+        zeigeAbschluss({
+          spiel: 'woertchen',
+          symbol: stand.gewonnen ? '🎉' : '🌙',
+          titel: stand.gewonnen ? LOB[stand.versuche.length - 1] : 'Diesmal nicht – morgen klappt’s!',
+          text: stand.gewonnen
+            ? `Du hast das Wort in ${stand.versuche.length} von ${MAX_VERSUCHE} Versuchen gefunden.`
+            : `Das gesuchte Wort war: ${loesung.toUpperCase()}`,
+          teilenText: () =>
+            woertchenTeilen(nummer, stand.versuche.map((w) => bewerte(loesung, w)), stand.gewonnen, wurzel.dataset.url ?? location.href),
+          countdown: !istArchiv && !uebung,
+        });
+      }, 1400);
     }
     sperre = false;
   }

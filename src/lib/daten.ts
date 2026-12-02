@@ -68,12 +68,29 @@ export interface Buch {
   link: string;
   affiliate: boolean;
   zeigeBei: string[];
+  kategorie?: string;
   aktiv?: boolean;
 }
 
+export interface BuchKategorie {
+  slug: string;
+  titel: string;
+  beschreibung: string;
+}
+
+function leseBuchDatei() {
+  return JSON.parse(readFileSync(join(DATEN, 'buecher.json'), 'utf8')) as {
+    kategorien?: BuchKategorie[];
+    buecher: Buch[];
+  };
+}
+
 export function ladeBuecher(): Buch[] {
-  const roh = JSON.parse(readFileSync(join(DATEN, 'buecher.json'), 'utf8'));
-  return (roh.buecher as Buch[]).filter((b) => b.aktiv !== false);
+  return leseBuchDatei().buecher.filter((b) => b.aktiv !== false);
+}
+
+export function ladeBuchKategorien(): BuchKategorie[] {
+  return leseBuchDatei().kategorien ?? [];
 }
 
 export interface DruckRaetsel {

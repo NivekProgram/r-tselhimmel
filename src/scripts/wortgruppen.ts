@@ -24,6 +24,7 @@ import {
   startCountdown,
   teilen,
   zeichneStatistik,
+  zeigeAbschluss,
   zeigeMeldung,
 } from './ui';
 
@@ -206,7 +207,28 @@ export async function starteWortgruppen(): Promise<void> {
     }
     speichern();
     zeichne();
-    if (stand.fertig) zeigeErgebnis();
+    if (stand.fertig) {
+      zeigeErgebnis();
+      window.setTimeout(() => {
+        zeigeAbschluss({
+          spiel: 'wortgruppen',
+          symbol: stand.gewonnen ? '🎉' : '🌙',
+          titel: stand.gewonnen ? (stand.fehler === 0 ? 'Perfekt – ohne einen Fehler!' : 'Geschafft!') : 'Diesmal nicht – morgen klappt’s!',
+          text: stand.gewonnen
+            ? `Du hast alle vier Gruppen gefunden${stand.fehler ? ` – mit ${stand.fehler} Fehlversuch${stand.fehler > 1 ? 'en' : ''}` : ''}.`
+            : 'Die Auflösung siehst du auf der Seite.',
+          teilenText: () =>
+            wortgruppenTeilen(
+              nummer,
+              stand.versuche.map((v) => schwierigkeitenFuer(r, v)),
+              stand.fehler,
+              stand.gewonnen,
+              wurzel.dataset.url ?? location.href,
+            ),
+          countdown: !istArchiv && !nurLokal,
+        });
+      }, 900);
+    }
   });
 
   function beenden(gewonnen: boolean): void {

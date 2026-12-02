@@ -140,6 +140,44 @@ pflegen. Jedes Rätsel hat genau eine Lösung und ist ohne Raten lösbar:
 - Mit `"aktiv": false` blendest du ein Buch aus.
 - Die Texte bleiben bitte neutral, ohne „Kauf jetzt!“. Auch Kinder lesen mit, und direkte Kaufaufforderungen an Kinder sind unzulässig (UWG).
 
+## 5b. Seite „Buchempfehlungen“ (`/buchempfehlungen/`)
+
+Die Kategorien stehen oben in `daten/buecher.json` unter `kategorien`, z. B. Rätselbücher, Großdruck,
+Rätsel-Duelle, Quizbücher, Sudoku und Kinder. Jedes Buch ordnest du mit `"kategorie": "raetsel-duell"` ein.
+Kategorien ohne Bücher zeigen „Hier kommen bald Empfehlungen“.
+
+Zusätzliche Orte über `zeigeBei`:
+- `abschluss`: Buchtipp im Pop-up nach dem Lösen (das erste passende Buch)
+- `seitenleiste`: Werbefläche links und rechts, solange AdSense aus ist
+
+## 5c. Werbung links und rechts (Google AdSense)
+
+Auf breiten Bildschirmen ab etwa 1200 px gibt es links und rechts je eine Werbefläche. Auf dem Handy erscheinen sie nicht,
+auf Impressum, Datenschutz, Lizenzen und der 404-Seite auch nicht.
+
+**Solange AdSense aus ist** (`WERBUNG.aktiv: false` in `src/config.ts`), zeigen die Flächen deine Bücher.
+Dafür braucht es weder Cookies noch Banner.
+
+**AdSense einschalten:**
+1. Bei <https://adsense.google.com> ein Konto anlegen und die Website (mit deiner Domain) bestätigen lassen.
+2. In AdSense **zwei vertikale Anzeigenblöcke** anlegen, z. B. 160 × 600, und deren IDs notieren.
+3. **Einwilligungsbanner:** Unter **Datenschutz & Mitteilungen → DSGVO** eine Mitteilung erstellen und veröffentlichen.
+   Das ist Googles zertifiziertes Einwilligungs-Tool, das in der EU Pflicht ist. Es wird automatisch mit den Anzeigen eingeblendet.
+   Einen eigenen Code brauchst du dafür nicht.
+4. In `src/config.ts` diese Werte setzen:
+   - `aktiv: true`
+   - `adsenseClient` (deine Publisher-ID, `ca-pub-…`)
+   - `slotLinks` und `slotRechts`
+5. Committen und hochladen. Danach passiert automatisch:
+   - Das Google-Skript wird geladen, und die Anzeigen erscheinen mit der Kennzeichnung „Anzeige“.
+   - `/ads.txt` wird mit deiner Publisher-ID gefüllt.
+   - Im Footer erscheint „Datenschutz-Einstellungen“, über den Besucher ihre Einwilligung ändern können.
+   - Die Texte „ohne Werbebanner, ohne Tracking“ werden ausgetauscht.
+6. **Datenschutzerklärung anpassen**: In `src/pages/datenschutz.astro` steht in Abschnitt 4 ein Platzhalter dafür.
+
+**Wichtig, weil auch Kinder die Seite nutzen:** Prüfe in AdSense unter **Blockierungseinstellungen**, welche Werbekategorien
+erlaubt sind (z. B. Glücksspiel, Dating und Alkohol sperren), und ob personalisierte Werbung überhaupt angeboten werden soll.
+
 ## 6. Rätsel zum Ausdrucken (`daten/ausdrucken.json`)
 
 So machst du aus einem Platzhalter ein echtes PDF:

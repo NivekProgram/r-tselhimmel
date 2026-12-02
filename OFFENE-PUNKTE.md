@@ -14,9 +14,16 @@
 - [ ] Prüfen, ob der Name „Rätselhimmel“ markenrechtlich frei ist (DPMA-Register, EUIPO).
 - [ ] **Netlify und GitHub einrichten**, inklusive Build-Hook-Secret (siehe README, Abschnitt 7).
 
+## Werbung (AdSense)
+
+- [ ] AdSense-Konto beantragen (geht erst mit eigener Domain und etwas Inhalt).
+- [ ] DSGVO-Einwilligungsmitteilung in AdSense einrichten, Anzeigenblöcke anlegen, IDs in `src/config.ts` eintragen und `aktiv: true` setzen.
+- [ ] Datenschutzerklärung Abschnitt 4 (AdSense) ausfüllen bzw. prüfen lassen.
+- [ ] In AdSense ungeeignete Werbekategorien sperren (Kinder als Zielgruppe!).
+
 ## Inhalte
 
-- [ ] **Bücher** in `daten/buecher.json` eintragen. Die beiden Beispiel-Einträge ersetzen und die Cover nach `public/buecher/` legen.
+- [ ] **Bücher** in `daten/buecher.json` eintragen: die vier Beispiel-Einträge ersetzen, Kategorien prüfen, Cover nach `public/buecher/` legen.
 - [ ] **Amazon-Partnerprogramm**: Partner-Tag in die Links einsetzen. Der Pflichthinweis steht bereits im Footer und im Buchkasten.
 - [ ] **PDFs zum Ausdrucken** erstellen und in `daten/ausdrucken.json` eintragen.
 - [ ] Ein Vorschaubild für das Teilen in sozialen Netzen (`og:image`, 1200×630 px) gestalten.

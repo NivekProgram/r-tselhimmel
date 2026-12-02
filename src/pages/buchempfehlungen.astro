@@ -1,0 +1,133 @@
+---
+import Basis from '../layouts/Basis.astro';
+import Brotkrumen from '../components/Brotkrumen.astro';
+import { ladeBuecher, ladeBuchKategorien } from '../lib/daten';
+import { brotkrumen } from '../lib/seo';
+import { AMAZON_HINWEIS } from '../config';
+
+const kategorien = ladeBuchKategorien();
+const buecher = ladeBuecher();
+const site = Astro.site!;
+const mitAffiliate = buecher.some((b) => b.affiliate);
+---
+<Basis
+  titel="Buchempfehlungen – Rätselbücher, Rätsel-Duelle, Quiz und mehr"
+  beschreibung="Ausgewählte Rätselbücher zum Verschenken und Selberlösen: Großdruck für Senioren, Rätsel-Duelle zu zweit, Quizbücher, Sudoku und Rätsel für Kinder."
+  schema={[brotkrumen(site, [{ name: 'Buchempfehlungen', pfad: '/buchempfehlungen/' }])]}
+>
+  <div class="huelle-weit">
+    <Brotkrumen schritte={[{ name: 'Buchempfehlungen' }]} />
+    <h1 class="titel">Buchempfehlungen</h1>
+    <p class="einleitung">
+      Du rätselst gern auch auf Papier? Hier findest du Rätselbücher für jeden Geschmack – zum Selberlösen,
+      für gemütliche Abende zu zweit oder als Geschenk.
+    </p>
+
+    <nav class="sprungmarken" aria-label="Kategorien">
+      {kategorien.map((k) => <a href={`#${k.slug}`}>{k.titel}</a>)}
+    </nav>
+
+    {kategorien.map((k) => {
+      const liste = buecher.filter((b) => b.kategorie === k.slug);
+      return (
+        <section class="kategorie" id={k.slug} aria-labelledby={`k-${k.slug}`}>
+          <h2 id={`k-${k.slug}`}>{k.titel}</h2>
+          <p class="leise">{k.beschreibung}</p>
+          {liste.length === 0 ? (
+            <p class="bald">Hier kommen bald Empfehlungen.</p>
+          ) : (
+            <ul class="raster">
+              {liste.map((b) => (
+                <li class="buch">
+                  <img src={b.cover} alt={b.coverAlt ?? `Cover: ${b.titel}`} width="200" height="300" loading="lazy" decoding="async" />
+                  <h3>{b.titel}</h3>
+                  {b.untertitel && <p class="leise klein">{b.untertitel}</p>}
+                  {b.beschreibung && <p class="klein">{b.beschreibung}</p>}
+                  <a class="knopf" href={b.link} rel={b.affiliate ? 'sponsored noopener' : 'noopener'} target="_blank">
+                    Bei Amazon ansehen<span class="nur-screenreader"> (öffnet in neuem Tab)</span>
+                  </a>
+                  {b.affiliate && <span class="kennzeichnung">Werbung / Affiliate-Link</span>}
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      );
+    })}
+
+    {mitAffiliate && <p class="leise klein hinweis">{AMAZON_HINWEIS} Für dich entstehen keine Mehrkosten.</p>}
+  </div>
+</Basis>
+
+<style>
+  .titel { margin-top: 1rem; }
+  .einleitung { max-width: 42rem; }
+  .sprungmarken {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 1.25rem 0 0.5rem;
+  }
+  .sprungmarken a {
+    padding: 0.35rem 0.9rem;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    background: var(--grund-sanft);
+    border: 1.5px solid var(--linie);
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 700;
+  }
+  .sprungmarken a:hover { background: var(--himmel); }
+  .kategorie {
+    margin-top: 2.5rem;
+    scroll-margin-top: 1rem;
+  }
+  .kategorie h2 { margin-bottom: 0.25rem; }
+  .raster {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  }
+  .buch {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1rem;
+    border: 1.5px solid var(--linie);
+    border-radius: var(--radius);
+    background: var(--flaeche);
+  }
+  .buch img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 6px;
+    background: var(--lavendel);
+    margin-bottom: 0.4rem;
+  }
+  .buch h3 { font-size: 1em; margin: 0; }
+  .buch p { margin: 0; }
+  .buch .knopf { margin-top: auto; font-size: 0.95em; padding-inline: 0.8em; white-space: normal; text-align: center; }
+  .klein { font-size: 0.9em; }
+  .kennzeichnung {
+    align-self: flex-start;
+    padding: 0.05rem 0.5rem;
+    border-radius: 6px;
+    border: 1px solid var(--linie-stark);
+    font-size: 0.78em;
+    color: var(--text-leise);
+  }
+  .bald {
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius-klein);
+    border: 1.5px dashed var(--linie-stark);
+    background: var(--grund-sanft);
+  }
+  .hinweis { margin-top: 2.5rem; }
+</style>

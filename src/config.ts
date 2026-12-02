@@ -2,10 +2,31 @@
 
 export const SEITENNAME = 'Rätselhimmel';
 export const UNTERTITEL = 'Deutsches Rätselportal für Kinder, Erwachsene und Senioren';
-export const BESCHREIBUNG =
-  'Jeden Tag neue Rätsel auf Deutsch: Wörtchen, Wortgruppen und Sudoku. Kostenlos, ohne Werbung, ' +
-  'ohne Anmeldung – mit großer Schrift für alle Altersgruppen. Dazu Rätsel zum Ausdrucken.';
 
 /** Pflichthinweis des Amazon-Partnerprogramms (im Footer und im Buchkasten). */
 export const AMAZON_HINWEIS =
   'Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.';
+
+/**
+ * Google AdSense – Werbeflächen links und rechts (nur auf breiten Bildschirmen).
+ *
+ * So schaltest du echte Anzeigen ein (Details in der README, Abschnitt „Werbung“):
+ *  1. AdSense-Konto beantragen und die Website bestätigen lassen.
+ *  2. In AdSense unter „Datenschutz & Mitteilungen“ die DSGVO-Einwilligungsmitteilung einrichten
+ *     (das ist das Cookie-Banner – Google blendet es automatisch ein).
+ *  3. Hier `aktiv: true` setzen und Publisher-ID sowie die beiden Anzeigenblock-IDs eintragen.
+ *
+ * Solange `aktiv: false` ist, zeigen die Flächen deine Buchempfehlungen (kein Tracking, kein Banner).
+ */
+export const WERBUNG = {
+  aktiv: false,
+  /** Publisher-ID, z. B. 'ca-pub-1234567890123456' */
+  adsenseClient: 'ca-pub-0000000000000000',
+  /** Anzeigenblock-IDs (vertikale Anzeigenblöcke, z. B. 160 × 600) */
+  slotLinks: '0000000000',
+  slotRechts: '0000000000',
+};
+
+export const BESCHREIBUNG =
+  'Jeden Tag neue Rätsel auf Deutsch: Wörtchen, Wortgruppen und Sudoku. Kostenlos und ' +
+  'ohne Anmeldung – mit großer Schrift für alle Altersgruppen. Dazu Rätsel zum Ausdrucken.';

@@ -3,7 +3,7 @@ import Basis from '../layouts/Basis.astro';
 import Buchkasten from '../components/Buchkasten.astro';
 import Icon from '../components/Icon.astro';
 import { websiteSchema } from '../lib/seo';
-import { UNTERTITEL } from '../config';
+import { UNTERTITEL, WERBUNG } from '../config';
 
 const site = Astro.site!;
 ---
@@ -13,7 +13,7 @@ const site = Astro.site!;
       <p class="vorzeile">{UNTERTITEL}</p>
       <h1>Jeden Tag ein neues Rätsel.</h1>
       <p class="einleitung">
-        Kurze Denkpausen für zwischendurch – kostenlos, ohne Werbebanner und ohne Anmeldung.
+        Kurze Denkpausen für zwischendurch – kostenlos und ohne Anmeldung.
         Mit großer Schrift für alle, die es gern gemütlich haben.
       </p>
     </div>
@@ -73,7 +73,11 @@ const site = Astro.site!;
       <h2 id="vorteile-titel" class="nur-screenreader">Darum Rätselhimmel</h2>
       <ul>
         <li><strong>Für jedes Alter</strong><span>Klare Gestaltung, große Schrift auf Knopfdruck, gut bedienbar mit Maus, Finger oder Tastatur.</span></li>
-        <li><strong>Ohne Ablenkung</strong><span>Keine Werbebanner, kein Tracking, keine Anmeldung. Einfach losrätseln.</span></li>
+        {WERBUNG.aktiv ? (
+          <li><strong>Ohne Anmeldung</strong><span>Kein Konto, keine E-Mail. Dein Spielstand bleibt auf deinem Gerät.</span></li>
+        ) : (
+          <li><strong>Ohne Ablenkung</strong><span>Keine Werbebanner, kein Tracking, keine Anmeldung. Einfach losrätseln.</span></li>
+        )}
         <li><strong>Jeden Tag neu</strong><span>Um Mitternacht gibt es neue Rätsel – für alle dieselben. Verpasst? Ab ins Archiv.</span></li>
       </ul>
     </section>

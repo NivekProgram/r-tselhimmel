@@ -5,7 +5,9 @@ import '@fontsource/atkinson-hyperlegible/latin-700.css';
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
 import Icon from '../components/Icon.astro';
-import { SEITENNAME, BESCHREIBUNG, AMAZON_HINWEIS } from '../config';
+import Seitenwerbung from '../components/Seitenwerbung.astro';
+import AbschlussDialog from '../components/AbschlussDialog.astro';
+import { SEITENNAME, BESCHREIBUNG, AMAZON_HINWEIS, WERBUNG } from '../config';
 
 interface Props {
   titel?: string;
@@ -14,9 +16,12 @@ interface Props {
   schema?: Record<string, unknown>[];
   /** Seite nicht in Suchmaschinen aufnehmen */
   keinIndex?: boolean;
+  /** Werbeflächen links/rechts zeigen (aus z. B. bei Impressum/Datenschutz) */
+  werbung?: boolean;
 }
 
-const { titel, beschreibung = BESCHREIBUNG, schema = [], keinIndex = false } = Astro.props;
+const { titel, beschreibung = BESCHREIBUNG, schema = [], keinIndex = false, werbung = true } = Astro.props;
+const adsense = WERBUNG.aktiv;
 const voll = titel ? `${titel} – ${SEITENNAME}` : `${SEITENNAME} – Tägliche Worträtsel auf Deutsch`;
 const kanonisch = new URL(Astro.url.pathname, Astro.site).href;
 const pfad = Astro.url.pathname;
@@ -34,8 +39,7 @@ const jahr = new Date().getFullYear();
     {keinIndex && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#dcebfa" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#121a2c" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#dcebfa" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="de_DE" />
     <meta property="og:site_name" content={SEITENNAME} />
@@ -51,13 +55,22 @@ const jahr = new Date().getFullYear();
         try {
           var e = JSON.parse(localStorage.getItem('raetselhimmel:einstellungen') || '{}');
           var h = document.documentElement;
-          if (e.theme === 'hell' || e.theme === 'dunkel') h.dataset.theme = e.theme;
+          // Standard: hell. „Automatisch“ folgt der Systemeinstellung.
+          var t = e.theme || 'hell';
+          if (t === 'hell' || t === 'dunkel') h.dataset.theme = t;
           if (e.schrift) h.dataset.schrift = e.schrift;
           if (e.kontrast) h.dataset.kontrast = 'hoch';
           if (e.ruhig) h.dataset.ruhig = 'ja';
         } catch (_) {}
       })();
     </script>
+    {adsense && (
+      <script
+        async
+        src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${WERBUNG.adsenseClient}`}
+        crossorigin="anonymous"
+      ></script>
+    )}
   </head>
   <body>
     <a class="zum-inhalt" href="#inhalt">Zum Inhalt springen</a>
@@ -77,12 +90,17 @@ const jahr = new Date().getFullYear();
         <a href="/wortgruppen/" aria-current={aktiv('/wortgruppen')}>Wortgruppen</a>
         <a href="/sudoku/" aria-current={aktiv('/sudoku')}>Sudoku</a>
         <a href="/ausdrucken/" aria-current={aktiv('/ausdrucken')}>Ausdrucken</a>
+        <a href="/buchempfehlungen/" aria-current={aktiv('/buchempfehlungen')}>Bücher</a>
       </nav>
     </header>
 
-    <main id="inhalt">
-      <slot />
-    </main>
+    <div class={`rahmen${werbung ? ' mit-werbung' : ''}`}>
+      {werbung && <Seitenwerbung seite="links" />}
+      <main id="inhalt">
+        <slot />
+      </main>
+      {werbung && <Seitenwerbung seite="rechts" />}
+    </div>
 
     <footer class="fuss">
       <div class="huelle-weit">
@@ -91,9 +109,11 @@ const jahr = new Date().getFullYear();
           <a href="/impressum/">Impressum</a>
           <a href="/datenschutz/">Datenschutz</a>
           <a href="/lizenzen/">Lizenzen &amp; Quellen</a>
+          <a href="/buchempfehlungen/">Buchempfehlungen</a>
+          {adsense && <button type="button" class="link-knopf" data-datenschutz-einstellungen>Datenschutz-Einstellungen</button>}
         </nav>
         <p class="leise klein">
-          © {jahr} {SEITENNAME} · Ohne Werbebanner, ohne Tracking, ohne Anmeldung.<br />
+          © {jahr} {SEITENNAME} · {adsense ? 'Kostenlos dank Werbung, ohne Anmeldung.' : 'Ohne Werbebanner, ohne Tracking, ohne Anmeldung.'}<br />
           {AMAZON_HINWEIS}
         </p>
       </div>
@@ -108,9 +128,9 @@ const jahr = new Date().getFullYear();
         <fieldset>
           <legend>Farben</legend>
           <div class="segment">
-            <label><input type="radio" name="theme" value="system" /> <span>Automatisch</span></label>
             <label><input type="radio" name="theme" value="hell" /> <span>Hell</span></label>
             <label><input type="radio" name="theme" value="dunkel" /> <span>Dunkel</span></label>
+            <label><input type="radio" name="theme" value="system" /> <span>Wie Gerät</span></label>
           </div>
         </fieldset>
         <fieldset>
@@ -130,12 +150,15 @@ const jahr = new Date().getFullYear();
       </form>
     </dialog>
 
+    <AbschlussDialog />
+
     <div class="meldung" id="meldung" role="status" aria-live="polite"></div>
 
     <script>
-      import { initDialoge, initEinstellungen } from '../scripts/ui';
+      import { initDialoge, initEinstellungen, initDatenschutzEinstellungen } from '../scripts/ui';
       initDialoge();
       initEinstellungen();
+      initDatenschutzEinstellungen();
     </script>
   </body>
 </html>
@@ -168,7 +191,6 @@ const jahr = new Date().getFullYear();
     gap: 0.1rem;
     padding-block: 0.3rem 0.6rem;
     flex-wrap: wrap;
-    margin-left: -0.3rem;
   }
   .haupt-nav a {
     color: var(--text);
@@ -181,16 +203,25 @@ const jahr = new Date().getFullYear();
     display: inline-flex;
     align-items: center;
   }
-  @media (max-width: 30rem) {
+  @media (max-width: 40rem) {
     .haupt-nav {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(6, 1fr);
       gap: 0.3rem;
-      margin-left: 0;
     }
+    /* oben 3 Spiele, unten Ausdrucken + Bücher */
     .haupt-nav a {
+      grid-column: span 2;
       justify-content: center;
+      text-align: center;
+      white-space: normal;
+      padding: 0.3rem 0.4rem;
+      font-size: 0.95em;
+      line-height: 1.15;
       background: var(--grund-sanft);
+    }
+    .haupt-nav a:nth-child(n + 4) {
+      grid-column: span 3;
     }
   }
   .haupt-nav a:hover {
@@ -198,6 +229,34 @@ const jahr = new Date().getFullYear();
   }
   .haupt-nav a[aria-current='page'] {
     background: var(--himmel);
+  }
+  .rahmen {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  @media (min-width: 75rem) {
+    .rahmen.mit-werbung {
+      display: grid;
+      grid-template-columns: 172px minmax(0, 1fr) 172px;
+      gap: 1.5rem;
+      width: 100%;
+      max-width: calc(var(--breite-weit) + 2 * 172px + 3rem);
+      margin-inline: auto;
+      padding: 1.5rem 1rem 0;
+      align-items: start;
+    }
+  }
+  .link-knopf {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text);
+    font: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+    cursor: pointer;
   }
   .fuss {
     margin-top: 3rem;

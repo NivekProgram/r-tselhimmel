@@ -1,0 +1,145 @@
+---
+/** Pop-up nach dem Abschluss eines Rätsels. Inhalt wird per Skript (zeigeAbschluss) gefüllt. */
+import Icon from './Icon.astro';
+import { ladeBuecher } from '../lib/daten';
+
+const buch = ladeBuecher().find((b) => b.zeigeBei.includes('abschluss'));
+const spiele = [
+  { id: 'woertchen', name: 'Wörtchen', text: 'Das Wort des Tages', farbe: 'mint' },
+  { id: 'wortgruppen', name: 'Wortgruppen', text: '16 Wörter, 4 Gruppen', farbe: 'lavendel' },
+  { id: 'sudoku', name: 'Sudoku', text: 'Leicht, Mittel, Schwer', farbe: 'butter' },
+];
+---
+<dialog class="dialog abschluss" id="dialog-abschluss" aria-labelledby="abschluss-titel">
+  <div class="dialog-kopf">
+    <span></span>
+    <button class="symbolknopf" type="button" data-dialog-schliessen aria-label="Schließen"><Icon name="schliessen" /></button>
+  </div>
+  <div class="dialog-inhalt">
+    <p class="abschluss-symbol" data-abschluss-symbol aria-hidden="true">🎉</p>
+    <h2 id="abschluss-titel" data-abschluss-titel></h2>
+    <p data-abschluss-text></p>
+    <div class="abschluss-knoepfe">
+      <button class="knopf" type="button" data-abschluss-teilen><Icon name="teilen" /> Ergebnis teilen</button>
+      <button class="knopf knopf-zweit" type="button" data-dialog-schliessen>Schließen</button>
+    </div>
+    <p class="abschluss-countdown" data-abschluss-countdown-zeile hidden>
+      Neues Rätsel in <span class="countdown" data-abschluss-countdown>--:--:--</span>
+    </p>
+
+    <h3 class="weiter-titel">Weiter rätseln</h3>
+    <ul class="weiter-spiele">
+      {spiele.map((s) => (
+        <li data-abschluss-spiel={s.id}>
+          <a class={`pastell-${s.farbe}`} href={`/${s.id}/`}>
+            <strong>{s.name}</strong>
+            <span>{s.text}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    {buch && (
+      <a class="buchtipp" href={buch.link} rel={buch.affiliate ? 'sponsored noopener' : 'noopener'} target="_blank">
+        <img src={buch.cover} alt="" width="56" height="84" loading="lazy" />
+        <span>
+          <span class="leise klein">Mehr Rätsel als Buch</span>
+          <strong>{buch.titel}</strong>
+          {buch.affiliate && <span class="kennzeichnung">Werbung / Affiliate-Link</span>}
+        </span>
+      </a>
+    )}
+  </div>
+</dialog>
+
+<style>
+  .abschluss .dialog-inhalt {
+    text-align: center;
+    padding-top: 0;
+  }
+  .abschluss-symbol {
+    font-size: 3rem;
+    line-height: 1;
+    margin: 0 0 0.5rem;
+  }
+  .abschluss h2 {
+    font-size: 1.5em;
+  }
+  .abschluss-knoepfe {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 1rem 0 0.5rem;
+  }
+  .abschluss-countdown {
+    margin: 0.5rem 0 0;
+  }
+  .abschluss-countdown[hidden] {
+    display: none;
+  }
+  .countdown {
+    font-family: var(--schrift-titel);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .weiter-titel {
+    margin: 1.5rem 0 0.6rem;
+    font-size: 1em;
+  }
+  .weiter-spiele {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  }
+  .weiter-spiele li[hidden] {
+    display: none;
+  }
+  .weiter-spiele a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    padding: 0.75rem;
+    border-radius: var(--radius-klein);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.92em;
+    border: 1.5px solid transparent;
+  }
+  .weiter-spiele a:hover {
+    border-color: var(--linie-stark);
+  }
+  .buchtipp {
+    display: flex;
+    gap: 0.8rem;
+    align-items: center;
+    margin-top: 1.25rem;
+    padding: 0.75rem;
+    border: 1.5px solid var(--linie);
+    border-radius: var(--radius-klein);
+    background: var(--grund-sanft);
+    color: var(--text);
+    text-decoration: none;
+    text-align: left;
+  }
+  .buchtipp img {
+    border-radius: 4px;
+    background: var(--lavendel);
+    flex-shrink: 0;
+  }
+  .buchtipp > span {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+  .klein {
+    font-size: 0.85em;
+  }
+  .kennzeichnung {
+    font-size: 0.75em;
+    color: var(--text-leise);
+  }
+</style>

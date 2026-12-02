@@ -22,7 +22,7 @@ import {
 import { berlinDatum, datumLesbar, istGueltigesDatum, nummerFuerDatum, STARTDATUM } from '../lib/tag';
 import { lesen, leseText, schreiben } from '../lib/speicher';
 import { sudokuTeilen } from '../lib/teilen';
-import { bewegungReduziert, einDialogOffen, oeffneDialog, teilen, zeigeMeldung } from './ui';
+import { bewegungReduziert, einDialogOffen, oeffneDialog, teilen, zeigeAbschluss, zeigeMeldung } from './ui';
 
 interface Spielstand {
   werte: number[]; // eigene Eintragungen, 0 = leer
@@ -44,8 +44,9 @@ const leererStand = (): Spielstand => ({
 });
 
 export function starteSudoku(): void {
-  const wurzel = document.querySelector<HTMLElement>('[data-sudoku]');
-  if (!wurzel) return;
+  const gefunden = document.querySelector<HTMLElement>('[data-sudoku]');
+  if (!gefunden) return;
+  const wurzel: HTMLElement = gefunden;
   const $ = <T extends HTMLElement>(sel: string) => wurzel.querySelector<T>(sel)!;
 
   const istDev = wurzel.dataset.dev === 'ja';
@@ -79,6 +80,9 @@ export function starteSudoku(): void {
   const ansage = $<HTMLElement>('[data-ansage]');
   const uhr = $<HTMLElement>('[data-uhr]');
   const uhrBereich = $<HTMLElement>('[data-uhr-bereich]');
+  const startKnopf = $<HTMLButtonElement>('[data-uhr-start]');
+  const resetKnopf = $<HTMLButtonElement>('[data-uhr-reset]');
+  const schleier = $<HTMLElement>('[data-pause-schleier]');
 
   const optionen = lesen<Optionen>('sudoku:optionen', { fehlerZeigen: false, zeitZeigen: true });
   wurzel.querySelectorAll<HTMLInputElement>('[data-option]').forEach((cb) => {
@@ -117,6 +121,7 @@ export function starteSudoku(): void {
   let stand = ladeStand(stufe);
   let gewaehlt = raetsel.vorgabe.findIndex((w) => w === 0);
   let notizModus = false;
+  let pausiert = false;
   let verlauf: { werte: number[]; notizen: number[] }[] = [];
 
   const speichern = () => schreiben(schluessel(stufe), stand);
@@ -178,6 +183,12 @@ export function starteSudoku(): void {
     notizKnopf.setAttribute('aria-pressed', String(notizModus));
     steuerung.hidden = stand.fertig;
     uhrBereich.hidden = !optionen.zeitZeigen;
+    schleier.hidden = !pausiert || stand.fertig;
+    startKnopf.hidden = stand.fertig;
+    resetKnopf.hidden = stand.fertig;
+    startKnopf.setAttribute('aria-pressed', String(pausiert));
+    startKnopf.querySelector('[data-uhr-start-symbol]')!.textContent = pausiert ? '▶' : '⏸';
+    startKnopf.querySelector('[data-uhr-start-text]')!.textContent = pausiert ? 'Start' : 'Pause';
     uhr.textContent = zeitText(stand.sekunden);
     $<HTMLElement>('[data-vorgaben]').textContent = `${anzahlVorgaben(raetsel.vorgabe)} Vorgaben`;
     $<HTMLElement>('[data-druck-titel]').textContent = `${STUFEN_NAME[stufe]} · ${datumLesbar(datum)}`;
@@ -191,6 +202,7 @@ export function starteSudoku(): void {
   }
 
   function setzeZiffer(d: number): void {
+    if (pausiert) return;
     if (stand.fertig || gewaehlt < 0 || raetsel.vorgabe[gewaehlt]) return;
     if (notizModus) {
       if (stand.werte[gewaehlt]) return;
@@ -211,6 +223,7 @@ export function starteSudoku(): void {
   }
 
   function loeschen(): void {
+    if (pausiert) return;
     if (stand.fertig || gewaehlt < 0 || raetsel.vorgabe[gewaehlt]) return;
     if (!stand.werte[gewaehlt] && !stand.notizen[gewaehlt]) return;
     merken();
@@ -253,7 +266,27 @@ export function starteSudoku(): void {
       const k = `sudoku:statistik:${stufe}`;
       schreiben(k, sudokuEintragen(sudokuStatistikAusJson(leseText(k)), nummer, stand.sekunden));
     }
-    zeigeMeldung('Gelöst – wunderbar!', 2500);
+    window.setTimeout(() => {
+      const offen = STUFEN.filter((s) => s !== stufe && !ladeStand(s).fertig).map((s) => STUFEN_NAME[s]);
+      zeigeAbschluss({
+        spiel: 'sudoku',
+        symbol: '🎉',
+        titel: 'Gelöst – wunderbar!',
+        text:
+          `Sudoku ${STUFEN_NAME[stufe]}` +
+          (optionen.zeitZeigen ? ` in ${zeitText(stand.sekunden)}` : '') +
+          '.' +
+          (offen.length ? ` Noch offen heute: ${offen.join(' und ')}.` : ''),
+        teilenText: () =>
+          sudokuTeilen(
+            Math.max(nummer, 0),
+            stufe,
+            optionen.zeitZeigen ? zeitText(stand.sekunden) : null,
+            wurzel.dataset.url ?? location.href,
+          ),
+        countdown: !istArchiv,
+      });
+    }, bewegungReduziert() ? 300 : 1300);
     ansage.textContent = 'Sudoku gelöst!';
     if (!bewegungReduziert()) {
       zellen.forEach((el, i) => {
@@ -314,6 +347,7 @@ export function starteSudoku(): void {
     stand = ladeStand(s);
     verlauf = [];
     notizModus = false;
+    pausiert = false;
     gewaehlt = raetsel.vorgabe.findIndex((w) => w === 0);
     const url = new URL(location.href);
     url.searchParams.set('stufe', s);
@@ -356,8 +390,29 @@ export function starteSudoku(): void {
 
   // ---------- Zeit ----------
   let letzteSicherung = 0;
+
+  function setzePause(an: boolean): void {
+    if (stand.fertig) an = false;
+    pausiert = an;
+    speichern();
+    zeichne();
+    if (an) $<HTMLButtonElement>('[data-weiter]').focus();
+    else zellen[Math.max(gewaehlt, 0)].focus({ preventScroll: true });
+    ansage.textContent = an ? 'Pause. Die Uhr steht.' : 'Weiter. Die Uhr läuft.';
+  }
+  startKnopf.addEventListener('click', () => setzePause(!pausiert));
+  $<HTMLButtonElement>('[data-weiter]').addEventListener('click', () => setzePause(false));
+  resetKnopf.addEventListener('click', () => {
+    if (stand.fertig) return;
+    stand.sekunden = 0;
+    letzteSicherung = 0;
+    speichern();
+    zeichne();
+    zeigeMeldung('Uhr auf 0:00 zurückgesetzt');
+  });
+
   window.setInterval(() => {
-    if (stand.fertig || document.visibilityState !== 'visible' || einDialogOffen()) return;
+    if (stand.fertig || pausiert || document.visibilityState !== 'visible' || einDialogOffen()) return;
     stand.sekunden += 1;
     uhr.textContent = zeitText(stand.sekunden);
     if (stand.sekunden - letzteSicherung >= 10) {
