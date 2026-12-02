@@ -86,12 +86,19 @@ const jahr = new Date().getFullYear();
         </button>
       </div>
       <nav class="huelle-weit haupt-nav" aria-label="Hauptnavigation">
-        <a href="/woertchen/" aria-current={aktiv('/woertchen')}>Wörtchen</a>
-        <a href="/wortgruppen/" aria-current={aktiv('/wortgruppen')}>Wortgruppen</a>
-        <a href="/sudoku/" aria-current={aktiv('/sudoku')}>Sudoku</a>
-        <a href="/kreuzwortraetsel/" aria-current={aktiv('/kreuzwortraetsel')}>Kreuzwort</a>
-        <a href="/ausdrucken/" aria-current={aktiv('/ausdrucken')}>Ausdrucken</a>
-        <a href="/buchempfehlungen/" aria-current={aktiv('/buchempfehlungen')}>Bücher</a>
+        {[
+          ['/woertchen/', 'Wörtchen', 'Wörtchen'],
+          ['/wortgruppen/', 'Wortgruppen', 'Gruppen'],
+          ['/sudoku/', 'Sudoku', 'Sudoku'],
+          ['/kreuzwortraetsel/', 'Kreuzworträtsel', 'Kreuzwort'],
+          ['/kreuzwortraetsel-hilfe/', 'Rätselhilfe', 'Rätselhilfe'],
+          ['/ausdrucken/', 'Ausdrucken', 'Drucken'],
+          ['/buchempfehlungen/', 'Bücher', 'Bücher'],
+        ].map(([href, lang, kurz]) => (
+          <a href={href} aria-current={aktiv(href)} aria-label={lang !== kurz ? lang : undefined}>
+            <span class="nav-lang">{lang}</span><span class="nav-kurz" aria-hidden="true">{kurz}</span>
+          </a>
+        ))}
       </nav>
     </header>
 
@@ -111,6 +118,7 @@ const jahr = new Date().getFullYear();
           <a href="/datenschutz/">Datenschutz</a>
           <a href="/lizenzen/">Lizenzen &amp; Quellen</a>
           <a href="/buchempfehlungen/">Buchempfehlungen</a>
+          <a href="/kreuzwortraetsel-hilfe/">Kreuzworträtsel-Hilfe</a>
           {adsense && <button type="button" class="link-knopf" data-datenschutz-einstellungen>Datenschutz-Einstellungen</button>}
         </nav>
         <p class="leise klein">
@@ -204,15 +212,26 @@ const jahr = new Date().getFullYear();
     display: inline-flex;
     align-items: center;
   }
+  .nav-kurz {
+    display: none;
+  }
+  @media (max-width: 64rem) {
+    .nav-lang {
+      display: none;
+    }
+    .nav-kurz {
+      display: inline;
+    }
+  }
   @media (max-width: 40rem) {
     .haupt-nav {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(12, 1fr);
       gap: 0.3rem;
     }
-    /* zwei Reihen à drei Punkte */
+    /* oben vier Spiele, unten drei weitere Punkte */
     .haupt-nav a {
-      grid-column: span 2;
+      grid-column: span 3;
       justify-content: center;
       text-align: center;
       white-space: normal;
@@ -220,6 +239,9 @@ const jahr = new Date().getFullYear();
       font-size: 0.95em;
       line-height: 1.15;
       background: var(--grund-sanft);
+    }
+    .haupt-nav a:nth-child(n + 5) {
+      grid-column: span 4;
     }
   }
   .haupt-nav a:hover {

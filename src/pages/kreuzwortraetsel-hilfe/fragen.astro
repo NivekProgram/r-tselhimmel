@@ -1,0 +1,71 @@
+---
+import Basis from '../../layouts/Basis.astro';
+import Brotkrumen from '../../components/Brotkrumen.astro';
+import { fragenSeiten } from '../../lib/hilfe/fragenseiten';
+import { brotkrumen } from '../../lib/seo';
+
+const site = Astro.site!;
+const alle = fragenSeiten();
+const gruppen = new Map<string, typeof alle>();
+for (const f of alle) {
+  const b = f.frage.charAt(0).toLocaleUpperCase('de-DE').replace('Ä', 'A').replace('Ö', 'O').replace('Ü', 'U');
+  const k = /[A-Z]/.test(b) ? b : '#';
+  gruppen.set(k, [...(gruppen.get(k) ?? []), f]);
+}
+const buchstaben = [...gruppen.keys()].sort();
+---
+<Basis
+  titel="Alle Kreuzworträtsel-Fragen von A bis Z"
+  beschreibung={`Über ${alle.length} Kreuzworträtsel-Fragen mit Lösungen, alphabetisch sortiert – von Rätselhimmel.`}
+  schema={[brotkrumen(site, [
+    { name: 'Kreuzworträtsel-Hilfe', pfad: '/kreuzwortraetsel-hilfe/' },
+    { name: 'Fragen A–Z', pfad: '/kreuzwortraetsel-hilfe/fragen/' },
+  ])]}
+>
+  <div class="huelle">
+    <Brotkrumen schritte={[{ name: 'Kreuzworträtsel-Hilfe', pfad: '/kreuzwortraetsel-hilfe/' }, { name: 'Fragen A–Z' }]} />
+    <h1 class="titel">Kreuzworträtsel-Fragen von A bis Z</h1>
+    <nav class="abc" aria-label="Anfangsbuchstabe">
+      {buchstaben.map((b) => <a href={`#b-${b}`}>{b}</a>)}
+    </nav>
+    {buchstaben.map((b) => (
+      <section id={`b-${b}`}>
+        <h2>{b}</h2>
+        <ul>
+          {gruppen.get(b)!.map((f) => <li><a href={`/kreuzwortraetsel-hilfe/frage/${f.slug}/`}>{f.frage}</a></li>)}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Basis>
+
+<style>
+  .titel { margin-top: 1rem; }
+  .abc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin: 1rem 0 1.5rem;
+  }
+  .abc a {
+    width: 2.6rem;
+    height: 2.6rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-klein);
+    background: var(--grund-sanft);
+    border: 1.5px solid var(--linie);
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 800;
+  }
+  section { scroll-margin-top: 1rem; }
+  h2 { font-size: 1.2em; margin-top: 1.5rem; }
+  ul {
+    columns: 2 14rem;
+    column-gap: 2rem;
+    padding-left: 1.1rem;
+  }
+  li { margin-bottom: 0.3rem; break-inside: avoid; }
+</style>

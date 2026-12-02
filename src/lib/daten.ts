@@ -122,3 +122,10 @@ export function ladeAusdrucken(): DruckKategorie[] {
 export function ladeKreuzwortListe() {
   return leseFragenText(readFileSync(join(DATEN, 'kreuzwortraetsel', 'fragen.txt'), 'utf8'));
 }
+
+/** Wortliste der Kreuzworträtsel-Hilfe (Großbuchstaben, nach Häufigkeit sortiert). */
+export function ladeHilfeWoerter(): string[] {
+  return readFileSync(join(DATEN, 'kreuzwort-hilfe', 'woerter.txt'), 'utf8')
+    .split('\n')
+    .filter((z) => z && !z.startsWith('#'));
+}

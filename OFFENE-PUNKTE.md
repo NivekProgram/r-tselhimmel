@@ -26,6 +26,12 @@
 - [ ] Fragenliste `daten/kreuzwortraetsel/fragen.txt` (750 Einträge) durchsehen und nach und nach erweitern.
       Je mehr Wörter, desto seltener wiederholt sich etwas.
 
+## Kreuzworträtsel-Hilfe
+
+- [ ] Die Fragensammlung ist mit 750 Einträgen noch klein. Je mehr eigene Fragen in `fragen.txt` stehen, desto öfter findet die
+      Hilfe eine Lösung zur Frage, und es entstehen mehr Seiten für Google. Gute Quelle: deine eigenen Rätselbücher.
+- [ ] Optional: Formular „Lösung vorschlagen“ (bräuchte einen Dienst wie Netlify Forms, dann Datenschutz ergänzen).
+
 ## Inhalte
 
 - [ ] **Bücher** in `daten/buecher.json` eintragen: die vier Beispiel-Einträge ersetzen, Kategorien prüfen, Cover nach `public/buecher/` legen.

@@ -1,0 +1,134 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Basis from '../../../layouts/Basis.astro';
+import Brotkrumen from '../../../components/Brotkrumen.astro';
+import { fragenSeiten, type FragenSeite } from '../../../lib/hilfe/fragenseiten';
+import { brotkrumen } from '../../../lib/seo';
+
+export const getStaticPaths = (() => {
+  const alle = fragenSeiten();
+  return alle.map((s, i) => ({
+    params: { slug: s.slug },
+    props: { s, verwandt: alle.filter((x, k) => k !== i && Math.abs(k - i) <= 4).slice(0, 8) },
+  }));
+}) satisfies GetStaticPaths;
+
+const { s, verwandt } = Astro.props as { s: FragenSeite; verwandt: FragenSeite[] };
+const site = Astro.site!;
+const laengen = [...new Set(s.loesungen.map((l) => l.length))].join(' / ');
+const pfad = `/kreuzwortraetsel-hilfe/frage/${s.slug}/`;
+const faq = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: `Wie lautet die Lösung für „${s.frage}“ im Kreuzworträtsel?`,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: `Die Lösung mit ${laengen} Buchstaben lautet: ${s.loesungen.join(', ')}.`,
+      },
+    },
+  ],
+};
+---
+<Basis
+  titel={`${s.frage} – Kreuzworträtsel-Lösung mit ${laengen} Buchstaben`}
+  beschreibung={`Lösung für die Kreuzworträtsel-Frage „${s.frage}“: ${s.loesungen.join(', ')} (${laengen} Buchstaben). Weitere Fragen in der Kreuzworträtsel-Hilfe.`}
+  schema={[
+    faq,
+    brotkrumen(site, [
+      { name: 'Kreuzworträtsel-Hilfe', pfad: '/kreuzwortraetsel-hilfe/' },
+      { name: s.frage, pfad },
+    ]),
+  ]}
+>
+  <div class="huelle">
+    <Brotkrumen schritte={[{ name: 'Kreuzworträtsel-Hilfe', pfad: '/kreuzwortraetsel-hilfe/' }, { name: s.frage }]} />
+    <p class="vorzeile">Kreuzworträtsel-Frage</p>
+    <h1>{s.frage}</h1>
+
+    <section class="karte loesungen" aria-labelledby="loesung-titel">
+      <h2 id="loesung-titel">{s.loesungen.length > 1 ? 'Mögliche Lösungen' : 'Lösung'}</h2>
+      <ul>
+        {s.loesungen.map((l) => (
+          <li>
+            <span class="loesung-wort" aria-label={l}>
+              {[...l].map((b) => <span aria-hidden="true">{b}</span>)}
+            </span>
+            <span class="leise">{l.length} Buchstaben</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <p class="weiter">
+      <a class="knopf" href={`/kreuzwortraetsel-hilfe/?laenge=${s.loesungen[0].length}`}>Andere Lösung suchen</a>
+      <a class="knopf knopf-zweit" href="/kreuzwortraetsel/">Heutiges Kreuzworträtsel spielen</a>
+    </p>
+
+    {verwandt.length > 0 && (
+      <section class="verwandt">
+        <h2>Weitere Rätselfragen</h2>
+        <ul>
+          {verwandt.map((v) => <li><a href={`/kreuzwortraetsel-hilfe/frage/${v.slug}/`}>{v.frage}</a></li>)}
+        </ul>
+        <p><a href="/kreuzwortraetsel-hilfe/fragen/">Alle Fragen von A bis Z</a></p>
+      </section>
+    )}
+  </div>
+</Basis>
+
+<style>
+  .vorzeile {
+    margin: 1.25rem 0 0.2rem;
+    color: var(--text-leise);
+    font-weight: 700;
+  }
+  .loesungen {
+    background: var(--mint);
+    border-color: transparent;
+  }
+  .loesungen h2 {
+    font-size: 1.05em;
+  }
+  .loesungen ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .loesungen li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .loesung-wort {
+    display: inline-flex;
+    gap: 3px;
+  }
+  .loesung-wort span {
+    width: 2.3rem;
+    height: 2.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--richtig-rand);
+    border-radius: 6px;
+    background: var(--flaeche);
+    font-family: var(--schrift-titel);
+    font-weight: 800;
+    font-size: 1.3rem;
+  }
+  .weiter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1.5rem 0;
+  }
+  .verwandt h2 {
+    font-size: 1.1em;
+  }
+</style>

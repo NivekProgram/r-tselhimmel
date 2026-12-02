@@ -1,0 +1,267 @@
+---
+import Basis from '../../layouts/Basis.astro';
+import Brotkrumen from '../../components/Brotkrumen.astro';
+import Buchkasten from '../../components/Buchkasten.astro';
+import { MAX_LAENGE, MIN_LAENGE } from '../../lib/hilfe/suche';
+import { fragenSeiten } from '../../lib/hilfe/fragenseiten';
+import { brotkrumen, spielSchema } from '../../lib/seo';
+
+const site = Astro.site!;
+const beschreibung =
+  'Kreuzworträtsel-Hilfe: Lösungen nach Frage, Länge und bekannten Buchstaben finden – kostenlos, schnell und übersichtlich. Mit über 180.000 deutschen Wörtern.';
+const beispiele = fragenSeiten().filter((_, i) => i % 37 === 0).slice(0, 12);
+const laengen = Array.from({ length: MAX_LAENGE - MIN_LAENGE + 1 }, (_, i) => i + MIN_LAENGE);
+---
+<Basis
+  titel="Kreuzworträtsel-Hilfe – Lösungen nach Frage und Buchstaben"
+  beschreibung={beschreibung}
+  schema={[
+    spielSchema(site, '/kreuzwortraetsel-hilfe/', 'Kreuzworträtsel-Hilfe', beschreibung),
+    brotkrumen(site, [{ name: 'Kreuzworträtsel-Hilfe', pfad: '/kreuzwortraetsel-hilfe/' }]),
+  ]}
+>
+  <div class="huelle">
+    <Brotkrumen schritte={[{ name: 'Kreuzworträtsel-Hilfe' }]} />
+    <h1 class="titel">Kreuzworträtsel-Hilfe</h1>
+    <p class="einleitung">Du hängst an einer Frage? Gib ein, was du weißt – die Frage, die Länge oder einzelne Buchstaben.</p>
+
+    <form class="suche karte" data-hilfe role="search" aria-label="Lösung suchen">
+      <label class="feld-label" for="hilfe-frage">1. Frage <span class="leise">(optional)</span></label>
+      <div class="frage-zeile">
+        <input
+          id="hilfe-frage"
+          name="frage"
+          type="search"
+          list="hilfe-vorschlaege"
+          placeholder="z. B. Hauptstadt Italiens"
+          autocomplete="off"
+          enterkeyhint="search"
+          data-frage
+        />
+        <datalist id="hilfe-vorschlaege" data-vorschlaege></datalist>
+      </div>
+
+      <fieldset class="laengen">
+        <legend class="feld-label">2. Anzahl der Buchstaben</legend>
+        <div class="laengen-knoepfe">
+          <button type="button" class="laenge" data-laenge="" aria-pressed="true">egal</button>
+          {laengen.map((n) => <button type="button" class="laenge" data-laenge={n} aria-pressed="false">{n}</button>)}
+        </div>
+      </fieldset>
+
+      <fieldset class="muster" data-muster-bereich hidden>
+        <legend class="feld-label">3. Bekannte Buchstaben <span class="leise">(freie Felder = unbekannt)</span></legend>
+        <div class="kaestchen" data-kaestchen></div>
+        <p class="leise klein">Ä, Ö, Ü als AE, OE, UE – ß als SS, wie im Kreuzworträtsel.</p>
+      </fieldset>
+
+      <div class="aktionen">
+        <button type="submit" class="knopf">Lösungen suchen</button>
+        <button type="button" class="knopf knopf-zweit" data-zuruecksetzen>Neu anfangen</button>
+      </div>
+    </form>
+
+    <div class="ergebnisse" data-ergebnisse aria-live="polite"></div>
+
+    <section class="info">
+      <h2>So funktioniert die Kreuzworträtsel-Hilfe</h2>
+      <ul>
+        <li><strong>Nur Frage:</strong> Wir suchen in unserer Rätselfrage-Sammlung nach passenden Lösungen.</li>
+        <li><strong>Nur Länge und Buchstaben:</strong> Du bekommst alle Wörter, die passen – die gebräuchlichsten zuerst.</li>
+        <li><strong>Beides:</strong> Die genaueste Suche. Erst kommen passende Lösungen zur Frage, danach weitere Wörter mit dem Muster.</li>
+      </ul>
+      <h2>Beliebte Rätselfragen</h2>
+      <ul class="beispiele">
+        {beispiele.map((b) => <li><a href={`/kreuzwortraetsel-hilfe/frage/${b.slug}/`}>{b.frage}</a></li>)}
+      </ul>
+      <p><a href="/kreuzwortraetsel-hilfe/fragen/">Alle Rätselfragen von A bis Z</a></p>
+    </section>
+
+    <Buchkasten kontext="kreuzwortraetsel" />
+  </div>
+</Basis>
+
+<script>
+  import { starteHilfe } from '../../scripts/hilfe';
+  starteHilfe();
+</script>
+
+<style is:global>
+  .titel { margin-top: 1rem; }
+  .suche {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 1rem;
+    background: var(--grund-sanft);
+  }
+  .feld-label {
+    display: block;
+    font-weight: 800;
+    font-family: var(--schrift-titel);
+    margin-bottom: 0.4rem;
+    padding: 0;
+  }
+  .suche fieldset {
+    border: 0;
+    margin: 0;
+    padding: 0;
+  }
+  .suche fieldset[hidden] { display: none; }
+  .suche input[type='search'] {
+    width: 100%;
+    min-height: 52px;
+    padding: 0.6rem 0.9rem;
+    border: 2px solid var(--linie-stark);
+    border-radius: var(--radius-klein);
+    background: var(--flaeche);
+    color: var(--text);
+    font: inherit;
+  }
+  .suche input[type='search']:focus-visible {
+    outline: 3px solid var(--fokus);
+    outline-offset: 1px;
+  }
+  .laengen-knoepfe {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(2.9rem, 1fr));
+    gap: 0.35rem;
+  }
+  .laenge {
+    min-height: 46px;
+    border: 1.5px solid var(--linie-stark);
+    border-radius: var(--radius-klein);
+    background: var(--flaeche);
+    color: var(--text);
+    font: inherit;
+    font-weight: 800;
+    font-family: var(--schrift-titel);
+    cursor: pointer;
+  }
+  .laenge[data-laenge=''] {
+    grid-column: span 2;
+  }
+  .laenge[aria-pressed='true'] {
+    background: var(--himmel-tief);
+    border-color: var(--akzent);
+  }
+  .kaestchen {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+  .kaestchen input {
+    width: 2.7rem;
+    height: 2.9rem;
+    padding: 0;
+    border: 2px solid var(--linie-stark);
+    border-radius: 8px;
+    background: var(--flaeche);
+    color: var(--text);
+    text-align: center;
+    text-transform: uppercase;
+    font-family: var(--schrift-titel);
+    font-weight: 800;
+    font-size: 1.3rem;
+  }
+  .kaestchen input:focus-visible {
+    outline: 3px solid var(--fokus);
+    outline-offset: 1px;
+  }
+  .kaestchen input:not(:placeholder-shown) {
+    background: var(--mint);
+    border-color: var(--richtig-rand);
+  }
+  .suche .aktionen {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .klein { font-size: 0.88em; margin: 0.4rem 0 0; }
+  .ergebnisse {
+    margin-top: 1.5rem;
+  }
+  .ergebnisse h2 {
+    font-size: 1.15em;
+    margin: 1.5rem 0 0.6rem;
+  }
+  .ergebnisse .zahl {
+    color: var(--text-leise);
+    font-weight: 700;
+    font-size: 0.9em;
+  }
+  .treffer {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.4rem;
+  }
+  .treffer li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.9rem;
+    padding: 0.6rem 0.8rem;
+    border: 1.5px solid var(--linie);
+    border-radius: var(--radius-klein);
+    background: var(--flaeche);
+  }
+  .loesung-wort {
+    display: inline-flex;
+    gap: 2px;
+  }
+  .loesung-wort span {
+    width: 1.75rem;
+    height: 1.9rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid var(--linie-stark);
+    border-radius: 5px;
+    background: var(--grund-sanft);
+    font-family: var(--schrift-titel);
+    font-weight: 800;
+  }
+  .loesung-wort span.bekannt {
+    background: var(--mint);
+    border-color: var(--richtig-rand);
+  }
+  .treffer .meta {
+    color: var(--text-leise);
+    font-size: 0.9em;
+  }
+  .wortwolke {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .wortwolke li {
+    padding: 0.3rem 0.7rem;
+    border: 1.5px solid var(--linie);
+    border-radius: 999px;
+    background: var(--flaeche);
+    font-family: var(--schrift-titel);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+  .mehr { margin-top: 0.75rem; }
+  .leer-hinweis {
+    padding: 1rem 1.2rem;
+    border-radius: var(--radius-klein);
+    background: var(--butter);
+  }
+  .info { margin-top: 2.5rem; }
+  .info h2 { font-size: 1.15em; margin-top: 1.5rem; }
+  .beispiele {
+    columns: 2 13rem;
+    column-gap: 2rem;
+    padding-left: 1.1rem;
+  }
+  .beispiele li {
+    margin-bottom: 0.35rem;
+    break-inside: avoid;
+  }
+</style>

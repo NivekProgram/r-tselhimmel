@@ -140,6 +140,22 @@ BÄR | Großes Raubtier, das Honig liebt
   der Test „Fingerabdruck“ zeigt es nur an. Bestätigen kannst du das mit `npx vitest run -u`.
 - Mit `?datum=JJJJ-MM-TT` siehst du in der Entwicklung jeden Tag an.
 
+## 4d. Kreuzworträtsel-Hilfe (`/kreuzwortraetsel-hilfe/`)
+
+Das Konzept ist wie bei bekannten Lösungshilfen: Frage eingeben, mit Vorschlägen beim Tippen. Dazu wählst du die Anzahl der Buchstaben,
+und es erscheinen Kästchen für bekannte Buchstaben. Der Inhalt ist **eigen bzw. frei lizenziert**:
+
+- **Fragen-Suche:** durchsucht `daten/kreuzwortraetsel/fragen.txt`, also dieselbe Liste wie das tägliche Kreuzworträtsel.
+  Jede neue Frage dort macht die Hilfe besser.
+- **Muster-Suche:** `daten/kreuzwort-hilfe/woerter.txt` mit rund 187.000 Wörtern von 2 bis 15 Buchstaben, häufige zuerst, aus wordfreq
+  (CC BY-SA 4.0). Anstößige Wörter sind herausgefiltert. Zum Neu-Erzeugen dient `skripte/wortlisten/hilfe_woerter.py`.
+- **Fragen-Seiten für Google:** Für jede Frage entsteht automatisch eine eigene Seite, z. B.
+  `/kreuzwortraetsel-hilfe/frage/hauptstadt-italiens/`, mit strukturierten Daten (FAQ). Eine Übersicht gibt es unter
+  `/kreuzwortraetsel-hilfe/fragen/`.
+- Suchen sind als Link teilbar, z. B. `/kreuzwortraetsel-hilfe/?laenge=5&muster=K?TZE`.
+
+**Bitte keine Einträge fremder Lösungsseiten übernehmen.** Solche Sammlungen sind als Datenbank geschützt (§ 87b UrhG).
+
 ## 5. Bücher eintragen (`daten/buecher.json`)
 
 ```json
