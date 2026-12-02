@@ -8,8 +8,8 @@ import { brotkrumen } from '../../../lib/seo';
 const site = Astro.site!;
 ---
 <Basis
-  titel="Kreuzworträtsel-Archiv – alle bisherigen Rätsel"
-  beschreibung="Alle bisherigen Kreuzworträtsel zum Nachspielen oder Ausdrucken."
+  titel="Kreuzworträtsel-Archiv – alle Lösungen & bisherigen Rätsel"
+  beschreibung="Alle bisherigen Kreuzworträtsel mit Lösungen – kostenlos nachspielen oder ausdrucken."
   schema={[brotkrumen(site, [{ name: "Kreuzworträtsel", pfad: "/kreuzwortraetsel/" }, { name: 'Archiv', pfad: '/kreuzwortraetsel/archiv/' }])]}
 >
   <div class="huelle">

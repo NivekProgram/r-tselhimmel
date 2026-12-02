@@ -24,32 +24,36 @@ const spiele = [
       <button class="knopf" type="button" data-abschluss-teilen><Icon name="teilen" /> Ergebnis teilen</button>
       <button class="knopf knopf-zweit" type="button" data-dialog-schliessen>Schließen</button>
     </div>
-    <p class="abschluss-countdown" data-abschluss-countdown-zeile hidden>
-      Neues Rätsel in <span class="countdown" data-abschluss-countdown>--:--:--</span>
-    </p>
-
-    <h3 class="weiter-titel">Weiter rätseln</h3>
-    <ul class="weiter-spiele">
-      {spiele.map((s) => (
-        <li data-abschluss-spiel={s.id}>
-          <a class={`pastell-${s.farbe}`} href={`/${s.id}/`}>
-            <strong>{s.name}</strong>
-            <span>{s.text}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
+    <div class="fertig-heute" data-abschluss-countdown-zeile hidden>
+      <p class="fertig-titel" data-fertig-titel>Für heute geschafft!</p>
+      <p>Das nächste Rätsel wartet morgen auf dich – in <span class="countdown" data-abschluss-countdown>--:--:--</span>.</p>
+    </div>
 
     {buch && (
-      <a class="buchtipp" href={buch.link} rel={buch.affiliate ? 'sponsored noopener' : 'noopener'} target="_blank">
-        <img src={buch.cover} alt="" width="56" height="84" loading="lazy" />
+      <a class="buchtipp" href={buch.link} rel="noopener" target="_blank">
+        <img src={buch.cover} alt={buch.coverAlt ?? `Cover: ${buch.titel}`} width="84" height="126" loading="lazy" />
         <span>
-          <span class="leise klein">Mehr Rätsel als Buch</span>
+          <span class="buchtipp-vorzeile">Nicht bis morgen warten?</span>
           <strong>{buch.titel}</strong>
-          {buch.affiliate && <span class="kennzeichnung">Werbung / Affiliate-Link</span>}
+          {buch.beschreibung && <span class="klein">{buch.beschreibung}</span>}
+          <span class="knopf buchtipp-knopf">Mehr Rätsel im Buch<span class="nur-screenreader"> (öffnet Amazon in neuem Tab)</span></span>
         </span>
       </a>
     )}
+
+    <div data-weiter-bereich>
+      <h3 class="weiter-titel">Heute noch offen</h3>
+      <ul class="weiter-spiele">
+        {spiele.map((s) => (
+          <li data-abschluss-spiel={s.id}>
+            <a class={`pastell-${s.farbe}`} href={`/${s.id}/`}>
+              <strong>{s.name}</strong>
+              <span>{s.text}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
   </div>
 </dialog>
 
@@ -73,11 +77,24 @@ const spiele = [
     gap: 0.5rem;
     margin: 1rem 0 0.5rem;
   }
-  .abschluss-countdown {
-    margin: 0.5rem 0 0;
+  .fertig-heute {
+    margin: 1rem 0 0;
+    padding: 0.9rem 1rem;
+    border-radius: var(--radius-klein);
+    background: var(--himmel);
   }
-  .abschluss-countdown[hidden] {
+  .fertig-heute[hidden],
+  [data-weiter-bereich][hidden] {
     display: none;
+  }
+  .fertig-heute p {
+    margin: 0;
+  }
+  .fertig-titel {
+    font-family: var(--schrift-titel);
+    font-weight: 800;
+    font-size: 1.1em;
+    margin-bottom: 0.2rem !important;
   }
   .countdown {
     font-family: var(--schrift-titel);
@@ -115,6 +132,7 @@ const spiele = [
   }
   .buchtipp {
     display: flex;
+    border-color: var(--akzent) !important;
     gap: 0.8rem;
     align-items: center;
     margin-top: 1.25rem;
@@ -125,6 +143,21 @@ const spiele = [
     color: var(--text);
     text-decoration: none;
     text-align: left;
+  }
+  .buchtipp-vorzeile {
+    font-family: var(--schrift-titel);
+    font-weight: 800;
+    color: var(--akzent);
+  }
+  .buchtipp-knopf {
+    margin-top: 0.4rem;
+    min-height: 42px;
+    align-self: flex-start;
+    max-width: 100%;
+    padding: 0.4em 1em;
+    font-size: 0.92em;
+    white-space: normal;
+    text-align: center;
   }
   .buchtipp img {
     border-radius: 4px;

@@ -8,8 +8,8 @@ import { brotkrumen } from '../../../lib/seo';
 const site = Astro.site!;
 ---
 <Basis
-  titel="Wörtchen-Archiv – alle bisherigen Rätsel"
-  beschreibung="Alle bisherigen Wörtchen-Rätsel zum Nachspielen: deutsche Wörter mit 5 Buchstaben, Tag für Tag."
+  titel="Wörtchen-Archiv – alle Lösungen & bisherigen Rätsel"
+  beschreibung="Alle bisherigen Wörtchen-Rätsel mit Lösung: deutsche Wörter mit 5 Buchstaben, Tag für Tag – kostenlos nachspielen."
   schema={[brotkrumen(site, [{ name: 'Wörtchen', pfad: '/woertchen/' }, { name: 'Archiv', pfad: '/woertchen/archiv/' }])]}
 >
   <div class="huelle">

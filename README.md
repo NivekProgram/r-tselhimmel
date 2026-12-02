@@ -180,7 +180,8 @@ und es erscheinen Kästchen für bekannte Buchstaben. Der Inhalt ist **eigen bzw
 - Lege das Cover als Datei in `public/buecher/` ab, am besten als WebP, etwa 300 px breit. Bitte **nicht** von Amazon verlinken:
   Das wäre eine Verbindung zu einem Drittanbieter.
 - `zeigeBei` steuert, unter welchen Seiten das Buch erscheint (`woertchen`, `wortgruppen`, `sudoku`, `ausdrucken`, `start`). Pro Seite werden höchstens 2 Bücher gezeigt.
-- Ist `affiliate: true` gesetzt, erscheint automatisch „Werbung / Affiliate-Link“, und der Link bekommt `rel="sponsored"`.
+- Deine eigenen Bücher tragen `"affiliate": false`. Nur bei fremden Büchern mit Partnerlink setzt du `true`, dann erscheint „Werbung / Affiliate-Link“ samt Amazon-Partner-Hinweis.
+- Das passende Buch erscheint auch im „Geschafft“-Hinweis über dem Tagesrätsel (über `zeigeBei`, z. B. `"sudoku"`).
 - Mit `"aktiv": false` blendest du ein Buch aus.
 - Die Texte bleiben bitte neutral, ohne „Kauf jetzt!“. Auch Kinder lesen mit, und direkte Kaufaufforderungen an Kinder sind unzulässig (UWG).
 

@@ -1,0 +1,75 @@
+---
+import Basis from '../layouts/Basis.astro';
+import Brotkrumen from '../components/Brotkrumen.astro';
+import Faq from '../components/Faq.astro';
+import Buchkasten from '../components/Buchkasten.astro';
+import { brotkrumen } from '../lib/seo';
+
+const site = Astro.site!;
+const fragen = [
+  { frage: 'Sind die Rätsel für Kinder geeignet?', antwort: 'Ja. Alle Wörter und Fragen sind familienfreundlich. Leichte Sudokus und das Kreuzworträtsel mit vielen leichten Fragen eignen sich gut für Schulkinder.' },
+  { frage: 'Ab welchem Alter eignen sich die Rätsel?', antwort: 'Ab etwa acht Jahren, wenn Kinder sicher lesen. Jüngere Kinder rätseln am besten gemeinsam mit Eltern oder Großeltern.' },
+  { frage: 'Brauchen Kinder ein Konto oder eine App?', antwort: 'Nein. Die Rätsel laufen ohne Anmeldung direkt im Browser. Es werden keine persönlichen Daten gesammelt.' },
+  { frage: 'Kann ich Rätsel für Kinder ausdrucken?', antwort: 'Ja. Tages-Sudoku und Kreuzworträtsel lassen sich drucken, unter „Ausdrucken“ gibt es außerdem Wortsuchrätsel als PDF – ideal für Schule und Ferien.' },
+];
+---
+<Basis
+  titel="Rätsel für Kinder – kostenlos online, täglich neu"
+  beschreibung="Kostenlose Rätsel für Kinder: Kreuzworträtsel, Sudoku und Worträtsel – kindgerecht, familienfreundlich, ohne Anmeldung und auch zum Ausdrucken."
+  schema={[brotkrumen(site, [{ name: 'Rätsel für Kinder', pfad: '/raetsel-fuer-kinder/' }])]}
+>
+  <article class="huelle">
+    <Brotkrumen schritte={[{ name: 'Rätsel für Kinder' }]} />
+    <h1 class="titel">Rätsel für Kinder – knobeln mit Spaß</h1>
+    <p class="einleitung">
+      Rätseln macht schlau – und Spaß! Auf Rätselhimmel finden Kinder jeden Tag neue Rätsel:
+      <strong>kostenlos</strong>, <strong>ohne Anmeldung</strong> und mit kindgerechten Wörtern. Perfekt auch zum Rätseln mit Oma und Opa.
+    </p>
+
+    <ul class="kacheln">
+      <li><a class="pastell-himmel" href="/kreuzwortraetsel/"><strong>Kreuzworträtsel</strong><span>Täglich ein neues Rätsel mit klar nummerierten Fragen</span></a></li>
+      <li><a class="pastell-butter" href="/sudoku/"><strong>Sudoku</strong><span>Leicht, mittel oder schwer – mit extra großen Zahlentasten</span></a></li>
+      <li><a class="pastell-mint" href="/woertchen/"><strong>Wörtchen</strong><span>Ein Wort mit fünf Buchstaben in sechs Versuchen</span></a></li>
+      <li><a class="pastell-lavendel" href="/wortgruppen/"><strong>Wortgruppen</strong><span>16 Wörter in vier Gruppen sortieren</span></a></li>
+      <li><a class="pastell-pfirsich" href="/ausdrucken/wortsuche/"><strong>Wortsuche zum Ausdrucken</strong><span>Buchstabengitter als PDF</span></a></li>
+    </ul>
+
+    <h2>Tipps für Eltern und Lehrkräfte</h2>
+    <ul>
+      <li>Starte mit dem <strong>leichten Sudoku</strong> – es lässt sich ohne Raten lösen.</li>
+      <li>Beim <strong>Kreuzworträtsel</strong> helfen „Buchstabe zeigen“ und „Wort zeigen“, wenn es hakt.</li>
+      <li>Mit <strong>Drucken</strong> wird jedes Tagesrätsel zum Arbeitsblatt für Schule oder Ferien.</li>
+    </ul>
+
+    <Faq fragen={fragen} />
+    <Buchkasten kontext="ausdrucken" />
+  </article>
+</Basis>
+
+<style>
+  .titel { margin-top: 1rem; }
+  .einleitung { font-size: 1.1em; }
+  .kacheln {
+    list-style: none;
+    margin: 1.5rem 0;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  }
+  .kacheln a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 1.1rem;
+    border-radius: var(--radius);
+    color: var(--text);
+    text-decoration: none;
+    border: 1.5px solid transparent;
+    height: 100%;
+  }
+  .kacheln a:hover { border-color: var(--linie-stark); }
+  .kacheln strong { font-family: var(--schrift-titel); font-size: 1.2em; }
+  h2 { font-size: 1.2em; margin-top: 2rem; }
+  ol li { margin-bottom: 0.4rem; }
+</style>

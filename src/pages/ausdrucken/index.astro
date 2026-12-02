@@ -1,5 +1,6 @@
 ---
 import Basis from '../../layouts/Basis.astro';
+import Faq from '../../components/Faq.astro';
 import Buchkasten from '../../components/Buchkasten.astro';
 import Brotkrumen from '../../components/Brotkrumen.astro';
 import Icon from '../../components/Icon.astro';
@@ -10,8 +11,8 @@ const kategorien = ladeAusdrucken();
 const site = Astro.site!;
 ---
 <Basis
-  titel="Rätsel zum Ausdrucken – Großdruck, Wortsuche, Sudoku"
-  beschreibung="Kostenlose Rätsel zum Ausdrucken als PDF: Senioren-Großdruck, Wortsuche und Sudoku – ideal für zu Hause, unterwegs, Schule und Seniorengruppen."
+  titel="Rätsel zum Ausdrucken kostenlos – Großdruck für Senioren, Sudoku, Wortsuche"
+  beschreibung="Kostenlose Rätsel zum Ausdrucken als PDF: Großdruck-Rätsel für Senioren, Sudoku und Wortsuche – ideal für zu Hause, Seniorengruppen, Pflegeheim und Schule. Ohne Anmeldung."
   schema={[brotkrumen(site, [{ name: 'Ausdrucken', pfad: '/ausdrucken/' }])]}
 >
   <div class="huelle-weit">
@@ -36,7 +37,10 @@ const site = Astro.site!;
         );
       })}
     </ul>
-    <div class="huelle buecher"><Buchkasten kontext="ausdrucken" /></div>
+    <div class="huelle buecher">
+      <Faq fragen={[{"frage": "Sind die Rätsel zum Ausdrucken kostenlos?", "antwort": "Ja. Alle Rätsel zum Ausdrucken sind kostenlos und ohne Anmeldung als PDF verfügbar."}, {"frage": "Gibt es Rätsel in Großdruck für Senioren?", "antwort": "Ja. In der Kategorie Senioren-Großdruck findest du Rätsel in extra großer Schrift – ideal für Seniorengruppen, Pflegeheime und Gedächtnistraining."}, {"frage": "Kann ich auch das Tages-Sudoku oder Kreuzworträtsel drucken?", "antwort": "Ja. Auf den Seiten der Tagesrätsel gibt es einen Knopf „Drucken“, der ein sauberes DIN-A4-Blatt erzeugt."}]} />
+      <Buchkasten kontext="ausdrucken" />
+    </div>
   </div>
 </Basis>
 <style>

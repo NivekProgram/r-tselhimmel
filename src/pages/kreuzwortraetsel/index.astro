@@ -1,15 +1,16 @@
 ---
 import Basis from '../../layouts/Basis.astro';
 import Kreuzwort from '../../components/kreuzwort/Kreuzwort.astro';
+import Faq from '../../components/Faq.astro';
 import Buchkasten from '../../components/Buchkasten.astro';
 import { spielSchema, brotkrumen } from '../../lib/seo';
 
 const beschreibung =
-  'Kreuzworträtsel online: Jeden Tag ein neues, kostenloses Kreuzworträtsel auf Deutsch – mit großer Schrift, Hilfen und Druckfunktion. Ohne Anmeldung.';
+  'Kreuzworträtsel online lösen: Jeden Tag ein neues, kostenloses Kreuzworträtsel auf Deutsch – ohne Anmeldung, mit großer Schrift für Senioren, Lösungshilfe und Druckfunktion.';
 const site = Astro.site!;
 ---
 <Basis
-  titel="Kreuzworträtsel – täglich neu und kostenlos"
+  titel="Kreuzworträtsel online kostenlos – täglich neu, ohne Anmeldung"
   beschreibung={beschreibung}
   schema={[spielSchema(site, '/kreuzwortraetsel/', 'Kreuzworträtsel', beschreibung), brotkrumen(site, [{ name: 'Kreuzworträtsel', pfad: '/kreuzwortraetsel/' }])]}
 >
@@ -28,6 +29,28 @@ const site = Astro.site!;
           findest du im <a href="/kreuzwortraetsel/archiv/">Kreuzworträtsel-Archiv</a>.
         </p>
       </section>
+      <Faq fragen={[
+        {
+          "frage": "Ist das Kreuzworträtsel kostenlos?",
+          "antwort": "Ja. Jeden Tag gibt es ein neues Kreuzworträtsel auf Deutsch – kostenlos, ohne Anmeldung und ohne App."
+        },
+        {
+          "frage": "Wie schwer ist das tägliche Kreuzworträtsel?",
+          "antwort": "Jedes Rätsel mischt leichte, mittlere und zwei bis drei knifflige Fragen. Knifflige Fragen sind markiert."
+        },
+        {
+          "frage": "Wo finde ich die Lösung?",
+          "antwort": "Mit „Buchstabe zeigen“ oder „Wort zeigen“ hilfst du dir selbst weiter. Für fremde Rätsel gibt es unsere kostenlose Kreuzworträtsel-Hilfe."
+        },
+        {
+          "frage": "Kann ich das Kreuzworträtsel ausdrucken?",
+          "antwort": "Ja. Mit „Drucken“ bekommst du Gitter und Fragen auf ein DIN-A4-Blatt."
+        },
+        {
+          "frage": "Ist das Kreuzworträtsel für Senioren geeignet?",
+          "antwort": "Ja. Große Schrift, hoher Kontrast und klar nummerierte Fragen machen das Rätseln angenehm. Umlaute schreibst du wie gewohnt als AE, OE, UE."
+        }
+      ]} />
       <Buchkasten kontext="kreuzwortraetsel" />
     </div>
   </div>

@@ -1,6 +1,7 @@
 ---
 import '../../styles/spiele.css';
 import Icon from '../Icon.astro';
+import GeschafftHinweis from '../GeschafftHinweis.astro';
 import { datumLesbar, nummerFuerDatum } from '../../lib/tag';
 
 interface Props {
@@ -31,6 +32,7 @@ const teilenUrl = new URL('/wortgruppen/', Astro.site).href;
     </div>
   </div>
 
+  {modus === 'heute' && <GeschafftHinweis spiel="wortgruppen" name="Wortgruppen-Rätsel" />}
   <p class="hinweisband" data-hinweis hidden></p>
   <p class="laedt" data-laedt>Rätsel wird geladen …</p>
 
@@ -61,7 +63,6 @@ const teilenUrl = new URL('/wortgruppen/', Astro.site).href;
     )}
     <div class="weiter-links">
       <a href="/woertchen/">Wörtchen spielen</a>
-      <a href="/wortgruppen/archiv/">Archiv</a>
     </div>
   </div>
 

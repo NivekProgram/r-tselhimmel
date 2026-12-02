@@ -1,15 +1,16 @@
 ---
 import Basis from '../../layouts/Basis.astro';
 import Woertchen from '../../components/woertchen/Woertchen.astro';
+import Faq from '../../components/Faq.astro';
 import Buchkasten from '../../components/Buchkasten.astro';
 import { spielSchema, brotkrumen } from '../../lib/seo';
 
 const beschreibung =
-  'Wörtchen: Errate jeden Tag ein neues deutsches Wort mit 5 Buchstaben in 6 Versuchen. Kostenlos, ohne Anmeldung, mit großer Schrift und Farbenblind-Modus.';
+  'Wörtchen: Jeden Tag ein neues Worträtsel mit 5 Buchstaben – kostenlos, ohne Anmeldung und ohne App. Mit großer Schrift für Senioren, Farbenblind-Modus und Archiv aller Lösungen.';
 const site = Astro.site!;
 ---
 <Basis
-  titel="Wörtchen – das tägliche Worträtsel"
+  titel="Wörtchen – Worträtsel täglich kostenlos online spielen"
   beschreibung={beschreibung}
   schema={[spielSchema(site, '/woertchen/', 'Wörtchen', beschreibung), brotkrumen(site, [{ name: 'Wörtchen', pfad: '/woertchen/' }])]}
 >
@@ -29,6 +30,28 @@ const site = Astro.site!;
       </p>
     </section>
 
+    <Faq fragen={[
+      {
+        "frage": "Ist Wörtchen kostenlos?",
+        "antwort": "Ja. Wörtchen ist komplett kostenlos – ohne Anmeldung, ohne App und ohne Abo. Du spielst direkt im Browser auf Handy, Tablet oder Computer."
+      },
+      {
+        "frage": "Wann gibt es ein neues Wörtchen?",
+        "antwort": "Jeden Tag um Mitternacht (deutsche Zeit) erscheint ein neues Wort. Alle Spielerinnen und Spieler bekommen am selben Tag dasselbe Rätsel."
+      },
+      {
+        "frage": "Wo finde ich die Lösung von heute?",
+        "antwort": "Die Lösung siehst du, sobald du das heutige Rätsel gelöst oder alle sechs Versuche aufgebraucht hast. Die Lösungen der vergangenen Tage stehen im Wörtchen-Archiv."
+      },
+      {
+        "frage": "Ist Wörtchen für Senioren geeignet?",
+        "antwort": "Ja. Über das Einstellungs-Symbol oben rechts stellst du große oder sehr große Schrift und hohen Kontrast ein. Alle Felder zeigen zusätzlich Symbole, nicht nur Farben."
+      },
+      {
+        "frage": "Wie viele Buchstaben hat das Wort?",
+        "antwort": "Immer fünf. Ä, Ö und Ü sind eigene Buchstaben, ein ß kommt nicht vor."
+      }
+    ]} />
     <Buchkasten kontext="woertchen" />
   </div>
 </Basis>

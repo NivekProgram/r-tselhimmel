@@ -1,6 +1,7 @@
 ---
 import '../../styles/spiele.css';
 import Icon from '../Icon.astro';
+import GeschafftHinweis from '../GeschafftHinweis.astro';
 import { datumLesbar, nummerFuerDatum } from '../../lib/tag';
 import { STUFEN, STUFEN_NAME } from '../../lib/sudoku/generator';
 
@@ -33,6 +34,7 @@ const host = new URL(Astro.site!).host.replace(/^www\./, '');
     </div>
   </div>
 
+  {modus === 'heute' && <GeschafftHinweis spiel="sudoku" name="Sudoku" />}
   <p class="hinweisband" data-hinweis hidden></p>
 
   <div class="stufen" role="tablist" aria-label="Schwierigkeit">
@@ -114,7 +116,6 @@ const host = new URL(Astro.site!).host.replace(/^www\./, '');
     <p class="countdown-zeile" data-naechste-stufe></p>
     <div class="weiter-links">
       <a href="/woertchen/">Wörtchen spielen</a>
-      <a href="/sudoku/archiv/">Archiv</a>
     </div>
   </div>
 

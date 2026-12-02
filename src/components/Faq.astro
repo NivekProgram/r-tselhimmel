@@ -1,0 +1,64 @@
+---
+/** Häufige Fragen: sichtbar für Besucher und als FAQPage-Daten für Suchmaschinen. */
+interface Props {
+  titel?: string;
+  fragen: { frage: string; antwort: string }[];
+}
+const { titel = 'Häufige Fragen', fragen } = Astro.props;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: fragen.map((f) => ({
+    '@type': 'Question',
+    name: f.frage,
+    acceptedAnswer: { '@type': 'Answer', text: f.antwort },
+  })),
+};
+---
+<section class="faq" aria-labelledby="faq-titel">
+  <h2 id="faq-titel">{titel}</h2>
+  {fragen.map((f) => (
+    <details>
+      <summary>{f.frage}</summary>
+      <p>{f.antwort}</p>
+    </details>
+  ))}
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
+</section>
+
+<style>
+  .faq {
+    margin-top: 2.5rem;
+  }
+  .faq h2 {
+    font-size: 1.15em;
+  }
+  details {
+    border-bottom: 1.5px solid var(--linie);
+  }
+  summary {
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    padding: 0.5rem 0;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: '+';
+    margin-left: auto;
+    padding-left: 1rem;
+    font-size: 1.3em;
+    color: var(--akzent);
+  }
+  details[open] summary::after {
+    content: '–';
+  }
+  details p {
+    margin: 0 0 1rem;
+  }
+</style>

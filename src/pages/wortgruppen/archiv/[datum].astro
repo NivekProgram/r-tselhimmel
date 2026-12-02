@@ -2,6 +2,7 @@
 import type { GetStaticPaths } from 'astro';
 import Basis from '../../../layouts/Basis.astro';
 import Wortgruppen from '../../../components/wortgruppen/Wortgruppen.astro';
+import Loesung from '../../../components/Loesung.astro';
 import Buchkasten from '../../../components/Buchkasten.astro';
 import Brotkrumen from '../../../components/Brotkrumen.astro';
 import { archivWortgruppen } from '../../../lib/veroeffentlichung';
@@ -12,18 +13,18 @@ export const getStaticPaths = (() => {
   const daten = archivWortgruppen().map((r) => r.datum);
   return daten.map((datum, i) => ({
     params: { datum },
-    props: { vorher: daten[i - 1], nachher: daten[i + 1] },
+    props: { vorher: daten[i - 1], nachher: daten[i + 1], gruppen: archivWortgruppen()[i].gruppen },
   }));
 }) satisfies GetStaticPaths;
 
 const { datum } = Astro.params as { datum: string };
-const { vorher, nachher } = Astro.props;
+const { vorher, nachher, gruppen } = Astro.props;
 const lesbar = datumLesbar(datum);
 const site = Astro.site!;
 ---
 <Basis
-  titel={`Wortgruppen vom ${lesbar} (Nr. ${nummerFuerDatum(datum)})`}
-  beschreibung={`Spiel das Wortgruppen-Rätsel vom ${lesbar} nach: 16 Wörter, 4 Gruppen à 4.`}
+  titel={`Wortgruppen Lösung vom ${lesbar} (Nr. ${nummerFuerDatum(datum)})`}
+  beschreibung={`Wortgruppen vom ${lesbar}: kostenlos nachspielen und die Lösung mit allen vier Gruppen anzeigen.`}
   schema={[brotkrumen(site, [
     { name: 'Wortgruppen', pfad: '/wortgruppen/' },
     { name: 'Archiv', pfad: '/wortgruppen/archiv/' },
@@ -33,6 +34,13 @@ const site = Astro.site!;
   <div class="huelle">
     <Brotkrumen schritte={[{ name: 'Wortgruppen', pfad: '/wortgruppen/' }, { name: 'Archiv', pfad: '/wortgruppen/archiv/' }, { name: lesbar }]} />
     <Wortgruppen datum={datum} />
+    <Loesung titel={`Lösung vom ${lesbar} anzeigen`}>
+      <ul>
+        {[...gruppen].sort((a, b) => a.schwierigkeit - b.schwierigkeit).map((g) => (
+          <li><strong>{g.name}:</strong> {g.woerter.join(', ')}</li>
+        ))}
+      </ul>
+    </Loesung>
     <nav class="blaettern" aria-label="Weitere Archiv-Rätsel">
       {vorher ? <a href={`/wortgruppen/archiv/${vorher}/`}>← {datumLesbar(vorher)}</a> : <span></span>}
       {nachher ? <a href={`/wortgruppen/archiv/${nachher}/`}>{datumLesbar(nachher)} →</a> : <a href="/wortgruppen/">Heutiges Rätsel →</a>}

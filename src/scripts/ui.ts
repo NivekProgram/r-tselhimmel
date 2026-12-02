@@ -1,7 +1,7 @@
 /** Gemeinsame Bausteine für die Oberfläche: Dialoge, Meldungen, Einstellungen, Teilen. */
 
 import { lesen, schreiben } from '../lib/speicher';
-import { sekundenBisMitternacht } from '../lib/tag';
+import { berlinDatum, sekundenBisMitternacht } from '../lib/tag';
 
 /* ---------- Dialoge ---------- */
 
@@ -195,9 +195,24 @@ export function zeigeAbschluss(o: {
   $('[data-abschluss-symbol]').textContent = o.symbol;
   $('[data-abschluss-titel]').textContent = o.titel;
   $('[data-abschluss-text]').textContent = o.text;
+  // Nur Spiele zeigen, die heute noch nicht erledigt sind
+  const heute = berlinDatum();
+  const fertig = (k: string) => lesen<{ fertig?: boolean } | null>(k, null)?.fertig === true;
+  const erledigt: Record<string, boolean> = {
+    woertchen: fertig(`woertchen:spiel:${heute}`),
+    wortgruppen: fertig(`wortgruppen:spiel:${heute}`),
+    sudoku: ['leicht', 'mittel', 'schwer'].every((s) => fertig(`sudoku:spiel:${heute}:${s}`)),
+    kreuzwortraetsel: fertig(`kreuzwortraetsel:spiel:${heute}`),
+  };
+  let offen = 0;
   d.querySelectorAll<HTMLElement>('[data-abschluss-spiel]').forEach((li) => {
-    li.hidden = li.dataset.abschlussSpiel === o.spiel;
+    const id = li.dataset.abschlussSpiel!;
+    li.hidden = id === o.spiel || erledigt[id];
+    if (!li.hidden) offen++;
   });
+  $('[data-weiter-bereich]').hidden = offen === 0;
+  $('[data-fertig-titel]').textContent =
+    offen === 0 ? 'Alle Tagesrätsel geschafft – stark!' : 'Für heute geschafft!';
   const teilenKnopf = $('[data-abschluss-teilen]') as HTMLButtonElement;
   teilenKnopf.onclick = () => void teilen(o.teilenText());
   const zeile = $('[data-abschluss-countdown-zeile]');
@@ -206,6 +221,7 @@ export function zeigeAbschluss(o: {
     startCountdown($('[data-abschluss-countdown]'));
     zeile.dataset.laeuft = 'ja';
   }
+  document.dispatchEvent(new CustomEvent('raetsel-fertig'));
   if (!d.open) d.showModal();
   teilenKnopf.focus();
 }

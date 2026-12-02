@@ -2,6 +2,7 @@
 import Basis from '../layouts/Basis.astro';
 import Buchkasten from '../components/Buchkasten.astro';
 import Icon from '../components/Icon.astro';
+import Faq from '../components/Faq.astro';
 import { websiteSchema } from '../lib/seo';
 import { UNTERTITEL, WERBUNG } from '../config';
 
@@ -11,10 +12,10 @@ const site = Astro.site!;
   <section class="held">
     <div class="huelle-weit">
       <p class="vorzeile">{UNTERTITEL}</p>
-      <h1>Jeden Tag ein neues Rätsel.</h1>
+      <h1>Kostenlose Rätsel online – jeden Tag neu.</h1>
       <p class="einleitung">
-        Kurze Denkpausen für zwischendurch – kostenlos und ohne Anmeldung.
-        Mit großer Schrift für alle, die es gern gemütlich haben.
+        Kreuzworträtsel, Sudoku, Wörtchen und Wortgruppen: täglich neue Rätsel auf Deutsch – kostenlos,
+        ohne Anmeldung und ohne App. Mit großer Schrift für Senioren und einer Kreuzworträtsel-Hilfe für jede Lösung.
       </p>
     </div>
   </section>
@@ -70,6 +71,18 @@ const site = Astro.site!;
         </a>
       </li>
       <li>
+        <a class="spielkarte pastell-mint" href="/kreuzwortraetsel-hilfe/">
+          <span class="vorschau vorschau-kreuz" aria-hidden="true">
+            {['K','?','T','Z','E'].map((b) => <span>{b}</span>)}
+          </span>
+          <span class="karten-text">
+            <span class="karten-titel">Kreuzworträtsel-Hilfe</span>
+            <span>Lösung gesucht? Nach Frage, Länge und bekannten Buchstaben suchen – über 180.000 Wörter.</span>
+            <span class="los">Lösung finden <Icon name="pfeil" /></span>
+          </span>
+        </a>
+      </li>
+      <li>
         <a class="spielkarte pastell-pfirsich" href="/ausdrucken/">
           <span class="vorschau vorschau-druck" aria-hidden="true"><Icon name="drucker" /></span>
           <span class="karten-text">
@@ -95,6 +108,7 @@ const site = Astro.site!;
     </section>
 
     <div class="huelle buecher">
+      <Faq fragen={[{"frage": "Sind die Rätsel auf Rätselhimmel kostenlos?", "antwort": "Ja. Alle Tagesrätsel, die Kreuzworträtsel-Hilfe und die Rätsel zum Ausdrucken sind kostenlos."}, {"frage": "Muss ich mich anmelden oder eine App installieren?", "antwort": "Nein. Du spielst direkt im Browser – ohne Anmeldung, ohne E-Mail und ohne App. Dein Spielstand bleibt auf deinem Gerät."}, {"frage": "Wann gibt es neue Rätsel?", "antwort": "Jeden Tag um Mitternacht (deutsche Zeit) gibt es ein neues Kreuzworträtsel, drei neue Sudokus, ein neues Wörtchen und neue Wortgruppen."}, {"frage": "Sind die Rätsel für Senioren geeignet?", "antwort": "Ja. Über das Einstellungs-Symbol oben rechts stellst du große Schrift, hohen Kontrast und ruhige Darstellung ein. Viele Rätsel kannst du außerdem ausdrucken."}, {"frage": "Wo finde ich die Lösung eines Rätsels?", "antwort": "Bei den Tagesrätseln siehst du die Lösung nach dem Spiel, vergangene Tage stehen im Archiv. Für Rätsel aus Zeitung und Heft gibt es die kostenlose Kreuzworträtsel-Hilfe."}, {"frage": "Sind die Rätsel auch für Kinder geeignet?", "antwort": "Ja. Alle Fragen und Wörter sind familienfreundlich – ideal zum gemeinsamen Rätseln mit Kindern und Enkeln."}]} />
       <Buchkasten kontext="start" />
     </div>
   </div>

@@ -1,15 +1,16 @@
 ---
 import Basis from '../../layouts/Basis.astro';
 import Sudoku from '../../components/sudoku/Sudoku.astro';
+import Faq from '../../components/Faq.astro';
 import Buchkasten from '../../components/Buchkasten.astro';
 import { spielSchema, brotkrumen } from '../../lib/seo';
 
 const beschreibung =
-  'Sudoku online: Jeden Tag drei neue Sudokus in Leicht, Mittel und Schwer – kostenlos, ohne Anmeldung, mit Notizen, großer Schrift und Druckfunktion.';
+  'Sudoku online spielen: Jeden Tag drei neue Sudokus (leicht, mittel, schwer) – kostenlos, ohne Anmeldung, mit Notizen, großer Schrift für Senioren und Druckfunktion zum Ausdrucken.';
 const site = Astro.site!;
 ---
 <Basis
-  titel="Sudoku – täglich drei neue Rätsel"
+  titel="Sudoku online kostenlos – täglich leicht, mittel und schwer"
   beschreibung={beschreibung}
   schema={[spielSchema(site, '/sudoku/', 'Sudoku', beschreibung), brotkrumen(site, [{ name: 'Sudoku', pfad: '/sudoku/' }])]}
 >
@@ -29,6 +30,28 @@ const site = Astro.site!;
       </p>
     </section>
 
+    <Faq fragen={[
+      {
+        "frage": "Kann ich Sudoku kostenlos online spielen?",
+        "antwort": "Ja. Jeden Tag gibt es drei neue Sudokus – leicht, mittel und schwer – kostenlos, ohne Anmeldung und ohne App."
+      },
+      {
+        "frage": "Kann ich das Sudoku ausdrucken?",
+        "antwort": "Ja. Mit dem Knopf „Drucken“ bekommst du das Sudoku als klares DIN-A4-Blatt in großer Schrift – ideal für Senioren oder unterwegs."
+      },
+      {
+        "frage": "Hat jedes Sudoku nur eine Lösung?",
+        "antwort": "Ja. Jedes Sudoku hat genau eine Lösung und lässt sich logisch lösen, ohne zu raten."
+      },
+      {
+        "frage": "Wo finde ich die Sudoku-Lösung?",
+        "antwort": "Mit „Fehler sofort zeigen“ siehst du falsche Zahlen direkt. Die Lösungen vergangener Tage stehen im Sudoku-Archiv."
+      },
+      {
+        "frage": "Gibt es Sudoku mit großer Schrift für Senioren?",
+        "antwort": "Ja. Stelle oben rechts in den Einstellungen „Groß“ oder „Sehr groß“ ein. Die Zahlentasten sind extra groß."
+      }
+    ]} />
     <Buchkasten kontext="sudoku" />
   </div>
 </Basis>

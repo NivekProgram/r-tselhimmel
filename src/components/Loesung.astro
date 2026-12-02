@@ -1,0 +1,71 @@
+---
+/** Aufklappbare Lösung auf Archivseiten (nur vergangene Tage). */
+interface Props {
+  titel: string;
+}
+const { titel } = Astro.props;
+---
+<details class="loesung-box">
+  <summary>{titel}</summary>
+  <div class="loesung-inhalt"><slot /></div>
+</details>
+
+<style>
+  .loesung-box {
+    margin-top: 1.5rem;
+    border: 1.5px solid var(--linie);
+    border-radius: var(--radius);
+    background: var(--grund-sanft);
+  }
+  summary {
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+    padding: 0.6rem 1rem;
+    font-family: var(--schrift-titel);
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .loesung-inhalt {
+    padding: 0 1rem 1rem;
+  }
+  .loesung-inhalt :global(.wort-kaesten) {
+    display: inline-flex;
+    gap: 3px;
+  }
+  .loesung-inhalt :global(.wort-kaesten span) {
+    width: 2.2rem;
+    height: 2.4rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--richtig-rand);
+    border-radius: 6px;
+    background: var(--mint);
+    font-family: var(--schrift-titel);
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+  .loesung-inhalt :global(table) {
+    border-collapse: collapse;
+    font-family: var(--schrift-titel);
+    font-weight: 800;
+  }
+  .loesung-inhalt :global(td) {
+    width: 1.7rem;
+    height: 1.7rem;
+    text-align: center;
+    border: 1px solid var(--linie-stark);
+    background: var(--flaeche);
+  }
+  .loesung-inhalt :global(td.v) {
+    background: var(--grund-sanft);
+    color: var(--text-leise);
+  }
+  .loesung-inhalt :global(tr:nth-child(3n) td) {
+    border-bottom: 2.5px solid var(--text);
+  }
+  .loesung-inhalt :global(td:nth-child(3n)) {
+    border-right: 2.5px solid var(--text);
+  }
+</style>

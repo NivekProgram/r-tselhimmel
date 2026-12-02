@@ -1,6 +1,7 @@
 ---
 import Basis from '../../layouts/Basis.astro';
 import Brotkrumen from '../../components/Brotkrumen.astro';
+import Faq from '../../components/Faq.astro';
 import Buchkasten from '../../components/Buchkasten.astro';
 import { MAX_LAENGE, MIN_LAENGE } from '../../lib/hilfe/suche';
 import { fragenSeiten } from '../../lib/hilfe/fragenseiten';
@@ -8,12 +9,12 @@ import { brotkrumen, spielSchema } from '../../lib/seo';
 
 const site = Astro.site!;
 const beschreibung =
-  'Kreuzworträtsel-Hilfe: Lösungen nach Frage, Länge und bekannten Buchstaben finden – kostenlos, schnell und übersichtlich. Mit über 180.000 deutschen Wörtern.';
+  'Kreuzworträtsel-Hilfe kostenlos: Lösungen nach Frage, Länge und bekannten Buchstaben finden – über 180.000 deutsche Wörter, ohne Anmeldung, schnell und übersichtlich.';
 const beispiele = fragenSeiten().filter((_, i) => i % 37 === 0).slice(0, 12);
 const laengen = Array.from({ length: MAX_LAENGE - MIN_LAENGE + 1 }, (_, i) => i + MIN_LAENGE);
 ---
 <Basis
-  titel="Kreuzworträtsel-Hilfe – Lösungen nach Frage und Buchstaben"
+  titel="Kreuzworträtsel-Hilfe – Lösung kostenlos finden"
   beschreibung={beschreibung}
   schema={[
     spielSchema(site, '/kreuzwortraetsel-hilfe/', 'Kreuzworträtsel-Hilfe', beschreibung),
@@ -77,6 +78,24 @@ const laengen = Array.from({ length: MAX_LAENGE - MIN_LAENGE + 1 }, (_, i) => i 
       <p><a href="/kreuzwortraetsel-hilfe/fragen/">Alle Rätselfragen von A bis Z</a></p>
     </section>
 
+    <Faq fragen={[
+      {
+        "frage": "Ist die Kreuzworträtsel-Hilfe kostenlos?",
+        "antwort": "Ja, die Kreuzworträtsel-Hilfe ist kostenlos und ohne Anmeldung nutzbar – auf Handy, Tablet und Computer."
+      },
+      {
+        "frage": "Wie finde ich eine Lösung mit wenigen Buchstaben?",
+        "antwort": "Wähle die Anzahl der Buchstaben und trage bekannte Buchstaben in die Kästchen ein. Freie Kästchen stehen für unbekannte Buchstaben."
+      },
+      {
+        "frage": "Wie gebe ich Umlaute ein?",
+        "antwort": "Wie im Kreuzworträtsel: Ä als AE, Ö als OE, Ü als UE und ß als SS. Tippst du ä, wird es automatisch umgewandelt."
+      },
+      {
+        "frage": "Funktioniert die Hilfe für Schwedenrätsel?",
+        "antwort": "Ja. Die Muster-Suche funktioniert für jedes Rätsel: Kreuzworträtsel, Schwedenrätsel, Rätselhefte und Zeitungsrätsel."
+      }
+    ]} />
     <Buchkasten kontext="kreuzwortraetsel" />
   </div>
 </Basis>

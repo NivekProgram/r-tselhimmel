@@ -10,6 +10,11 @@ export function websiteSchema(site: URL) {
     url: site.href,
     description: BESCHREIBUNG,
     inLanguage: 'de-DE',
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: { '@type': 'EntryPoint', urlTemplate: new URL('/kreuzwortraetsel-hilfe/?frage={frage}', site).href.replace('%7Bfrage%7D', '{frage}') },
+      'query-input': 'required name=frage',
+    },
   };
 }
 

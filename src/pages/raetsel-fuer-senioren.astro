@@ -1,0 +1,83 @@
+---
+import Basis from '../layouts/Basis.astro';
+import Brotkrumen from '../components/Brotkrumen.astro';
+import Faq from '../components/Faq.astro';
+import Buchkasten from '../components/Buchkasten.astro';
+import { brotkrumen } from '../lib/seo';
+
+const site = Astro.site!;
+const fragen = [
+  { frage: 'Welche Rätsel eignen sich für Senioren?', antwort: 'Kreuzworträtsel, Sudoku und Worträtsel trainieren Gedächtnis, Wortschatz und Konzentration. Auf Rätselhimmel gibt es alle drei täglich neu – mit großer Schrift und in drei Schwierigkeitsstufen.' },
+  { frage: 'Kann ich die Schrift vergrößern?', antwort: 'Ja. Tippe oben rechts auf das Regler-Symbol und wähle „Groß“ oder „Sehr groß“. Dort kannst du auch hohen Kontrast einschalten.' },
+  { frage: 'Gibt es Rätsel für Senioren zum Ausdrucken?', antwort: 'Ja. Tages-Sudoku und Kreuzworträtsel lassen sich mit einem Knopf als DIN-A4-Blatt drucken. Unter „Ausdrucken“ gibt es zusätzlich Großdruck-Rätsel als PDF.' },
+  { frage: 'Ist alles kostenlos und ohne Anmeldung?', antwort: 'Ja. Es gibt kein Konto, keine E-Mail und keine App – einfach die Seite öffnen und losrätseln.' },
+  { frage: 'Eignen sich die Rätsel für Seniorengruppen und Pflegeheime?', antwort: 'Ja. Die Druckversionen eignen sich gut für Gedächtnistraining in der Gruppe, zum Beispiel in der Tagespflege oder im Seniorentreff.' },
+];
+---
+<Basis
+  titel="Rätsel für Senioren – kostenlos, große Schrift, täglich neu"
+  beschreibung="Kostenlose Rätsel für Senioren: Kreuzworträtsel, Sudoku und Worträtsel in großer Schrift – täglich neu, ohne Anmeldung, auch zum Ausdrucken. Ideal für Gedächtnistraining."
+  schema={[brotkrumen(site, [{ name: 'Rätsel für Senioren', pfad: '/raetsel-fuer-senioren/' }])]}
+>
+  <article class="huelle">
+    <Brotkrumen schritte={[{ name: 'Rätsel für Senioren' }]} />
+    <h1 class="titel">Rätsel für Senioren – in großer Schrift</h1>
+    <p class="einleitung">
+      Rätseln hält geistig fit und macht Freude. Auf Rätselhimmel findest du jeden Tag neue Rätsel für Seniorinnen
+      und Senioren – <strong>kostenlos</strong>, <strong>ohne Anmeldung</strong> und mit <strong>großer, gut lesbarer Schrift</strong>.
+    </p>
+
+    <ul class="kacheln">
+      <li><a class="pastell-himmel" href="/kreuzwortraetsel/"><strong>Kreuzworträtsel</strong><span>Täglich ein neues Rätsel mit klar nummerierten Fragen</span></a></li>
+      <li><a class="pastell-butter" href="/sudoku/"><strong>Sudoku</strong><span>Leicht, mittel oder schwer – mit extra großen Zahlentasten</span></a></li>
+      <li><a class="pastell-mint" href="/woertchen/"><strong>Wörtchen</strong><span>Ein Wort mit fünf Buchstaben in sechs Versuchen</span></a></li>
+      <li><a class="pastell-lavendel" href="/wortgruppen/"><strong>Wortgruppen</strong><span>16 Wörter in vier Gruppen sortieren</span></a></li>
+      <li><a class="pastell-pfirsich" href="/ausdrucken/senioren-grossdruck/"><strong>Großdruck zum Ausdrucken</strong><span>Rätsel als PDF für Tisch und Gruppe</span></a></li>
+    </ul>
+
+    <h2>So stellst du die Schrift größer</h2>
+    <ol>
+      <li>Tippe oben rechts auf das runde Symbol mit den Reglern.</li>
+      <li>Wähle bei „Schriftgröße“ <strong>Groß</strong> oder <strong>Sehr groß</strong>.</li>
+      <li>Wenn du möchtest, schalte zusätzlich <strong>Hoher Kontrast</strong> ein.</li>
+    </ol>
+    <p>Die Einstellung bleibt auf deinem Gerät gespeichert – beim nächsten Besuch ist alles wieder groß.</p>
+
+    <h2>Warum Rätseln gut tut</h2>
+    <p>
+      Regelmäßiges Rätseln fordert Wortschatz, Erinnerung und logisches Denken. Ein tägliches Rätsel ist ein schönes
+      Ritual – allein beim Morgenkaffee oder gemeinsam mit Familie und Enkeln.
+    </p>
+
+    <Faq fragen={fragen} />
+    <Buchkasten kontext="ausdrucken" />
+  </article>
+</Basis>
+
+<style>
+  .titel { margin-top: 1rem; }
+  .einleitung { font-size: 1.1em; }
+  .kacheln {
+    list-style: none;
+    margin: 1.5rem 0;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  }
+  .kacheln a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 1.1rem;
+    border-radius: var(--radius);
+    color: var(--text);
+    text-decoration: none;
+    border: 1.5px solid transparent;
+    height: 100%;
+  }
+  .kacheln a:hover { border-color: var(--linie-stark); }
+  .kacheln strong { font-family: var(--schrift-titel); font-size: 1.2em; }
+  h2 { font-size: 1.2em; margin-top: 2rem; }
+  ol li { margin-bottom: 0.4rem; }
+</style>

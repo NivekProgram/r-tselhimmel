@@ -1,0 +1,115 @@
+---
+/**
+ * „Geschafft“-Hinweis über dem Tagesrätsel: erscheint, sobald das heutige Rätsel erledigt ist,
+ * und verweist auf ein passendes Buch. Nur auf den Tagesseiten (nicht im Archiv) einbinden.
+ */
+import { ladeBuecher } from '../lib/daten';
+
+interface Props {
+  spiel: 'woertchen' | 'wortgruppen' | 'sudoku' | 'kreuzwortraetsel';
+  name: string;
+}
+const { spiel, name } = Astro.props;
+const buecher = ladeBuecher();
+const buch = buecher.find((b) => b.zeigeBei.includes(spiel)) ?? buecher[0];
+---
+<aside class="geschafft" data-geschafft={spiel} data-name={name} hidden aria-live="polite">
+  <div class="geschafft-text">
+    <p class="geschafft-titel"><span aria-hidden="true">✓</span> <span data-geschafft-titel>Für heute geschafft!</span></p>
+    <p data-geschafft-zeile>Morgen ab 0 Uhr wartet ein neues {name} auf dich.</p>
+  </div>
+  {buch && (
+    <a class="geschafft-buch" href={buch.link} rel="noopener" target="_blank">
+      <img src={buch.cover} alt={buch.coverAlt ?? `Cover: ${buch.titel}`} width="64" height="96" loading="lazy" decoding="async" />
+      <span>
+        <span class="vorzeile">Nicht bis morgen warten?</span>
+        <strong>{buch.titel}</strong>
+        <span class="los">Mehr Rätsel im Buch →<span class="nur-screenreader"> (öffnet Amazon in neuem Tab)</span></span>
+      </span>
+    </a>
+  )}
+</aside>
+
+<script>
+  import { lesen } from '../lib/speicher';
+  import { berlinDatum } from '../lib/tag';
+
+  function pruefe(): void {
+    const el = document.querySelector<HTMLElement>('[data-geschafft]');
+    if (!el) return;
+    const spiel = el.dataset.geschafft!;
+    const heute = berlinDatum();
+    const fertig = (k: string) => lesen<{ fertig?: boolean } | null>(k, null)?.fertig === true;
+    if (spiel === 'sudoku') {
+      const n = ['leicht', 'mittel', 'schwer'].filter((s) => fertig(`sudoku:spiel:${heute}:${s}`)).length;
+      if (n === 0) return;
+      el.querySelector('[data-geschafft-titel]')!.textContent =
+        n === 3 ? 'Alle drei Sudokus geschafft!' : `${n} von 3 Sudokus geschafft!`;
+      el.querySelector('[data-geschafft-zeile]')!.textContent =
+        n === 3 ? 'Morgen ab 0 Uhr gibt es drei neue.' : 'Die übrigen Stufen warten noch – oder morgen gibt es drei neue.';
+    } else if (!fertig(`${spiel}:spiel:${heute}`)) {
+      return;
+    }
+    el.hidden = false;
+  }
+  pruefe();
+  document.addEventListener('raetsel-fertig', pruefe);
+</script>
+
+<style>
+  .geschafft {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+    margin: 0 0 1rem;
+    padding: 0.9rem 1rem;
+    border-radius: var(--radius);
+    background: var(--mint);
+    border: 1.5px solid var(--richtig-rand);
+  }
+  .geschafft[hidden] {
+    display: none;
+  }
+  .geschafft p {
+    margin: 0;
+  }
+  .geschafft-titel {
+    font-family: var(--schrift-titel);
+    font-weight: 800;
+    font-size: 1.15em;
+  }
+  .geschafft-buch {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-klein);
+    background: var(--flaeche);
+    color: var(--text);
+    text-decoration: none;
+    border: 1.5px solid var(--linie);
+  }
+  .geschafft-buch:hover {
+    border-color: var(--akzent);
+  }
+  .geschafft-buch img {
+    border-radius: 4px;
+    background: var(--lavendel);
+    flex-shrink: 0;
+  }
+  .geschafft-buch > span {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+  .vorzeile {
+    font-size: 0.85em;
+    color: var(--text-leise);
+  }
+  .los {
+    color: var(--akzent);
+    font-weight: 700;
+  }
+</style>

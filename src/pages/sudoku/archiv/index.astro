@@ -8,8 +8,8 @@ import { brotkrumen } from '../../../lib/seo';
 const site = Astro.site!;
 ---
 <Basis
-  titel="Sudoku-Archiv – alle bisherigen Tages-Sudokus"
-  beschreibung="Alle bisherigen Tages-Sudokus zum Nachspielen oder Ausdrucken – jeweils in Leicht, Mittel und Schwer."
+  titel="Sudoku-Archiv – alle Lösungen & bisherigen Tages-Sudokus"
+  beschreibung="Alle bisherigen Tages-Sudokus mit Lösung in leicht, mittel und schwer – kostenlos nachspielen oder ausdrucken."
   schema={[brotkrumen(site, [{ name: 'Sudoku', pfad: '/sudoku/' }, { name: 'Archiv', pfad: '/sudoku/archiv/' }])]}
 >
   <div class="huelle">

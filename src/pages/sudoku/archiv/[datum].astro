@@ -2,6 +2,8 @@
 import type { GetStaticPaths } from 'astro';
 import Basis from '../../../layouts/Basis.astro';
 import Sudoku from '../../../components/sudoku/Sudoku.astro';
+import Loesung from '../../../components/Loesung.astro';
+import { erzeugeSudoku, STUFEN, STUFEN_NAME } from '../../../lib/sudoku/generator';
 import Buchkasten from '../../../components/Buchkasten.astro';
 import Brotkrumen from '../../../components/Brotkrumen.astro';
 import { archivSudokuDaten } from '../../../lib/veroeffentlichung';
@@ -19,10 +21,11 @@ export const getStaticPaths = (() => {
 const { datum } = Astro.params as { datum: string };
 const { vorher, nachher } = Astro.props;
 const lesbar = datumLesbar(datum);
+const sudokus = STUFEN.map((s) => ({ s, z: erzeugeSudoku(datum, s) }));
 const site = Astro.site!;
 ---
 <Basis
-  titel={`Sudoku vom ${lesbar} (Nr. ${nummerFuerDatum(datum)})`}
+  titel={`Sudoku Lösung vom ${lesbar} – leicht, mittel, schwer`}
   beschreibung={`Die Sudokus vom ${lesbar} in Leicht, Mittel und Schwer – online spielen oder ausdrucken.`}
   schema={[brotkrumen(site, [
     { name: 'Sudoku', pfad: '/sudoku/' },
@@ -33,6 +36,23 @@ const site = Astro.site!;
   <div class="huelle">
     <Brotkrumen schritte={[{ name: 'Sudoku', pfad: '/sudoku/' }, { name: 'Archiv', pfad: '/sudoku/archiv/' }, { name: lesbar }]} />
     <Sudoku datum={datum} />
+    <Loesung titel={`Sudoku-Lösungen vom ${lesbar} anzeigen`}>
+      <div class="sudoku-loesungen">
+        {sudokus.map(({ s, z }) => (
+          <figure>
+            <figcaption><strong>{STUFEN_NAME[s]}</strong></figcaption>
+            <table aria-label={`Lösung ${STUFEN_NAME[s]}`}>
+              <tbody>
+                {Array.from({ length: 9 }, (_, r) => (
+                  <tr>{Array.from({ length: 9 }, (_, c) => <td class={z.vorgabe[r * 9 + c] ? 'v' : ''}>{z.loesung[r * 9 + c]}</td>)}</tr>
+                ))}
+              </tbody>
+            </table>
+          </figure>
+        ))}
+      </div>
+      <p class="leise">Grau hinterlegt: vorgegebene Zahlen.</p>
+    </Loesung>
     <nav class="blaettern" aria-label="Weitere Archiv-Rätsel">
       {vorher ? <a href={`/sudoku/archiv/${vorher}/`}>← {datumLesbar(vorher)}</a> : <span></span>}
       {nachher ? <a href={`/sudoku/archiv/${nachher}/`}>{datumLesbar(nachher)} →</a> : <a href="/sudoku/">Heutige Sudokus →</a>}
@@ -41,6 +61,14 @@ const site = Astro.site!;
   </div>
 </Basis>
 <style>
+  .sudoku-loesungen {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+  }
+  .sudoku-loesungen figure {
+    margin: 0;
+  }
   .blaettern {
     display: flex;
     justify-content: space-between;

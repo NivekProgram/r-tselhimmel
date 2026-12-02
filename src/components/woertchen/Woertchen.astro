@@ -1,6 +1,7 @@
 ---
 import '../../styles/spiele.css';
 import Icon from '../Icon.astro';
+import GeschafftHinweis from '../GeschafftHinweis.astro';
 import { MAX_VERSUCHE, WORTLAENGE } from '../../lib/woertchen/bewertung';
 import { datumLesbar, nummerFuerDatum } from '../../lib/tag';
 
@@ -39,6 +40,7 @@ const tastatur = [
     </div>
   </div>
 
+  {modus === 'heute' && <GeschafftHinweis spiel="woertchen" name="Wörtchen" />}
   <p class="hinweisband" data-hinweis hidden></p>
 
   <div class="brett" data-brett role="group" aria-label="Spielfeld">
@@ -85,7 +87,6 @@ const tastatur = [
     )}
     <div class="weiter-links">
       <a href="/wortgruppen/">Wortgruppen spielen</a>
-      <a href="/woertchen/archiv/">Archiv</a>
     </div>
   </div>
 

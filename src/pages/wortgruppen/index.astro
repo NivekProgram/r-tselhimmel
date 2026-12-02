@@ -1,15 +1,16 @@
 ---
 import Basis from '../../layouts/Basis.astro';
 import Wortgruppen from '../../components/wortgruppen/Wortgruppen.astro';
+import Faq from '../../components/Faq.astro';
 import Buchkasten from '../../components/Buchkasten.astro';
 import { spielSchema, brotkrumen } from '../../lib/seo';
 
 const beschreibung =
-  'Wortgruppen: Sortiere jeden Tag 16 deutsche Wörter in 4 Gruppen à 4. Ein kniffliges Denkspiel – kostenlos, ohne Anmeldung, mit großer Schrift.';
+  'Wortgruppen: Finde täglich vier Gruppen à vier Wörter – kostenloses Denkspiel auf Deutsch, ohne Anmeldung, mit großer Schrift für Senioren. Lösungen vergangener Tage im Archiv.';
 const site = Astro.site!;
 ---
 <Basis
-  titel="Wortgruppen – das tägliche Sortier-Rätsel"
+  titel="Wortgruppen – tägliches Wörter-Rätsel kostenlos online"
   beschreibung={beschreibung}
   schema={[spielSchema(site, '/wortgruppen/', 'Wortgruppen', beschreibung), brotkrumen(site, [{ name: 'Wortgruppen', pfad: '/wortgruppen/' }])]}
 >
@@ -28,6 +29,24 @@ const site = Astro.site!;
       </p>
     </section>
 
+    <Faq fragen={[
+      {
+        "frage": "Wie funktioniert Wortgruppen?",
+        "antwort": "Du siehst 16 Wörter und suchst vier Gruppen mit je vier Wörtern, die etwas gemeinsam haben. Du darfst dich viermal irren."
+      },
+      {
+        "frage": "Ist Wortgruppen kostenlos und ohne Anmeldung?",
+        "antwort": "Ja, das Rätsel ist kostenlos, ohne Anmeldung und ohne App spielbar – jeden Tag ein neues."
+      },
+      {
+        "frage": "Wo finde ich die Lösung?",
+        "antwort": "Nach dem Spiel werden alle Gruppen aufgedeckt. Die Lösungen vergangener Tage findest du im Archiv."
+      },
+      {
+        "frage": "Ist das Rätsel für Senioren geeignet?",
+        "antwort": "Ja. Große Schrift, hoher Kontrast und große Tasten lassen sich jederzeit in den Einstellungen einschalten."
+      }
+    ]} />
     <Buchkasten kontext="wortgruppen" />
   </div>
 </Basis>

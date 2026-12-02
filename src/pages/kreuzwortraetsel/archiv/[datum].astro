@@ -2,6 +2,9 @@
 import type { GetStaticPaths } from 'astro';
 import Basis from '../../../layouts/Basis.astro';
 import Kreuzwort from '../../../components/kreuzwort/Kreuzwort.astro';
+import Loesung from '../../../components/Loesung.astro';
+import { erzeugeKreuzwort } from '../../../lib/kreuzwort/generator';
+import { ladeKreuzwortListe } from '../../../lib/daten';
 import Buchkasten from '../../../components/Buchkasten.astro';
 import Brotkrumen from '../../../components/Brotkrumen.astro';
 import { archivKreuzwortDaten } from '../../../lib/veroeffentlichung';
@@ -19,10 +22,11 @@ export const getStaticPaths = (() => {
 const { datum } = Astro.params as { datum: string };
 const { vorher, nachher } = Astro.props;
 const lesbar = datumLesbar(datum);
+const kw = erzeugeKreuzwort(datum, ladeKreuzwortListe().eintraege);
 const site = Astro.site!;
 ---
 <Basis
-  titel={`Kreuzworträtsel vom ${lesbar} (Nr. ${nummerFuerDatum(datum)})`}
+  titel={`Kreuzworträtsel Lösung vom ${lesbar} – alle Antworten`}
   beschreibung={`Das Kreuzworträtsel vom ${lesbar} – online lösen oder ausdrucken.`}
   schema={[brotkrumen(site, [
     { name: "Kreuzworträtsel", pfad: "/kreuzwortraetsel/" },
@@ -33,6 +37,18 @@ const site = Astro.site!;
   <div class="huelle">
     <Brotkrumen schritte={[{ name: "Kreuzworträtsel", pfad: "/kreuzwortraetsel/" }, { name: 'Archiv', pfad: '/kreuzwortraetsel/archiv/' }, { name: lesbar }]} />
     <Kreuzwort datum={datum} />
+    <Loesung titel={`Alle Lösungen vom ${lesbar} anzeigen`}>
+      {(['waagerecht', 'senkrecht'] as const).map((r) => (
+        <>
+          <h3>{r === 'waagerecht' ? 'Waagerecht' : 'Senkrecht'}</h3>
+          <ul>
+            {kw.woerter.filter((w) => w.richtung === r).map((w) => (
+              <li>{w.nr}. {w.frage}: <strong>{w.loesung}</strong></li>
+            ))}
+          </ul>
+        </>
+      ))}
+    </Loesung>
     <nav class="blaettern" aria-label="Weitere Archiv-Rätsel">
       {vorher ? <a href={`/kreuzwortraetsel/archiv/${vorher}/`}>← {datumLesbar(vorher)}</a> : <span></span>}
       {nachher ? <a href={`/kreuzwortraetsel/archiv/${nachher}/`}>{datumLesbar(nachher)} →</a> : <a href="/kreuzwortraetsel/">Heutiges Kreuzworträtsel →</a>}

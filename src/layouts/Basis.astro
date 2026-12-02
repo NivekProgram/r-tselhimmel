@@ -8,6 +8,7 @@ import Icon from '../components/Icon.astro';
 import Seitenwerbung from '../components/Seitenwerbung.astro';
 import AbschlussDialog from '../components/AbschlussDialog.astro';
 import { SEITENNAME, BESCHREIBUNG, AMAZON_HINWEIS, WERBUNG } from '../config';
+import { ladeBuecher } from '../lib/daten';
 
 interface Props {
   titel?: string;
@@ -22,7 +23,8 @@ interface Props {
 
 const { titel, beschreibung = BESCHREIBUNG, schema = [], keinIndex = false, werbung = true } = Astro.props;
 const adsense = WERBUNG.aktiv;
-const voll = titel ? `${titel} – ${SEITENNAME}` : `${SEITENNAME} – Tägliche Worträtsel auf Deutsch`;
+const mitAffiliate = ladeBuecher().some((b) => b.affiliate);
+const voll = titel ? `${titel} – ${SEITENNAME}` : `${SEITENNAME} – Kostenlose Rätsel online: täglich neu, ohne Anmeldung`;
 const kanonisch = new URL(Astro.url.pathname, Astro.site).href;
 const pfad = Astro.url.pathname;
 const aktiv = (p: string) => (pfad.startsWith(p) ? 'page' : undefined);
@@ -46,6 +48,12 @@ const jahr = new Date().getFullYear();
     <meta property="og:title" content={voll} />
     <meta property="og:description" content={beschreibung} />
     <meta property="og:url" content={kanonisch} />
+    <meta property="og:image" content={new URL('/og-bild.png', Astro.site).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Rätselhimmel – kostenlose Rätsel, jeden Tag neu" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="apple-touch-icon" href="/og-bild.png" />
     {schema.map((s) => (
       <script type="application/ld+json" is:inline set:html={JSON.stringify(s)} />
     ))}
@@ -119,11 +127,12 @@ const jahr = new Date().getFullYear();
           <a href="/lizenzen/">Lizenzen &amp; Quellen</a>
           <a href="/buchempfehlungen/">Buchempfehlungen</a>
           <a href="/kreuzwortraetsel-hilfe/">Kreuzworträtsel-Hilfe</a>
+          <a href="/raetsel-fuer-senioren/">Rätsel für Senioren</a>
+          <a href="/raetsel-fuer-kinder/">Rätsel für Kinder</a>
           {adsense && <button type="button" class="link-knopf" data-datenschutz-einstellungen>Datenschutz-Einstellungen</button>}
         </nav>
         <p class="leise klein">
-          © {jahr} {SEITENNAME} · {adsense ? 'Kostenlos dank Werbung, ohne Anmeldung.' : 'Ohne Werbebanner, ohne Tracking, ohne Anmeldung.'}<br />
-          {AMAZON_HINWEIS}
+          © {jahr} {SEITENNAME} · {adsense ? 'Kostenlos dank Werbung, ohne Anmeldung.' : 'Ohne Werbebanner, ohne Tracking, ohne Anmeldung.'}{mitAffiliate && <><br />{AMAZON_HINWEIS}</>}
         </p>
       </div>
     </footer>

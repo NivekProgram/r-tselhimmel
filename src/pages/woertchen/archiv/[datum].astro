@@ -2,6 +2,8 @@
 import type { GetStaticPaths } from 'astro';
 import Basis from '../../../layouts/Basis.astro';
 import Woertchen from '../../../components/woertchen/Woertchen.astro';
+import Loesung from '../../../components/Loesung.astro';
+import { ladeWortlisten } from '../../../lib/daten';
 import Buchkasten from '../../../components/Buchkasten.astro';
 import Brotkrumen from '../../../components/Brotkrumen.astro';
 import { archivWoertchenDaten } from '../../../lib/veroeffentlichung';
@@ -19,11 +21,13 @@ export const getStaticPaths = (() => {
 const { datum } = Astro.params as { datum: string };
 const { vorher, nachher } = Astro.props;
 const lesbar = datumLesbar(datum);
+const { loesungen } = ladeWortlisten();
+const loesung = loesungen[(nummerFuerDatum(datum) - 1) % loesungen.length].toUpperCase();
 const site = Astro.site!;
 ---
 <Basis
-  titel={`Wörtchen vom ${lesbar} (Nr. ${nummerFuerDatum(datum)})`}
-  beschreibung={`Spiel das Wörtchen vom ${lesbar} nach: Errate das deutsche Wort mit 5 Buchstaben in 6 Versuchen.`}
+  titel={`Wörtchen Lösung vom ${lesbar} (Nr. ${nummerFuerDatum(datum)}) – nachspielen`}
+  beschreibung={`Wörtchen vom ${lesbar}: kostenlos nachspielen und die Lösung des Worträtsels mit 5 Buchstaben anzeigen.`}
   schema={[brotkrumen(site, [
     { name: 'Wörtchen', pfad: '/woertchen/' },
     { name: 'Archiv', pfad: '/woertchen/archiv/' },
@@ -33,6 +37,10 @@ const site = Astro.site!;
   <div class="huelle">
     <Brotkrumen schritte={[{ name: 'Wörtchen', pfad: '/woertchen/' }, { name: 'Archiv', pfad: '/woertchen/archiv/' }, { name: lesbar }]} />
     <Woertchen datum={datum} />
+    <Loesung titel={`Lösung vom ${lesbar} anzeigen`}>
+      <p>Das gesuchte Wort am {lesbar} war:</p>
+      <span class="wort-kaesten" aria-label={loesung}>{[...loesung].map((b) => <span aria-hidden="true">{b}</span>)}</span>
+    </Loesung>
     <nav class="blaettern" aria-label="Weitere Archiv-Rätsel">
       {vorher ? <a href={`/woertchen/archiv/${vorher}/`}>← {datumLesbar(vorher)}</a> : <span></span>}
       {nachher ? <a href={`/woertchen/archiv/${nachher}/`}>{datumLesbar(nachher)} →</a> : <a href="/woertchen/">Heutiges Rätsel →</a>}
