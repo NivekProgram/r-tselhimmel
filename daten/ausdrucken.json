@@ -1,0 +1,41 @@
+{
+  "_hinweis": "Kategorien und PDFs für 'Rätsel zum Ausdrucken'. Lege die PDF-Dateien in public/pdf/<kategorie>/ ab und trage hier den Pfad ein, z. B. \"/pdf/sudoku/sudoku-leicht-01.pdf\". Einträge ohne 'pdf' erscheinen als 'Bald verfügbar'.",
+  "kategorien": [
+    {
+      "slug": "senioren-grossdruck",
+      "titel": "Senioren-Großdruck",
+      "kurz": "Extra große Schrift, klare Linien",
+      "beschreibung": "Rätsel in besonders großer, gut lesbarer Schrift – angenehm für die Augen und ideal für Seniorinnen und Senioren, auch in Pflege- und Betreuungseinrichtungen.",
+      "farbe": "pfirsich",
+      "raetsel": [
+        { "titel": "Großdruck-Rätselmix 1", "beschreibung": "Bald verfügbar" },
+        { "titel": "Großdruck-Rätselmix 2", "beschreibung": "Bald verfügbar" },
+        { "titel": "Großdruck-Wortsuche", "beschreibung": "Bald verfügbar" }
+      ]
+    },
+    {
+      "slug": "wortsuche",
+      "titel": "Wortsuche",
+      "kurz": "Versteckte Wörter im Buchstabengitter",
+      "beschreibung": "Finde die versteckten Wörter waagerecht, senkrecht und diagonal. Für Kinder und Erwachsene, in verschiedenen Schwierigkeitsstufen.",
+      "farbe": "mint",
+      "raetsel": [
+        { "titel": "Wortsuche: Tiere", "schwierigkeit": "leicht" },
+        { "titel": "Wortsuche: Garten", "schwierigkeit": "mittel" },
+        { "titel": "Wortsuche: Jahreszeiten", "schwierigkeit": "mittel" }
+      ]
+    },
+    {
+      "slug": "sudoku",
+      "titel": "Sudoku",
+      "kurz": "Zahlenrätsel von leicht bis knifflig",
+      "beschreibung": "Klassische 9×9-Sudokus zum Ausdrucken – jeweils mit Lösung auf der zweiten Seite.",
+      "farbe": "lavendel",
+      "raetsel": [
+        { "titel": "Sudoku leicht", "schwierigkeit": "leicht" },
+        { "titel": "Sudoku mittel", "schwierigkeit": "mittel" },
+        { "titel": "Sudoku schwer", "schwierigkeit": "schwer" }
+      ]
+    }
+  ]
+}

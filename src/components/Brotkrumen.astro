@@ -1,0 +1,31 @@
+---
+interface Props { schritte: { name: string; pfad?: string }[] }
+const { schritte } = Astro.props;
+---
+<nav class="brotkrumen" aria-label="Du bist hier">
+  <ol>
+    <li><a href="/">Start</a></li>
+    {schritte.map((s) => (
+      <li>{s.pfad ? <a href={s.pfad}>{s.name}</a> : <span aria-current="page">{s.name}</span>}</li>
+    ))}
+  </ol>
+</nav>
+<style>
+  .brotkrumen ol {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 0;
+    margin: 1rem 0 0;
+    padding: 0;
+    font-size: 0.9em;
+    color: var(--text-leise);
+  }
+  .brotkrumen li + li::before {
+    content: '›';
+    margin: 0 0.5rem;
+  }
+  .brotkrumen a {
+    color: var(--text-leise);
+  }
+</style>

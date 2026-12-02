@@ -1,0 +1,22 @@
+---
+import Basis from '../../../layouts/Basis.astro';
+import ArchivListe from '../../../components/ArchivListe.astro';
+import Brotkrumen from '../../../components/Brotkrumen.astro';
+import { archivWortgruppen } from '../../../lib/veroeffentlichung';
+import { brotkrumen } from '../../../lib/seo';
+
+const site = Astro.site!;
+---
+<Basis
+  titel="Wortgruppen-Archiv – alle bisherigen Rätsel"
+  beschreibung="Alle bisherigen Wortgruppen-Rätsel zum Nachspielen: 16 Wörter, 4 Gruppen – Tag für Tag."
+  schema={[brotkrumen(site, [{ name: 'Wortgruppen', pfad: '/wortgruppen/' }, { name: 'Archiv', pfad: '/wortgruppen/archiv/' }])]}
+>
+  <div class="huelle">
+    <Brotkrumen schritte={[{ name: 'Wortgruppen', pfad: '/wortgruppen/' }, { name: 'Archiv' }]} />
+    <h1 class="titel">Wortgruppen-Archiv</h1>
+    <p>Hier kannst du alle vergangenen Wortgruppen-Rätsel nachspielen. Archiv-Rätsel zählen nicht für deine Statistik und Serie.</p>
+    <ArchivListe spiel="wortgruppen" daten={archivWortgruppen().map((r) => r.datum)} />
+  </div>
+</Basis>
+<style>.titel { margin-top: 1rem; }</style>

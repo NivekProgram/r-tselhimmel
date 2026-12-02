@@ -1,0 +1,46 @@
+{
+  "datum": "2027-01-11",
+  "status": "entwurf",
+  "gruppen": [
+    {
+      "name": "Schulsachen",
+      "schwierigkeit": 1,
+      "woerter": [
+        "HEFT",
+        "LINEAL",
+        "RADIERGUMMI",
+        "FÜLLER"
+      ]
+    },
+    {
+      "name": "Schulfächer",
+      "schwierigkeit": 2,
+      "woerter": [
+        "MATHE",
+        "DEUTSCH",
+        "SPORT",
+        "ERDKUNDE"
+      ]
+    },
+    {
+      "name": "Brettspiele",
+      "schwierigkeit": 3,
+      "woerter": [
+        "SCHACH",
+        "DAME",
+        "MÜHLE",
+        "HALMA"
+      ]
+    },
+    {
+      "name": "___stück",
+      "schwierigkeit": 4,
+      "woerter": [
+        "KUNST",
+        "FRÜH",
+        "SCHMUCK",
+        "MEISTER"
+      ]
+    }
+  ]
+}

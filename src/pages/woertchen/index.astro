@@ -1,0 +1,43 @@
+---
+import Basis from '../../layouts/Basis.astro';
+import Woertchen from '../../components/woertchen/Woertchen.astro';
+import Buchkasten from '../../components/Buchkasten.astro';
+import { spielSchema, brotkrumen } from '../../lib/seo';
+
+const beschreibung =
+  'Wörtchen: Errate jeden Tag ein neues deutsches Wort mit 5 Buchstaben in 6 Versuchen. Kostenlos, ohne Anmeldung, mit großer Schrift und Farbenblind-Modus.';
+const site = Astro.site!;
+---
+<Basis
+  titel="Wörtchen – das tägliche Worträtsel"
+  beschreibung={beschreibung}
+  schema={[spielSchema(site, '/woertchen/', 'Wörtchen', beschreibung), brotkrumen(site, [{ name: 'Wörtchen', pfad: '/woertchen/' }])]}
+>
+  <div class="huelle">
+    <Woertchen />
+
+    <section class="info">
+      <h2>Was ist Wörtchen?</h2>
+      <p>
+        Wörtchen ist ein tägliches Worträtsel: Du suchst ein deutsches Wort mit fünf Buchstaben und hast
+        sechs Versuche. Nach jedem Versuch siehst du, welche Buchstaben an der richtigen Stelle stehen
+        (●), welche im Wort vorkommen (○) und welche nicht (✕). Die Zeichen helfen auch, wenn du Farben
+        schlecht unterscheiden kannst.
+      </p>
+      <p>
+        Jeden Tag um Mitternacht gibt es ein neues Wort – für alle dasselbe. Verpasste Tage findest du im <a href="/woertchen/archiv/">Wörtchen-Archiv</a>.
+      </p>
+    </section>
+
+    <Buchkasten kontext="woertchen" />
+  </div>
+</Basis>
+
+<style>
+  .info {
+    margin-top: 2.5rem;
+  }
+  .info h2 {
+    font-size: 1.15em;
+  }
+</style>

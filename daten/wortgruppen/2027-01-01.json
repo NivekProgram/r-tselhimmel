@@ -1,0 +1,46 @@
+{
+  "datum": "2027-01-01",
+  "status": "entwurf",
+  "gruppen": [
+    {
+      "name": "Himmelskörper",
+      "schwierigkeit": 1,
+      "woerter": [
+        "STERN",
+        "KOMET",
+        "PLANET",
+        "ASTEROID"
+      ]
+    },
+    {
+      "name": "Silvester",
+      "schwierigkeit": 2,
+      "woerter": [
+        "RAKETE",
+        "FEUERWERK",
+        "LUFTSCHLANGE",
+        "WUNDERKERZE"
+      ]
+    },
+    {
+      "name": "Glücksbringer",
+      "schwierigkeit": 3,
+      "woerter": [
+        "KLEEBLATT",
+        "HUFEISEN",
+        "MARIENKÄFER",
+        "FLIEGENPILZ"
+      ]
+    },
+    {
+      "name": "___schein",
+      "schwierigkeit": 4,
+      "woerter": [
+        "KERZE",
+        "GUT",
+        "AUGE",
+        "LICHT"
+      ]
+    }
+  ]
+}

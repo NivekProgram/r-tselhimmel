@@ -1,0 +1,51 @@
+---
+import Textseite from '../components/Textseite.astro';
+---
+<Textseite titel="Lizenzen & Quellen" beschreibung="Quellen und Lizenzen der Wortlisten und Schriftarten von Rätselhimmel">
+  <h2>Wortlisten für Wörtchen</h2>
+  <p>
+    Die Wortlisten (Lösungswörter und erlaubte Rateversuche) wurden aus <strong>wordfreq</strong> von
+    Robyn Speer abgeleitet und von Hand ausgewählt:
+    <a href="https://github.com/rspeer/wordfreq">github.com/rspeer/wordfreq</a>
+    (Robyn Speer, 2022, rspeer/wordfreq: v3.0, Zenodo,
+    <a href="https://doi.org/10.5281/zenodo.7199437">doi.org/10.5281/zenodo.7199437</a>).
+    Die Daten von wordfreq stehen unter der Lizenz
+    <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">Creative Commons Namensnennung – Weitergabe unter gleichen Bedingungen 4.0 (CC BY-SA 4.0)</a>.
+  </p>
+  <p>wordfreq enthält unter anderem Daten aus diesen Quellen:</p>
+  <ul>
+    <li>
+      SUBTLEX-DE von Marc Brysbaert et al. (Brysbaert, M., Buchmeier, M., Conrad, M., Jacobs, A. M., Bölte, J.
+      &amp; Böhl, A. (2011). The word frequency effect. Experimental Psychology, 58, 412–424).
+      SUBTLEX ist frei verfügbare Datenbasis.
+    </li>
+    <li>OPUS OpenSubtitles 2018, basierend auf dem <a href="https://www.opensubtitles.org/">OpenSubtitles</a>-Projekt</li>
+    <li><a href="https://www.wikipedia.org/">Wikipedia</a>, die freie Enzyklopädie</li>
+    <li>ParaCrawl (<a href="https://paracrawl.eu/">paracrawl.eu</a>)</li>
+    <li>Google Books Ngrams (<a href="http://books.google.com/ngrams">books.google.com/ngrams</a>)</li>
+    <li>Leeds Internet Corpus (University of Leeds, Centre for Translation Studies)</li>
+  </ul>
+  <p>
+    Zur Kontrolle der Rechtschreibung wurde das Hunspell-Wörterbuch <em>de_DE</em> (igerman98, Björn Jacke)
+    als Filter verwendet.
+  </p>
+  <p>
+    <strong>Die Wortlisten von Rätselhimmel stehen ebenfalls unter CC BY-SA 4.0.</strong> Du darfst sie unter
+    denselben Bedingungen weiterverwenden:
+    <a href="/daten/woertchen.json">Wortliste herunterladen</a>
+    (Lösungswörter darin leicht verschlüsselt, damit niemand aus Versehen gespoilert wird).
+  </p>
+
+  <h2>Rätsel</h2>
+  <p>Die Wortgruppen-Rätsel und alle Texte sind eigene Werke von Rätselhimmel. Alle Rechte vorbehalten.</p>
+
+  <h2>Schriftarten</h2>
+  <ul>
+    <li><strong>Nunito</strong> von Vernon Adams u. a. – SIL Open Font License 1.1</li>
+    <li><strong>Atkinson Hyperlegible</strong> vom Braille Institute of America – SIL Open Font License 1.1</li>
+  </ul>
+  <p>Beide Schriften werden von unserem eigenen Server geladen, nicht von Google.</p>
+
+  <h2>Software</h2>
+  <p>Gebaut mit <a href="https://astro.build/">Astro</a> (MIT-Lizenz).</p>
+</Textseite>

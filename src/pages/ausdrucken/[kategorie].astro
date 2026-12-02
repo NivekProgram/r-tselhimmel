@@ -1,0 +1,88 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Basis from '../../layouts/Basis.astro';
+import Buchkasten from '../../components/Buchkasten.astro';
+import Brotkrumen from '../../components/Brotkrumen.astro';
+import Icon from '../../components/Icon.astro';
+import { ladeAusdrucken, type DruckKategorie } from '../../lib/daten';
+import { brotkrumen } from '../../lib/seo';
+
+export const getStaticPaths = (() =>
+  ladeAusdrucken().map((k) => ({ params: { kategorie: k.slug }, props: { k } }))) satisfies GetStaticPaths;
+
+const { k } = Astro.props as { k: DruckKategorie };
+const site = Astro.site!;
+---
+<Basis
+  titel={`${k.titel} – Rätsel zum Ausdrucken`}
+  beschreibung={k.beschreibung}
+  schema={[brotkrumen(site, [{ name: 'Ausdrucken', pfad: '/ausdrucken/' }, { name: k.titel, pfad: `/ausdrucken/${k.slug}/` }])]}
+>
+  <div class="huelle-weit">
+    <Brotkrumen schritte={[{ name: 'Rätsel zum Ausdrucken', pfad: '/ausdrucken/' }, { name: k.titel }]} />
+    <h1 class="titel">{k.titel}</h1>
+    <p class="einleitung">{k.beschreibung}</p>
+    <ul class="liste">
+      {k.raetsel.map((r) => (
+        <li class={`blatt ${r.pdf ? '' : 'platzhalter'}`}>
+          <span class={`vorschau pastell-${k.farbe}`} aria-hidden="true">
+            {r.vorschaubild ? <img src={r.vorschaubild} alt="" loading="lazy" /> : <Icon name="drucker" />}
+          </span>
+          <span class="b-titel">{r.titel}</span>
+          {r.schwierigkeit && <span class="leise">Schwierigkeit: {r.schwierigkeit}</span>}
+          {r.pdf ? (
+            <a class="knopf" href={r.pdf} download>PDF herunterladen{r.seiten ? ` (${r.seiten} S.)` : ''}</a>
+          ) : (
+            <span class="bald">Bald verfügbar</span>
+          )}
+        </li>
+      ))}
+    </ul>
+    <p class="leise tipp">Tipp: Beim Drucken „An Seite anpassen“ wählen. Die Rätsel sind für DIN A4 gestaltet.</p>
+    <div class="huelle buecher"><Buchkasten kontext="ausdrucken" /></div>
+  </div>
+</Basis>
+<style>
+  .titel { margin-top: 1rem; }
+  .einleitung { max-width: 42rem; }
+  .liste {
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  }
+  .blatt {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 1rem;
+    border: 1.5px solid var(--linie);
+    border-radius: var(--radius);
+  }
+  .vorschau {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 210 / 297;
+    border-radius: var(--radius-klein);
+    margin-bottom: 0.4rem;
+    overflow: hidden;
+  }
+  .vorschau :global(svg) { width: 2.5rem; height: 2.5rem; opacity: 0.6; }
+  .vorschau img { width: 100%; height: 100%; object-fit: cover; }
+  .b-titel { font-weight: 700; }
+  .bald {
+    align-self: flex-start;
+    margin-top: 0.4rem;
+    padding: 0.2rem 0.7rem;
+    border-radius: 999px;
+    background: var(--grund-sanft);
+    border: 1px dashed var(--linie-stark);
+    font-size: 0.9em;
+  }
+  .blatt .knopf { margin-top: 0.4rem; }
+  .tipp { margin-top: 1.5rem; }
+  .buecher { padding-inline: 0; margin-inline: 0; }
+</style>

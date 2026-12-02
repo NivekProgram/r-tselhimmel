@@ -1,0 +1,24 @@
+---
+import Basis from '../layouts/Basis.astro';
+import Brotkrumen from './Brotkrumen.astro';
+interface Props { titel: string; beschreibung?: string; keinIndex?: boolean }
+const { titel, beschreibung, keinIndex } = Astro.props;
+---
+<Basis titel={titel} beschreibung={beschreibung} keinIndex={keinIndex}>
+  <article class="huelle prosa">
+    <Brotkrumen schritte={[{ name: titel }]} />
+    <h1>{titel}</h1>
+    <slot />
+  </article>
+</Basis>
+<style>
+  .prosa h1 { margin-top: 1rem; }
+  .prosa :global(h2) { margin-top: 2rem; }
+  .prosa :global(.platzhalter) {
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius-klein);
+    background: var(--butter);
+    border: 1.5px dashed var(--linie-stark);
+  }
+  .prosa :global(li) { margin-bottom: 0.4rem; }
+</style>

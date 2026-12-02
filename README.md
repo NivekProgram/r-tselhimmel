@@ -1,0 +1,198 @@
+# Rätselhimmel
+
+Deutsches Rätselportal für Kinder, Erwachsene und Senioren: jeden Tag neue Worträtsel, ohne Werbebanner,
+ohne Tracking, ohne Anmeldung.
+
+- **Wörtchen**: Errate ein deutsches Wort mit 5 Buchstaben in 6 Versuchen.
+- **Wortgruppen**: Sortiere 16 Wörter in 4 Gruppen à 4.
+- **Rätsel zum Ausdrucken**: Großdruck, Wortsuche und Sudoku als PDF.
+- **Buch-Hinweise**: dezente Hinweise auf deine Rätselbücher (Amazon KDP).
+
+Technik: [Astro](https://astro.build) mit TypeScript, rein statisch. Es gibt keinen Server und keine Datenbank.
+Spielstände liegen nur im Browser (localStorage).
+
+---
+
+## 1. Starten
+
+Voraussetzung ist **Node.js 22** ([nodejs.org](https://nodejs.org), die LTS-Version).
+
+```bash
+npm install
+```
+
+```bash
+npm run dev
+```
+
+Danach öffnest du <http://localhost:4321>.
+
+Im Entwicklungsmodus siehst du **auch Entwürfe und künftige Rätsel**. Mit `?datum=` springst du zu einem bestimmten Tag:
+
+- `http://localhost:4321/wortgruppen/?datum=2027-01-05`
+- `http://localhost:4321/woertchen/?datum=2027-01-05`
+
+So prüfst du jedes Rätsel, bevor du es freigibst.
+
+## 2. Testen und bauen
+
+| Befehl | Was passiert |
+|---|---|
+| `npm test` | Unit-Tests (Bewertung inkl. doppelter Buchstaben, Datum/Zeitzone, Statistik, Wortgruppen, Wortlisten, Teilen) |
+| `npm run pruefen` | Prüft alle Wortgruppen-Rätsel in `daten/wortgruppen/` |
+| `npm run build` | Prüft die Rätsel und baut die fertige Website nach `dist/` |
+| `npm run preview` | Zeigt den fertigen Build lokal an, also so wie online |
+
+Hat ein Rätsel einen Fehler, bricht `npm run build` ab. So geht nichts Kaputtes online.
+
+## 3. Neue Wortgruppen-Rätsel eintragen
+
+Pro Tag gibt es eine Datei `daten/wortgruppen/JJJJ-MM-TT.json`:
+
+```json
+{
+  "datum": "2027-01-15",
+  "status": "entwurf",
+  "gruppen": [
+    { "name": "Obst", "schwierigkeit": 1, "woerter": ["APFEL", "BIRNE", "KIRSCHE", "PFLAUME"] },
+    { "name": "…", "schwierigkeit": 2, "woerter": ["…", "…", "…", "…"] },
+    { "name": "…", "schwierigkeit": 3, "woerter": ["…", "…", "…", "…"] },
+    { "name": "…", "schwierigkeit": 4, "woerter": ["…", "…", "…", "…"] }
+  ]
+}
+```
+
+**Regeln** (das Prüfskript kontrolliert sie):
+
+- Der Dateiname muss zum `datum` passen.
+- Genau 4 Gruppen mit je 4 Wörtern, also 16 **verschiedene** Wörter.
+- Jede `schwierigkeit` (1 = leicht/gelb, 2 = mittel/grün, 3 = knifflig/blau, 4 = um die Ecke gedacht/lila) kommt genau einmal vor.
+- `status` ist entweder `"entwurf"` oder `"freigegeben"`. **Online erscheint nur „freigegeben“.**
+- Wörter mit mehr als 14 Zeichen erzeugen einen Hinweis, weil sie auf kleinen Handys eng werden.
+
+**Wichtig beim Ausdenken:** Es darf nur **eine** gültige Aufteilung geben. Passt ein Wort in zwei Gruppen,
+muss die andere Gruppe auch ohne dieses Wort vollständig sein. Sonst ist das Rätsel unfair.
+
+**Ablauf:**
+
+1. Datei anlegen mit `"status": "entwurf"`.
+2. Mit `npm run dev` und `?datum=…` durchspielen.
+3. `"status": "freigegeben"` setzen.
+4. `npm run pruefen` ausführen, dann committen und pushen.
+
+Online erscheint ein Rätsel frühestens an seinem Tag. Im Archiv steht es ab dem Folgetag.
+
+## 4. Wörtchen-Wortlisten
+
+- `daten/woertchen/loesungen.txt` enthält die Lösungswörter. **Die Reihenfolge ist der Spielplan:**
+  Zeile 1 gehört zum 1. Januar 2027, Zeile 2 zum 2. Januar und so weiter. Aktuell sind es 862 Wörter, das reicht etwa bis Mai 2029.
+  Danach beginnt die Liste von vorn.
+  - Neue Wörter hängst du **nur unten an**.
+  - Wörter vergangener Tage änderst oder löschst du **nicht**, sonst ändern sich die Archiv-Rätsel.
+  - Künftige Wörter darfst du austauschen. Ein Austausch an Ort und Stelle verschiebt nichts.
+- `daten/woertchen/erlaubt.txt` enthält zusätzlich erlaubte Rateversuche. Alle Lösungswörter sind automatisch erlaubt.
+- Format beider Dateien: ein Wort pro Zeile, Kleinbuchstaben, a–z, ä, ö, ü, **kein ß**. Zeilen mit `#` sind Kommentare.
+- `npm test` prüft das Format, doppelte Wörter und den Vorrat.
+
+**Quelle und Lizenz:** Die Listen sind aus [wordfreq](https://github.com/rspeer/wordfreq) von Robyn Speer abgeleitet
+(Daten unter **CC BY-SA 4.0**). Hunspell `de_DE` diente als Rechtschreibfilter, die Lösungswörter habe ich von Hand ausgewählt.
+Deshalb stehen auch diese Listen unter CC BY-SA 4.0. Die Namensnennung steht auf `/lizenzen/`. Diese Seite muss online bleiben.
+
+Neue Kandidaten erzeugst du mit `skripte/wortlisten/kandidaten.py`. Wie das geht, steht in der Datei selbst.
+
+## 5. Bücher eintragen (`daten/buecher.json`)
+
+```json
+{
+  "id": "grossdruck-band-1",
+  "titel": "Mein Rätselbuch in großer Schrift",
+  "untertitel": "Band 1",
+  "beschreibung": "Kurzer, neutraler Satz zum Buch.",
+  "cover": "/buecher/grossdruck-band-1.webp",
+  "coverAlt": "Cover: Mein Rätselbuch in großer Schrift",
+  "link": "https://www.amazon.de/dp/ASIN?tag=DEINTAG-21",
+  "affiliate": true,
+  "zeigeBei": ["woertchen", "wortgruppen", "ausdrucken", "start"]
+}
+```
+
+- Lege das Cover als Datei in `public/buecher/` ab, am besten als WebP, etwa 300 px breit. Bitte **nicht** von Amazon verlinken:
+  Das wäre eine Verbindung zu einem Drittanbieter.
+- `zeigeBei` steuert, unter welchen Seiten das Buch erscheint. Pro Seite werden höchstens 2 Bücher gezeigt.
+- Ist `affiliate: true` gesetzt, erscheint automatisch „Werbung / Affiliate-Link“, und der Link bekommt `rel="sponsored"`.
+- Mit `"aktiv": false` blendest du ein Buch aus.
+- Die Texte bleiben bitte neutral, ohne „Kauf jetzt!“. Auch Kinder lesen mit, und direkte Kaufaufforderungen an Kinder sind unzulässig (UWG).
+
+## 6. Rätsel zum Ausdrucken (`daten/ausdrucken.json`)
+
+So machst du aus einem Platzhalter ein echtes PDF:
+
+1. PDF in einen Ordner unter `public/pdf/` legen, z. B. `public/pdf/sudoku/sudoku-leicht-01.pdf`.
+2. In `daten/ausdrucken.json` beim Eintrag `"pdf": "/pdf/sudoku/sudoku-leicht-01.pdf"` ergänzen.
+
+Optional sind `"seiten": 2` und `"vorschaubild": "/pdf/sudoku/sudoku-leicht-01.webp"`.
+Einträge ohne `pdf` erscheinen als „Bald verfügbar“.
+
+## 7. Kostenlos online stellen mit Netlify
+
+> Warum nicht Vercel? Der kostenlose Hobby-Tarif von Vercel ist nur für **nicht-kommerzielle** Projekte erlaubt.
+> Affiliate-Links machen die Seite kommerziell. Netlify erlaubt das im kostenlosen Tarif.
+
+1. **GitHub-Repository anlegen:** auf <https://github.com/new> ein Repository erstellen, z. B. `raetselhimmel`, gern privat.
+2. **Projekt hochladen:**
+
+   ```bash
+   git remote add origin https://github.com/DEIN-NAME/raetselhimmel.git
+   ```
+
+   ```bash
+   git push -u origin main
+   ```
+
+3. **Netlify verbinden:** Bei <https://app.netlify.com> mit GitHub anmelden. Dann **Add new site → Import an existing project**
+   wählen und das Repository aussuchen. Build-Befehl und Ordner liest Netlify aus `netlify.toml`, dort musst du nichts eintragen.
+4. **Domain eintragen:** Unter **Site configuration → Environment variables** die Variable `SITE_URL` mit deiner Domain anlegen,
+   z. B. `https://www.raetselhimmel.de`. Sie wird für Sitemap, Canonical-Links und den Teilen-Link genutzt.
+5. **Eigene Domain:** Unter **Domain management → Add a domain** deine Domain hinzufügen und den DNS-Anweisungen folgen.
+   HTTPS richtet Netlify automatisch ein.
+6. **Täglichen Neu-Build einrichten:** Er sorgt dafür, dass neue Archivseiten und Rätsel um Mitternacht online gehen.
+   - In Netlify unter **Site configuration → Build & deploy → Build hooks** einen Hook anlegen, Name z. B. „täglich“, und die URL kopieren.
+   - In GitHub unter **Settings → Secrets and variables → Actions → New repository secret** das Secret `NETLIFY_BUILD_HOOK` anlegen und die kopierte URL eintragen.
+   - Fertig: Der Workflow `.github/workflows/taeglich-neu-bauen.yml` ruft den Hook jede Nacht auf.
+     Unter **Actions → Täglich neu bauen → Run workflow** kannst du ihn zum Test auch von Hand starten.
+
+Auch ohne Neu-Build wechselt das Wörtchen im Browser pünktlich um Mitternacht. Wortgruppen-Rätsel liegen jeweils einen Tag im Voraus bereit.
+Nur neue Archivseiten brauchen den Build.
+
+**Netlify-Logs und Datenschutz:** Netlify verarbeitet beim Seitenaufruf IP-Adressen (Server-Logs) in den USA.
+Das gehört in deine Datenschutzerklärung. Wer das vermeiden möchte, kann denselben `dist/`-Ordner bei einem deutschen
+Hoster hochladen, z. B. per FTP. Die Seite ist rein statisch und läuft überall.
+
+## 8. Projektstruktur
+
+```
+daten/                     ← hier pflegst du Inhalte
+  woertchen/               Wortlisten (Lösungen = Spielplan, erlaubte Wörter)
+  wortgruppen/             ein Rätsel pro Tag als JSON
+  buecher.json             Buch-Hinweise
+  ausdrucken.json          Kategorien und PDFs
+public/                    Cover-Bilder, PDFs, Favicon
+src/
+  config.ts                Seitenname, Beschreibung, Amazon-Hinweis
+  lib/                     Spiellogik (getestet): Bewertung, Datum, Statistik, Prüfregeln …
+  scripts/                 Browser-Code der Spiele
+  components/ layouts/     Bausteine der Seiten
+  pages/                   eine Datei = eine Seite
+  styles/                  Farben, Schriften, Hell/Dunkel/Kontrast
+skripte/                   Prüfskript, Wortlisten-Helfer
+tests/                     Unit-Tests
+```
+
+Farben änderst du zentral in `src/styles/global.css` unter `:root`.
+
+## 9. Datenschutz und Barrierefreiheit (Stand der ersten Version)
+
+- Keine Cookies, kein Tracking, keine externen Schriften oder Skripte.
+- Einstellungen: Hell, Dunkel oder automatisch, große und sehr große Schrift, hoher Kontrast, Animationen aus.
+- Die Spiele lassen sich vollständig mit der Tastatur bedienen. Bildschirmleser bekommen die Rückmeldungen angesagt.
+- Rückmeldungen gibt es immer als Farbe **und** Symbol (● ○ ✕), damit auch farbenblinde Menschen spielen können.

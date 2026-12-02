@@ -1,0 +1,46 @@
+{
+  "datum": "2027-01-07",
+  "status": "entwurf",
+  "gruppen": [
+    {
+      "name": "Wintersport",
+      "schwierigkeit": 1,
+      "woerter": [
+        "SKI",
+        "RODELN",
+        "EISLAUFEN",
+        "SNOWBOARD"
+      ]
+    },
+    {
+      "name": "Warm angezogen",
+      "schwierigkeit": 2,
+      "woerter": [
+        "SCHAL",
+        "MÜTZE",
+        "HANDSCHUHE",
+        "MANTEL"
+      ]
+    },
+    {
+      "name": "Süßigkeiten",
+      "schwierigkeit": 3,
+      "woerter": [
+        "SCHOKOLADE",
+        "BONBON",
+        "LUTSCHER",
+        "GUMMIBÄR"
+      ]
+    },
+    {
+      "name": "___ball",
+      "schwierigkeit": 4,
+      "woerter": [
+        "SCHNEE",
+        "FEDER",
+        "HAND",
+        "MASKE"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "datum": "2027-01-06",
+  "status": "entwurf",
+  "gruppen": [
+    {
+      "name": "Körperteile",
+      "schwierigkeit": 1,
+      "woerter": [
+        "NASE",
+        "KNIE",
+        "ELLENBOGEN",
+        "SCHULTER"
+      ]
+    },
+    {
+      "name": "Berufe",
+      "schwierigkeit": 2,
+      "woerter": [
+        "BÄCKER",
+        "LEHRERIN",
+        "GÄRTNER",
+        "ÄRZTIN"
+      ]
+    },
+    {
+      "name": "Backwaren",
+      "schwierigkeit": 3,
+      "woerter": [
+        "BAGUETTE",
+        "BREZEL",
+        "CROISSANT",
+        "FLADENBROT"
+      ]
+    },
+    {
+      "name": "Haben einen Kopf",
+      "schwierigkeit": 4,
+      "woerter": [
+        "NAGEL",
+        "SALAT",
+        "BRIEF",
+        "PILZ"
+      ]
+    }
+  ]
+}

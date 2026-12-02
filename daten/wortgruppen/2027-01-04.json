@@ -1,0 +1,46 @@
+{
+  "datum": "2027-01-04",
+  "status": "entwurf",
+  "gruppen": [
+    {
+      "name": "Im Badezimmer",
+      "schwierigkeit": 1,
+      "woerter": [
+        "SEIFE",
+        "HANDTUCH",
+        "ZAHNBÜRSTE",
+        "WANNE"
+      ]
+    },
+    {
+      "name": "Wetter",
+      "schwierigkeit": 2,
+      "woerter": [
+        "NEBEL",
+        "HAGEL",
+        "GEWITTER",
+        "SCHNEE"
+      ]
+    },
+    {
+      "name": "Märchenfiguren",
+      "schwierigkeit": 3,
+      "woerter": [
+        "HEXE",
+        "ZWERG",
+        "PRINZESSIN",
+        "FROSCHKÖNIG"
+      ]
+    },
+    {
+      "name": "___schirm",
+      "schwierigkeit": 4,
+      "woerter": [
+        "BILD",
+        "FALL",
+        "LAMPE",
+        "REGEN"
+      ]
+    }
+  ]
+}

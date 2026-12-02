@@ -1,0 +1,46 @@
+{
+  "datum": "2027-01-03",
+  "status": "entwurf",
+  "gruppen": [
+    {
+      "name": "Farben",
+      "schwierigkeit": 1,
+      "woerter": [
+        "ROT",
+        "GELB",
+        "BLAU",
+        "GRÜN"
+      ]
+    },
+    {
+      "name": "Musikinstrumente",
+      "schwierigkeit": 2,
+      "woerter": [
+        "GEIGE",
+        "TROMMEL",
+        "FLÖTE",
+        "HARFE"
+      ]
+    },
+    {
+      "name": "Kartenspiele",
+      "schwierigkeit": 3,
+      "woerter": [
+        "SKAT",
+        "ROMMÉ",
+        "DOPPELKOPF",
+        "MAU-MAU"
+      ]
+    },
+    {
+      "name": "Blau___",
+      "schwierigkeit": 4,
+      "woerter": [
+        "BEERE",
+        "LICHT",
+        "WAL",
+        "MEISE"
+      ]
+    }
+  ]
+}

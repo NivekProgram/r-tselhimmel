@@ -1,0 +1,465 @@
+/* ==========================================================================
+   Rätselhimmel – Design-Grundlagen
+   Pastell, ruhig, klar. Alle Farben als Variablen, damit Hell/Dunkel/Kontrast
+   an einer Stelle umgeschaltet werden.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Flächen */
+  --grund: #ffffff;
+  --grund-sanft: #f6f9fd;
+  --flaeche: #ffffff;
+  --linie: #e2e8f1;
+  --linie-stark: #c9d3e2;
+
+  /* Text */
+  --text: #1f2a44;
+  --text-leise: #56617a;
+
+  /* Pastell */
+  --himmel: #dcebfa;
+  --himmel-tief: #b9d5f3;
+  --lavendel: #e7e1f8;
+  --mint: #d5f2e5;
+  --pfirsich: #fde4d7;
+  --butter: #fff2c2;
+
+  /* Akzent für Links, Fokus, Hauptknöpfe */
+  --akzent: #2f62a8;
+  --akzent-text: #ffffff;
+  --fokus: #2f62a8;
+
+  /* Spielfarben */
+  --richtig: #a9e2c7;
+  --richtig-rand: #5fb48c;
+  --vorhanden: #ffe08f;
+  --vorhanden-rand: #d9ab2f;
+  --fehlt: #e6eaf0;
+  --fehlt-rand: #c4ccd8;
+  --fehlt-text: #56617a;
+
+  --gruppe-1: #fff0b3;
+  --gruppe-2: #c9efdc;
+  --gruppe-3: #cfe3f8;
+  --gruppe-4: #e2d9f7;
+
+  /* Maße */
+  --radius: 14px;
+  --radius-klein: 9px;
+  --schrift-basis: 1.0625rem;
+  --breite: 40rem;
+  --breite-weit: 64rem;
+
+  --schrift-text: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --schrift-titel: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+/* Dunkelmodus: ruhiger Nachthimmel */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='hell']) {
+    color-scheme: dark;
+    --grund: #121a2c;
+    --grund-sanft: #172137;
+    --flaeche: #1b2640;
+    --linie: #2a3756;
+    --linie-stark: #3a4a6e;
+    --text: #e9eef8;
+    --text-leise: #a9b4cb;
+    --himmel: #223456;
+    --himmel-tief: #2d4570;
+    --lavendel: #2d2a4f;
+    --mint: #1f3d36;
+    --pfirsich: #3f2c2a;
+    --butter: #3a3420;
+    --akzent: #9cc4f5;
+    --akzent-text: #0f1726;
+    --fokus: #9cc4f5;
+    --richtig: #2e6f57;
+    --richtig-rand: #4fa383;
+    --vorhanden: #7a6421;
+    --vorhanden-rand: #b8963a;
+    --fehlt: #2a3550;
+    --fehlt-rand: #3c4a6c;
+    --fehlt-text: #b3bdd2;
+    --gruppe-1: #6b5d24;
+    --gruppe-2: #2c6550;
+    --gruppe-3: #2b4e7c;
+    --gruppe-4: #4a3f7a;
+  }
+}
+
+:root[data-theme='dunkel'] {
+  color-scheme: dark;
+  --grund: #121a2c;
+  --grund-sanft: #172137;
+  --flaeche: #1b2640;
+  --linie: #2a3756;
+  --linie-stark: #3a4a6e;
+  --text: #e9eef8;
+  --text-leise: #a9b4cb;
+  --himmel: #223456;
+  --himmel-tief: #2d4570;
+  --lavendel: #2d2a4f;
+  --mint: #1f3d36;
+  --pfirsich: #3f2c2a;
+  --butter: #3a3420;
+  --akzent: #9cc4f5;
+  --akzent-text: #0f1726;
+  --fokus: #9cc4f5;
+  --richtig: #2e6f57;
+  --richtig-rand: #4fa383;
+  --vorhanden: #7a6421;
+  --vorhanden-rand: #b8963a;
+  --fehlt: #2a3550;
+  --fehlt-rand: #3c4a6c;
+  --fehlt-text: #b3bdd2;
+  --gruppe-1: #6b5d24;
+  --gruppe-2: #2c6550;
+  --gruppe-3: #2b4e7c;
+  --gruppe-4: #4a3f7a;
+}
+
+/* Hoher Kontrast (hell) */
+:root[data-kontrast='hoch'] {
+  --grund: #ffffff;
+  --grund-sanft: #ffffff;
+  --flaeche: #ffffff;
+  --linie: #000000;
+  --linie-stark: #000000;
+  --text: #000000;
+  --text-leise: #1a1a1a;
+  --akzent: #003a8c;
+  --fokus: #000000;
+  --richtig: #7fd6a8;
+  --richtig-rand: #000000;
+  --vorhanden: #ffd34d;
+  --vorhanden-rand: #000000;
+  --fehlt: #ffffff;
+  --fehlt-rand: #000000;
+  --fehlt-text: #000000;
+}
+
+/* Hoher Kontrast (dunkel) */
+:root[data-kontrast='hoch'][data-theme='dunkel'] {
+  --grund: #000000;
+  --grund-sanft: #000000;
+  --flaeche: #000000;
+  --linie: #ffffff;
+  --linie-stark: #ffffff;
+  --text: #ffffff;
+  --text-leise: #f0f0f0;
+  --akzent: #ffe36e;
+  --akzent-text: #000000;
+  --fokus: #ffe36e;
+  --richtig: #1d7a4f;
+  --richtig-rand: #ffffff;
+  --vorhanden: #8a6a00;
+  --vorhanden-rand: #ffffff;
+  --fehlt: #000000;
+  --fehlt-rand: #ffffff;
+  --fehlt-text: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-kontrast='hoch']:not([data-theme='hell']) {
+    --grund: #000000;
+    --grund-sanft: #000000;
+    --flaeche: #000000;
+    --linie: #ffffff;
+    --linie-stark: #ffffff;
+    --text: #ffffff;
+    --text-leise: #f0f0f0;
+    --akzent: #ffe36e;
+    --akzent-text: #000000;
+    --fokus: #ffe36e;
+    --richtig: #1d7a4f;
+    --richtig-rand: #ffffff;
+    --vorhanden: #8a6a00;
+    --vorhanden-rand: #ffffff;
+    --fehlt: #000000;
+    --fehlt-rand: #ffffff;
+    --fehlt-text: #ffffff;
+  }
+}
+
+/* Schriftgröße */
+:root[data-schrift='gross'] {
+  --schrift-basis: 1.25rem;
+}
+:root[data-schrift='sehr-gross'] {
+  --schrift-basis: 1.45rem;
+}
+
+/* ---------- Grundgerüst ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--grund);
+  color: var(--text);
+  font-family: var(--schrift-text);
+  font-size: var(--schrift-basis);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--schrift-titel);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.5em;
+}
+h1 {
+  font-size: 1.9em;
+}
+h2 {
+  font-size: 1.35em;
+}
+h3 {
+  font-size: 1.1em;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  color: var(--akzent);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1.5px;
+}
+a:hover {
+  text-decoration-thickness: 2.5px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+:focus-visible {
+  outline: 3px solid var(--fokus);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.nur-screenreader {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.zum-inhalt {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  background: var(--akzent);
+  color: var(--akzent-text);
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-klein);
+  z-index: 100;
+}
+.zum-inhalt:focus {
+  top: 1rem;
+}
+
+.huelle {
+  width: 100%;
+  max-width: var(--breite);
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+.huelle-weit {
+  width: 100%;
+  max-width: var(--breite-weit);
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+.abschnitt {
+  padding-block: 2rem;
+}
+
+.leise {
+  color: var(--text-leise);
+}
+
+/* ---------- Knöpfe ---------- */
+
+.knopf {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 48px;
+  padding: 0.6em 1.3em;
+  border-radius: 999px;
+  border: 2px solid var(--akzent);
+  background: var(--akzent);
+  color: var(--akzent-text);
+  font: inherit;
+  font-family: var(--schrift-titel);
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.15s ease;
+}
+.knopf:hover {
+  transform: translateY(-1px);
+}
+.knopf:active {
+  transform: translateY(0);
+}
+.knopf[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+.knopf-zweit {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--linie-stark);
+}
+
+.symbolknopf {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  border: 1.5px solid var(--linie);
+  background: var(--flaeche);
+  color: var(--text);
+  cursor: pointer;
+}
+.symbolknopf:hover {
+  background: var(--grund-sanft);
+}
+.symbolknopf svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* ---------- Karten ---------- */
+
+.karte {
+  background: var(--flaeche);
+  border: 1.5px solid var(--linie);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+
+.pastell-himmel {
+  background: var(--himmel);
+}
+.pastell-lavendel {
+  background: var(--lavendel);
+}
+.pastell-mint {
+  background: var(--mint);
+}
+.pastell-pfirsich {
+  background: var(--pfirsich);
+}
+.pastell-butter {
+  background: var(--butter);
+}
+
+/* ---------- Dialoge ---------- */
+
+dialog.dialog {
+  width: min(32rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  padding: 0;
+  border: 1.5px solid var(--linie);
+  border-radius: var(--radius);
+  background: var(--flaeche);
+  color: var(--text);
+  box-shadow: 0 20px 60px rgb(15 30 60 / 0.18);
+}
+dialog.dialog::backdrop {
+  background: rgb(20 30 55 / 0.35);
+}
+.dialog-kopf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1rem 0 1.25rem;
+}
+.dialog-kopf h2 {
+  margin: 0;
+}
+.dialog-inhalt {
+  padding: 0.75rem 1.25rem 1.25rem;
+}
+
+/* ---------- Meldungen (Toast) ---------- */
+
+.meldung {
+  position: fixed;
+  left: 50%;
+  top: 5.5rem;
+  transform: translateX(-50%);
+  z-index: 50;
+  max-width: calc(100vw - 2rem);
+  padding: 0.7rem 1.2rem;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--grund);
+  font-weight: 700;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.meldung.sichtbar {
+  opacity: 1;
+}
+
+/* ---------- Bewegung reduzieren ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+:root[data-ruhig='ja'] *,
+:root[data-ruhig='ja'] *::before,
+:root[data-ruhig='ja'] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}

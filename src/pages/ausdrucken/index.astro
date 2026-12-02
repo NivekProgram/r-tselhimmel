@@ -1,0 +1,78 @@
+---
+import Basis from '../../layouts/Basis.astro';
+import Buchkasten from '../../components/Buchkasten.astro';
+import Brotkrumen from '../../components/Brotkrumen.astro';
+import Icon from '../../components/Icon.astro';
+import { ladeAusdrucken } from '../../lib/daten';
+import { brotkrumen } from '../../lib/seo';
+
+const kategorien = ladeAusdrucken();
+const site = Astro.site!;
+---
+<Basis
+  titel="Rätsel zum Ausdrucken – Großdruck, Wortsuche, Sudoku"
+  beschreibung="Kostenlose Rätsel zum Ausdrucken als PDF: Senioren-Großdruck, Wortsuche und Sudoku – ideal für zu Hause, unterwegs, Schule und Seniorengruppen."
+  schema={[brotkrumen(site, [{ name: 'Ausdrucken', pfad: '/ausdrucken/' }])]}
+>
+  <div class="huelle-weit">
+    <Brotkrumen schritte={[{ name: 'Rätsel zum Ausdrucken' }]} />
+    <h1 class="titel">Rätsel zum Ausdrucken</h1>
+    <p class="einleitung">
+      Lieber mit Stift und Papier? Hier findest du Rätsel als PDF zum Ausdrucken – für dich, deine Familie,
+      die Schulklasse oder die Seniorengruppe.
+    </p>
+    <ul class="kategorien">
+      {kategorien.map((k) => {
+        const fertig = k.raetsel.filter((r) => r.pdf).length;
+        return (
+          <li>
+            <a class={`kategorie pastell-${k.farbe}`} href={`/ausdrucken/${k.slug}/`}>
+              <span class="symbol" aria-hidden="true"><Icon name="drucker" /></span>
+              <span class="k-titel">{k.titel}</span>
+              <span>{k.kurz}</span>
+              <span class="k-stand">{fertig > 0 ? `${fertig} PDF${fertig > 1 ? 's' : ''}` : 'Bald verfügbar'}</span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+    <div class="huelle buecher"><Buchkasten kontext="ausdrucken" /></div>
+  </div>
+</Basis>
+<style>
+  .titel { margin-top: 1rem; }
+  .einleitung { max-width: 40rem; }
+  .kategorien {
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  }
+  .kategorie {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    height: 100%;
+    padding: 1.4rem;
+    border-radius: 20px;
+    color: var(--text);
+    text-decoration: none;
+    border: 1.5px solid transparent;
+  }
+  .kategorie:hover { border-color: var(--linie-stark); }
+  .symbol :global(svg) { width: 2rem; height: 2rem; }
+  .k-titel {
+    font-family: var(--schrift-titel);
+    font-weight: 800;
+    font-size: 1.3em;
+  }
+  .k-stand {
+    margin-top: 0.5rem;
+    font-weight: 700;
+    font-size: 0.9em;
+    color: var(--text-leise);
+  }
+  .buecher { padding-inline: 0; margin-inline: 0; }
+</style>

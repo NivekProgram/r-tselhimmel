@@ -1,0 +1,46 @@
+{
+  "datum": "2027-01-13",
+  "status": "entwurf",
+  "gruppen": [
+    {
+      "name": "Blumen",
+      "schwierigkeit": 1,
+      "woerter": [
+        "TULPE",
+        "NELKE",
+        "LILIE",
+        "SONNENBLUME"
+      ]
+    },
+    {
+      "name": "Bäume",
+      "schwierigkeit": 2,
+      "woerter": [
+        "EICHE",
+        "BIRKE",
+        "TANNE",
+        "LINDE"
+      ]
+    },
+    {
+      "name": "Pilze",
+      "schwierigkeit": 3,
+      "woerter": [
+        "STEINPILZ",
+        "PFIFFERLING",
+        "CHAMPIGNON",
+        "FLIEGENPILZ"
+      ]
+    },
+    {
+      "name": "Auch Vornamen",
+      "schwierigkeit": 4,
+      "woerter": [
+        "ROSE",
+        "ERIKA",
+        "JASMIN",
+        "IRIS"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+---
+import Basis from '../../layouts/Basis.astro';
+import Wortgruppen from '../../components/wortgruppen/Wortgruppen.astro';
+import Buchkasten from '../../components/Buchkasten.astro';
+import { spielSchema, brotkrumen } from '../../lib/seo';
+
+const beschreibung =
+  'Wortgruppen: Sortiere jeden Tag 16 deutsche Wörter in 4 Gruppen à 4. Ein kniffliges Denkspiel – kostenlos, ohne Anmeldung, mit großer Schrift.';
+const site = Astro.site!;
+---
+<Basis
+  titel="Wortgruppen – das tägliche Sortier-Rätsel"
+  beschreibung={beschreibung}
+  schema={[spielSchema(site, '/wortgruppen/', 'Wortgruppen', beschreibung), brotkrumen(site, [{ name: 'Wortgruppen', pfad: '/wortgruppen/' }])]}
+>
+  <div class="huelle">
+    <Wortgruppen />
+
+    <section class="info">
+      <h2>Was ist Wortgruppen?</h2>
+      <p>
+        Bei Wortgruppen findest du heraus, welche vier Wörter zusammengehören. Mal ist es ein Oberbegriff
+        wie „Obst“, mal ein Wortspiel wie „___ball“. Manche Wörter passen scheinbar in mehrere Gruppen –
+        genau das macht den Reiz aus. Du darfst dich viermal irren.
+      </p>
+      <p>
+        Jeden Tag gibt es ein neues, von Hand erstelltes Rätsel. Ältere Rätsel findest du im <a href="/wortgruppen/archiv/">Wortgruppen-Archiv</a>.
+      </p>
+    </section>
+
+    <Buchkasten kontext="wortgruppen" />
+  </div>
+</Basis>
+
+<style>
+  .info {
+    margin-top: 2.5rem;
+  }
+  .info h2 {
+    font-size: 1.15em;
+  }
+</style>

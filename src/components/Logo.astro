@@ -1,0 +1,8 @@
+---
+interface Props { groesse?: number }
+const { groesse = 36 } = Astro.props;
+---
+<svg class="logo" width={groesse} height={groesse} viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+  <path d="M13.5 37h21.5a8.5 8.5 0 0 0 .9-16.95A11.5 11.5 0 0 0 13.9 17.6 9.75 9.75 0 0 0 13.5 37z" fill="var(--himmel-tief)" />
+  <path d="M35.5 4.5l1.6 3.6 3.9.4-2.9 2.6.8 3.8-3.4-2-3.4 2 .8-3.8-2.9-2.6 3.9-.4z" fill="#f6c453" />
+</svg>

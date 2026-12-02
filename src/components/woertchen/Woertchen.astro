@@ -1,0 +1,296 @@
+---
+import '../../styles/spiele.css';
+import Icon from '../Icon.astro';
+import { MAX_VERSUCHE, WORTLAENGE } from '../../lib/woertchen/bewertung';
+import { datumLesbar, nummerFuerDatum } from '../../lib/tag';
+
+interface Props {
+  /** Ohne Datum = Rätsel des Tages (wird im Browser bestimmt). */
+  datum?: string;
+}
+const { datum } = Astro.props;
+const modus = datum ? 'archiv' : 'heute';
+const teilenUrl = new URL('/woertchen/', Astro.site).href;
+
+const tastatur = [
+  ['q', 'w', 'e', 'r', 't', 'z', 'u', 'i', 'o', 'p', 'ü'],
+  ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l', 'ö', 'ä'],
+  ['enter', 'y', 'x', 'c', 'v', 'b', 'n', 'm', 'zurueck'],
+];
+---
+<section
+  class="woertchen"
+  data-woertchen
+  data-modus={modus}
+  data-datum={datum}
+  data-url={teilenUrl}
+  data-dev={import.meta.env.DEV ? 'ja' : undefined}
+>
+  <div class="spiel-kopf">
+    <div>
+      <h1>{datum ? `Wörtchen vom ${datumLesbar(datum)}` : 'Wörtchen'}</h1>
+      <p class="unterzeile" data-unterzeile>
+        {datum ? `Rätsel Nr. ${nummerFuerDatum(datum)} · aus dem Archiv` : 'Das Wort des Tages'}
+      </p>
+    </div>
+    <div class="spiel-knoepfe">
+      <button class="symbolknopf" type="button" data-dialog-oeffnen="woertchen-anleitung" aria-label="Anleitung"><Icon name="hilfe" /></button>
+      <button class="symbolknopf" type="button" data-statistik-oeffnen aria-label="Statistik"><Icon name="statistik" /></button>
+    </div>
+  </div>
+
+  <p class="hinweisband" data-hinweis hidden></p>
+
+  <div class="brett" data-brett role="group" aria-label="Spielfeld">
+    {Array.from({ length: MAX_VERSUCHE }, (_, z) => (
+      <div class="reihe" data-reihe={z} role="group" aria-label={`Versuch ${z + 1}`}>
+        {Array.from({ length: WORTLAENGE }, () => (
+          <div class="kachel" data-zustand="leer">
+            <span class="buchstabe"></span><span class="symbol" aria-hidden="true"></span>
+          </div>
+        ))}
+      </div>
+    ))}
+  </div>
+
+  <p class="nur-screenreader" aria-live="polite" data-ansage></p>
+
+  <div class="tastatur" data-tastatur aria-label="Bildschirmtastatur">
+    {tastatur.map((reihe) => (
+      <div class="tasten-reihe">
+        {reihe.map((t) =>
+          t === 'enter' ? (
+            <button type="button" class="taste taste-breit" data-taste="enter">Raten</button>
+          ) : t === 'zurueck' ? (
+            <button type="button" class="taste taste-breit" data-taste="zurueck" aria-label="Buchstabe löschen"><Icon name="loeschen" /></button>
+          ) : (
+            <button type="button" class="taste" data-taste={t} aria-label={t.toUpperCase()}>{t.toUpperCase()}</button>
+          ),
+        )}
+      </div>
+    ))}
+  </div>
+
+  <div class="ergebnis" data-ergebnis hidden>
+    <h2 data-ergebnis-titel></h2>
+    <p data-ergebnis-text></p>
+    <div class="ergebnis-knoepfe">
+      <button class="knopf" type="button" data-teilen><Icon name="teilen" /> Ergebnis teilen</button>
+      <button class="knopf knopf-zweit" type="button" data-statistik-oeffnen><Icon name="statistik" /> Statistik</button>
+    </div>
+    {modus === 'heute' ? (
+      <p class="countdown-zeile" data-countdown-zeile>Nächstes Wörtchen in <span class="countdown" data-countdown>--:--:--</span></p>
+    ) : (
+      <p class="countdown-zeile"><a href="/woertchen/">Zum heutigen Wörtchen</a></p>
+    )}
+    <div class="weiter-links">
+      <a href="/wortgruppen/">Wortgruppen spielen</a>
+      <a href="/woertchen/archiv/">Archiv</a>
+    </div>
+  </div>
+
+  <dialog class="dialog" id="woertchen-anleitung" aria-labelledby="woertchen-anleitung-titel">
+    <div class="dialog-kopf">
+      <h2 id="woertchen-anleitung-titel">So spielst du Wörtchen</h2>
+      <button class="symbolknopf" type="button" data-dialog-schliessen aria-label="Schließen"><Icon name="schliessen" /></button>
+    </div>
+    <div class="dialog-inhalt anleitung">
+      <p>Errate das Wort des Tages mit <strong>5 Buchstaben</strong>. Du hast <strong>6 Versuche</strong>.</p>
+      <p>Nach jedem Versuch zeigen dir Farben und Zeichen, wie nah du dran bist:</p>
+      <div class="beispiel-reihe" aria-hidden="true">
+        <div class="kachel" data-zustand="richtig"><span class="buchstabe">S</span><span class="symbol">●</span></div>
+        <div class="kachel" data-zustand="leer-fest"><span class="buchstabe">O</span><span class="symbol"></span></div>
+        <div class="kachel" data-zustand="leer-fest"><span class="buchstabe">N</span><span class="symbol"></span></div>
+        <div class="kachel" data-zustand="leer-fest"><span class="buchstabe">N</span><span class="symbol"></span></div>
+        <div class="kachel" data-zustand="leer-fest"><span class="buchstabe">E</span><span class="symbol"></span></div>
+      </div>
+      <p><strong>● Grün mit Punkt:</strong> Das S ist im Wort und steht an der richtigen Stelle.</p>
+      <div class="beispiel-reihe" aria-hidden="true">
+        <div class="kachel" data-zustand="leer-fest"><span class="buchstabe">K</span><span class="symbol"></span></div>
+        <div class="kachel" data-zustand="vorhanden"><span class="buchstabe">U</span><span class="symbol">○</span></div>
+        <div class="kachel" data-zustand="leer-fest"><span class="buchstabe">G</span><span class="symbol"></span></div>
+        <div class="kachel" data-zustand="leer-fest"><span class="buchstabe">E</span><span class="symbol"></span></div>
+        <div class="kachel" data-zustand="leer-fest"><span class="buchstabe">L</span><span class="symbol"></span></div>
+      </div>
+      <p><strong>○ Gelb mit Kreis:</strong> Das U ist im Wort, aber an einer anderen Stelle.</p>
+      <div class="beispiel-reihe" aria-hidden="true">
+        <div class="kachel" data-zustand="leer-fest"><span class="buchstabe">B</span><span class="symbol"></span></div>
+        <div class="kachel" data-zustand="leer-fest"><span class="buchstabe">L</span><span class="symbol"></span></div>
+        <div class="kachel" data-zustand="fehlt"><span class="buchstabe">U</span><span class="symbol">✕</span></div>
+        <div class="kachel" data-zustand="leer-fest"><span class="buchstabe">M</span><span class="symbol"></span></div>
+        <div class="kachel" data-zustand="leer-fest"><span class="buchstabe">E</span><span class="symbol"></span></div>
+      </div>
+      <p><strong>✕ Grau mit Kreuz:</strong> Das U kommt im Wort nicht vor.</p>
+      <ul>
+        <li>Buchstaben können mehrfach vorkommen.</li>
+        <li>Ä, Ö und Ü sind eigene Buchstaben. Ein ß gibt es nicht.</li>
+        <li>Du kannst auch mit deiner Tastatur tippen: Eingabetaste zum Raten, Rücktaste zum Löschen.</li>
+        <li>Jeden Tag um Mitternacht gibt es ein neues Wort – für alle dasselbe.</li>
+      </ul>
+      <button class="knopf" type="button" data-dialog-schliessen>Los geht's!</button>
+    </div>
+  </dialog>
+
+  <dialog class="dialog" id="woertchen-statistik" aria-labelledby="woertchen-statistik-titel">
+    <div class="dialog-kopf">
+      <h2 id="woertchen-statistik-titel">Deine Statistik</h2>
+      <button class="symbolknopf" type="button" data-dialog-schliessen aria-label="Schließen"><Icon name="schliessen" /></button>
+    </div>
+    <div class="dialog-inhalt" data-statistik-inhalt></div>
+  </dialog>
+</section>
+
+<script>
+  import { starteWoertchen } from '../../scripts/woertchen';
+  starteWoertchen();
+</script>
+
+<style is:global>
+  .woertchen {
+    --kachel: min(3.6rem, calc((100vw - 2rem - 4 * 0.4rem) / 5));
+  }
+  .brett {
+    display: grid;
+    gap: 0.4rem;
+    justify-content: center;
+    margin: 0 auto 1.25rem;
+  }
+  .reihe {
+    display: grid;
+    grid-template-columns: repeat(5, var(--kachel));
+    gap: 0.4rem;
+  }
+  .reihe.wackeln {
+    animation: wackeln 0.4s ease;
+  }
+  @keyframes wackeln {
+    20%, 60% { transform: translateX(-6px); }
+    40%, 80% { transform: translateX(6px); }
+  }
+  .kachel {
+    position: relative;
+    width: var(--kachel);
+    height: var(--kachel);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--linie);
+    border-radius: var(--radius-klein);
+    background: var(--flaeche);
+    font-family: var(--schrift-titel);
+    font-weight: 800;
+    font-size: calc(var(--kachel) * 0.5);
+    text-transform: uppercase;
+    user-select: none;
+  }
+  .kachel[data-zustand='getippt'] {
+    border-color: var(--linie-stark);
+    animation: ploppen 0.1s ease;
+  }
+  .kachel[data-zustand='leer-fest'] {
+    border-color: var(--linie-stark);
+  }
+  @keyframes ploppen {
+    50% { transform: scale(1.07); }
+  }
+  .kachel[data-zustand='richtig'] {
+    background: var(--richtig);
+    border-color: var(--richtig-rand);
+  }
+  .kachel[data-zustand='vorhanden'] {
+    background: var(--vorhanden);
+    border-color: var(--vorhanden-rand);
+  }
+  .kachel[data-zustand='fehlt'] {
+    background: var(--fehlt);
+    border-color: var(--fehlt-rand);
+    color: var(--fehlt-text);
+  }
+  .kachel.aufdecken {
+    animation: aufdecken 0.45s ease both;
+  }
+  @keyframes aufdecken {
+    0% { transform: rotateX(0); }
+    50% { transform: rotateX(90deg); }
+    100% { transform: rotateX(0); }
+  }
+  .kachel .symbol {
+    position: absolute;
+    right: 0.22rem;
+    bottom: 0.05rem;
+    font-size: max(0.7rem, calc(var(--kachel) * 0.24));
+    line-height: 1;
+    font-family: var(--schrift-text);
+    font-weight: 700;
+  }
+
+  .tastatur {
+    display: grid;
+    gap: 0.4rem;
+    max-width: 34rem;
+    margin: 0 auto;
+    touch-action: manipulation;
+  }
+  .tasten-reihe {
+    display: flex;
+    gap: 0.25rem;
+    justify-content: center;
+  }
+  .taste {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 3.4rem;
+    padding: 0;
+    border: 1.5px solid var(--linie);
+    border-radius: 8px;
+    background: var(--grund-sanft);
+    color: var(--text);
+    font-family: var(--schrift-titel);
+    font-weight: 800;
+    font-size: clamp(0.95rem, 4vw, 1.2rem);
+    cursor: pointer;
+    position: relative;
+  }
+  .taste:hover {
+    border-color: var(--linie-stark);
+  }
+  .taste-breit {
+    flex: 1.6 1 0;
+    font-size: clamp(0.8rem, 3.4vw, 1rem);
+    background: var(--himmel);
+  }
+  .taste svg {
+    width: 1.5rem;
+    height: 1.5rem;
+    vertical-align: middle;
+  }
+  .taste[data-zustand='richtig'] {
+    background: var(--richtig);
+    border-color: var(--richtig-rand);
+  }
+  .taste[data-zustand='vorhanden'] {
+    background: var(--vorhanden);
+    border-color: var(--vorhanden-rand);
+  }
+  .taste[data-zustand='fehlt'] {
+    background: var(--fehlt);
+    color: var(--fehlt-text);
+    opacity: 0.75;
+  }
+  .taste[data-zustand]::after {
+    position: absolute;
+    right: 3px;
+    top: 1px;
+    font-size: 0.6rem;
+    font-family: var(--schrift-text);
+  }
+  .taste[data-zustand='richtig']::after { content: '●'; }
+  .taste[data-zustand='vorhanden']::after { content: '○'; }
+  .taste[data-zustand='fehlt']::after { content: '✕'; }
+  .tastatur[hidden] {
+    display: none;
+  }
+  :root[data-schrift] .taste {
+    height: 3.8rem;
+  }
+</style>

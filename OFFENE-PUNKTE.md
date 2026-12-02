@@ -1,0 +1,29 @@
+# Offene Punkte
+
+## Vor dem Start (1. Januar 2027)
+
+- [ ] **14 Wortgruppen-Entwürfe prüfen** (`daten/wortgruppen/2027-01-01.json` bis `2027-01-14.json`):
+      durchspielen (`npm run dev`, `?datum=…`), anpassen, dann `"status": "freigegeben"` setzen.
+- [ ] **Weitere Wortgruppen-Rätsel** ab dem 15. Januar 2027 schreiben. Das Prüfskript warnt, wenn der Vorrat unter 7 Tage fällt.
+- [ ] **Lösungswörter sichten** (`daten/woertchen/loesungen.txt`, 862 Wörter, reicht bis etwa Mai 2029).
+      Die ersten 14 Tage sind bewusst leichte Wörter (STERN, WOLKE, KATZE …). Ungeeignete Wörter weiter
+      unten einfach durch andere aus `erlaubt.txt` ersetzen.
+- [ ] **Impressum** ausfüllen (`src/pages/impressum.astro`).
+- [ ] **Datenschutzerklärung** ausfüllen bzw. prüfen lassen (`src/pages/datenschutz.astro`), inkl. Hoster.
+- [ ] **Domain** kaufen und als `SITE_URL` bei Netlify eintragen. Der Standard im Code ist `https://www.raetselhimmel.de`.
+- [ ] Prüfen, ob der Name „Rätselhimmel“ markenrechtlich frei ist (DPMA-Register, EUIPO).
+- [ ] **Netlify und GitHub einrichten**, inklusive Build-Hook-Secret (siehe README, Abschnitt 7).
+
+## Inhalte
+
+- [ ] **Bücher** in `daten/buecher.json` eintragen. Die beiden Beispiel-Einträge ersetzen und die Cover nach `public/buecher/` legen.
+- [ ] **Amazon-Partnerprogramm**: Partner-Tag in die Links einsetzen. Der Pflichthinweis steht bereits im Footer und im Buchkasten.
+- [ ] **PDFs zum Ausdrucken** erstellen und in `daten/ausdrucken.json` eintragen.
+- [ ] Ein Vorschaubild für das Teilen in sozialen Netzen (`og:image`, 1200×630 px) gestalten.
+
+## Ideen für später
+
+- Kinder-Modus (z. B. Wörtchen mit 4 Buchstaben, eigene leichte Wortliste)
+- Weitere Spiele (Online-Sudoku, Wortsuche im Browser)
+- Newsletter oder RSS-Feed für neue Rätsel bzw. Bücher (Datenschutz beachten)
+- Spielstand auf ein anderes Gerät übertragen (Export/Import als Code)

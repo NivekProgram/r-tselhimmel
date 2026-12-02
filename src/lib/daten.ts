@@ -1,0 +1,99 @@
+/**
+ * Lädt die Inhalte aus dem Ordner `daten/`. Läuft nur beim Bauen (Node), nie im Browser.
+ */
+
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+import type { WortgruppenRaetsel } from './wortgruppen/spiel';
+
+const DATEN = join(process.cwd(), 'daten');
+
+/** Liest eine Wortliste: ein Wort pro Zeile, # = Kommentar. */
+export function leseWortliste(datei: string): string[] {
+  return readFileSync(datei, 'utf8')
+    .split('\n')
+    .map((z) => z.trim().toLocaleLowerCase('de-DE'))
+    .filter((z) => z !== '' && !z.startsWith('#'));
+}
+
+export function ladeWortlisten() {
+  const loesungen = leseWortliste(join(DATEN, 'woertchen', 'loesungen.txt'));
+  const erlaubt = leseWortliste(join(DATEN, 'woertchen', 'erlaubt.txt'));
+  return { loesungen, erlaubt };
+}
+
+export interface GeladenesRaetsel extends WortgruppenRaetsel {
+  datei: string;
+}
+
+export function wortgruppenOrdner(): string {
+  return join(DATEN, 'wortgruppen');
+}
+
+/** Alle Wortgruppen-Dateien (inkl. Entwürfe), sortiert nach Datum. */
+export function ladeAlleWortgruppen(): { datei: string; inhalt: unknown; fehler?: string }[] {
+  const ordner = wortgruppenOrdner();
+  if (!existsSync(ordner)) return [];
+  return readdirSync(ordner)
+    .filter((d) => d.endsWith('.json'))
+    .sort()
+    .map((datei) => {
+      try {
+        return { datei, inhalt: JSON.parse(readFileSync(join(ordner, datei), 'utf8')) };
+      } catch (e) {
+        return { datei, inhalt: null, fehler: `Kein gültiges JSON: ${(e as Error).message}` };
+      }
+    });
+}
+
+/**
+ * Rätsel, die auf der Website erscheinen dürfen.
+ * Im Entwicklungsmodus (`npm run dev`) auch Entwürfe, damit du sie testen kannst.
+ */
+export function ladeWortgruppen(mitEntwuerfen: boolean): GeladenesRaetsel[] {
+  return ladeAlleWortgruppen()
+    .filter((d) => !d.fehler && d.inhalt)
+    .map((d) => ({ ...(d.inhalt as WortgruppenRaetsel), datei: d.datei }))
+    .filter((r) => mitEntwuerfen || r.status === 'freigegeben')
+    .sort((a, b) => a.datum.localeCompare(b.datum));
+}
+
+export interface Buch {
+  id: string;
+  titel: string;
+  untertitel?: string;
+  beschreibung?: string;
+  cover: string;
+  coverAlt?: string;
+  link: string;
+  affiliate: boolean;
+  zeigeBei: string[];
+  aktiv?: boolean;
+}
+
+export function ladeBuecher(): Buch[] {
+  const roh = JSON.parse(readFileSync(join(DATEN, 'buecher.json'), 'utf8'));
+  return (roh.buecher as Buch[]).filter((b) => b.aktiv !== false);
+}
+
+export interface DruckRaetsel {
+  titel: string;
+  beschreibung?: string;
+  pdf?: string;
+  vorschaubild?: string;
+  schwierigkeit?: string;
+  seiten?: number;
+}
+
+export interface DruckKategorie {
+  slug: string;
+  titel: string;
+  kurz: string;
+  beschreibung: string;
+  farbe: 'himmel' | 'lavendel' | 'mint' | 'pfirsich' | 'butter';
+  raetsel: DruckRaetsel[];
+}
+
+export function ladeAusdrucken(): DruckKategorie[] {
+  return JSON.parse(readFileSync(join(DATEN, 'ausdrucken.json'), 'utf8')).kategorien;
+}

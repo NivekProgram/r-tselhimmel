@@ -1,0 +1,46 @@
+{
+  "datum": "2027-01-10",
+  "status": "entwurf",
+  "gruppen": [
+    {
+      "name": "Getränke",
+      "schwierigkeit": 1,
+      "woerter": [
+        "WASSER",
+        "TEE",
+        "KAKAO",
+        "SAFT"
+      ]
+    },
+    {
+      "name": "Aufs Brot",
+      "schwierigkeit": 2,
+      "woerter": [
+        "MARMELADE",
+        "BUTTER",
+        "FRISCHKÄSE",
+        "LEBERWURST"
+      ]
+    },
+    {
+      "name": "Gartengeräte",
+      "schwierigkeit": 3,
+      "woerter": [
+        "HARKE",
+        "SPATEN",
+        "GIESSKANNE",
+        "SCHUBKARRE"
+      ]
+    },
+    {
+      "name": "___mond",
+      "schwierigkeit": 4,
+      "woerter": [
+        "HONIG",
+        "VOLL",
+        "HALB",
+        "NEU"
+      ]
+    }
+  ]
+}

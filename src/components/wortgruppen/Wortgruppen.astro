@@ -1,0 +1,223 @@
+---
+import '../../styles/spiele.css';
+import Icon from '../Icon.astro';
+import { datumLesbar, nummerFuerDatum } from '../../lib/tag';
+
+interface Props {
+  datum?: string;
+}
+const { datum } = Astro.props;
+const modus = datum ? 'archiv' : 'heute';
+const teilenUrl = new URL('/wortgruppen/', Astro.site).href;
+---
+<section
+  class="wortgruppen"
+  data-wortgruppen
+  data-modus={modus}
+  data-datum={datum}
+  data-url={teilenUrl}
+  data-dev={import.meta.env.DEV ? 'ja' : undefined}
+>
+  <div class="spiel-kopf">
+    <div>
+      <h1>{datum ? `Wortgruppen vom ${datumLesbar(datum)}` : 'Wortgruppen'}</h1>
+      <p class="unterzeile" data-unterzeile>
+        {datum ? `Rätsel Nr. ${nummerFuerDatum(datum)} · aus dem Archiv` : 'Finde vier Gruppen à vier Wörter'}
+      </p>
+    </div>
+    <div class="spiel-knoepfe">
+      <button class="symbolknopf" type="button" data-dialog-oeffnen="wortgruppen-anleitung" aria-label="Anleitung"><Icon name="hilfe" /></button>
+      <button class="symbolknopf" type="button" data-statistik-oeffnen aria-label="Statistik"><Icon name="statistik" /></button>
+    </div>
+  </div>
+
+  <p class="hinweisband" data-hinweis hidden></p>
+  <p class="laedt" data-laedt>Rätsel wird geladen …</p>
+
+  <div data-spielbereich hidden>
+    <div class="gefunden" data-gefunden aria-live="polite"></div>
+    <div class="raster" data-raster role="group" aria-label="Wörter – wähle vier aus, die zusammengehören"></div>
+
+    <p class="fehleranzeige" data-fehleranzeige></p>
+
+    <div class="aktionen" data-aktionen>
+      <button class="knopf knopf-zweit" type="button" data-mischen><Icon name="mischen" /> Mischen</button>
+      <button class="knopf knopf-zweit" type="button" data-abwaehlen>Abwählen</button>
+      <button class="knopf" type="button" data-pruefen disabled>Prüfen</button>
+    </div>
+  </div>
+
+  <div class="ergebnis" data-ergebnis hidden>
+    <h2 data-ergebnis-titel></h2>
+    <p data-ergebnis-text></p>
+    <div class="ergebnis-knoepfe">
+      <button class="knopf" type="button" data-teilen><Icon name="teilen" /> Ergebnis teilen</button>
+      <button class="knopf knopf-zweit" type="button" data-statistik-oeffnen><Icon name="statistik" /> Statistik</button>
+    </div>
+    {modus === 'heute' ? (
+      <p class="countdown-zeile">Nächstes Rätsel in <span class="countdown" data-countdown>--:--:--</span></p>
+    ) : (
+      <p class="countdown-zeile"><a href="/wortgruppen/">Zum heutigen Rätsel</a></p>
+    )}
+    <div class="weiter-links">
+      <a href="/woertchen/">Wörtchen spielen</a>
+      <a href="/wortgruppen/archiv/">Archiv</a>
+    </div>
+  </div>
+
+  <dialog class="dialog" id="wortgruppen-anleitung" aria-labelledby="wortgruppen-anleitung-titel">
+    <div class="dialog-kopf">
+      <h2 id="wortgruppen-anleitung-titel">So spielst du Wortgruppen</h2>
+      <button class="symbolknopf" type="button" data-dialog-schliessen aria-label="Schließen"><Icon name="schliessen" /></button>
+    </div>
+    <div class="dialog-inhalt anleitung">
+      <p>Vor dir liegen <strong>16 Wörter</strong>. Sie gehören zu <strong>4 Gruppen mit je 4 Wörtern</strong>.</p>
+      <ul>
+        <li>Tippe vier Wörter an, die deiner Meinung nach zusammengehören, und drücke <strong>Prüfen</strong>.</li>
+        <li>Ist die Gruppe richtig, erscheint sie oben mit ihrem Namen.</li>
+        <li>Du darfst dich <strong>viermal irren</strong>. „Fast!“ bedeutet: Drei von vier Wörtern passen.</li>
+        <li>Vorsicht, Falle: Manche Wörter scheinen in mehrere Gruppen zu passen – aber nur eine Lösung geht ganz auf.</li>
+      </ul>
+      <p>Die Gruppen sind unterschiedlich schwer:</p>
+      <ul class="farb-legende">
+        <li><span class="farbpunkt" style="background:var(--gruppe-1)"></span> leicht</li>
+        <li><span class="farbpunkt" style="background:var(--gruppe-2)"></span> mittel</li>
+        <li><span class="farbpunkt" style="background:var(--gruppe-3)"></span> knifflig</li>
+        <li><span class="farbpunkt" style="background:var(--gruppe-4)"></span> um die Ecke gedacht</li>
+      </ul>
+      <p>Jeden Tag um Mitternacht gibt es ein neues Rätsel – für alle dasselbe.</p>
+      <button class="knopf" type="button" data-dialog-schliessen>Los geht's!</button>
+    </div>
+  </dialog>
+
+  <dialog class="dialog" id="wortgruppen-statistik" aria-labelledby="wortgruppen-statistik-titel">
+    <div class="dialog-kopf">
+      <h2 id="wortgruppen-statistik-titel">Deine Statistik</h2>
+      <button class="symbolknopf" type="button" data-dialog-schliessen aria-label="Schließen"><Icon name="schliessen" /></button>
+    </div>
+    <div class="dialog-inhalt" data-statistik-inhalt></div>
+  </dialog>
+</section>
+
+<script>
+  import { starteWortgruppen } from '../../scripts/wortgruppen';
+  starteWortgruppen();
+</script>
+
+<style is:global>
+  .wortgruppen [data-spielbereich][hidden],
+  .wortgruppen .laedt[hidden] {
+    display: none;
+  }
+  .gefunden {
+    display: grid;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .gruppe-loesung {
+    border-radius: var(--radius-klein);
+    padding: 0.7rem 0.8rem;
+    text-align: center;
+    animation: einblenden 0.35s ease;
+  }
+  @keyframes einblenden {
+    from { opacity: 0; transform: scale(0.97); }
+  }
+  .gruppe-loesung[data-schwierigkeit='1'] { background: var(--gruppe-1); }
+  .gruppe-loesung[data-schwierigkeit='2'] { background: var(--gruppe-2); }
+  .gruppe-loesung[data-schwierigkeit='3'] { background: var(--gruppe-3); }
+  .gruppe-loesung[data-schwierigkeit='4'] { background: var(--gruppe-4); }
+  :root[data-kontrast='hoch'] .gruppe-loesung { border: 2px solid var(--linie); }
+  .gruppe-loesung h3 {
+    margin: 0;
+    font-size: 1em;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .gruppe-loesung p {
+    margin: 0.1rem 0 0;
+    font-size: 0.95em;
+  }
+  .raster {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+  }
+  .wort {
+    min-height: 4.4rem;
+    padding: 0.3rem 0.2rem;
+    border: 2px solid var(--linie);
+    border-radius: var(--radius-klein);
+    background: var(--grund-sanft);
+    color: var(--text);
+    font-family: var(--schrift-titel);
+    font-weight: 800;
+    font-size: clamp(0.72rem, 3.3vw, 1rem);
+    text-transform: uppercase;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+    cursor: pointer;
+    transition: transform 0.1s ease, background-color 0.15s ease;
+  }
+  .wort.lang {
+    font-size: clamp(0.62rem, 2.7vw, 0.88rem);
+  }
+  :root[data-schrift] .wort {
+    min-height: 5rem;
+  }
+  .wort:hover {
+    border-color: var(--linie-stark);
+  }
+  .wort[aria-pressed='true'] {
+    background: var(--himmel-tief);
+    border-color: var(--akzent);
+    transform: scale(0.97);
+  }
+  .raster.wackeln .wort[aria-pressed='true'] {
+    animation: wackeln-wort 0.4s ease;
+  }
+  @keyframes wackeln-wort {
+    20%, 60% { transform: translateX(-5px); }
+    40%, 80% { transform: translateX(5px); }
+  }
+  .fehleranzeige {
+    text-align: center;
+    margin: 1rem 0 0.5rem;
+  }
+  .fehlerpunkt {
+    display: inline-block;
+    width: 0.9rem;
+    height: 0.9rem;
+    margin: 0 0.15rem;
+    border-radius: 50%;
+    background: var(--akzent);
+    vertical-align: middle;
+  }
+  .fehlerpunkt.weg {
+    background: transparent;
+    border: 2px solid var(--linie-stark);
+  }
+  .aktionen {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+  .aktionen[hidden] {
+    display: none;
+  }
+  .farb-legende {
+    list-style: none;
+    padding: 0 !important;
+  }
+  .farbpunkt {
+    display: inline-block;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 4px;
+    vertical-align: -0.15em;
+    margin-right: 0.4rem;
+    border: 1px solid var(--linie-stark);
+  }
+</style>

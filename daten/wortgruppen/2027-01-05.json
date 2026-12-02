@@ -1,0 +1,46 @@
+{
+  "datum": "2027-01-05",
+  "status": "entwurf",
+  "gruppen": [
+    {
+      "name": "Haustiere",
+      "schwierigkeit": 1,
+      "woerter": [
+        "HUND",
+        "KATZE",
+        "HAMSTER",
+        "WELLENSITTICH"
+      ]
+    },
+    {
+      "name": "Möbel",
+      "schwierigkeit": 2,
+      "woerter": [
+        "SCHRANK",
+        "TISCH",
+        "STUHL",
+        "SOFA"
+      ]
+    },
+    {
+      "name": "Kinderspiele",
+      "schwierigkeit": 3,
+      "woerter": [
+        "FANGEN",
+        "VERSTECKEN",
+        "SEILHÜPFEN",
+        "TEMPELHÜPFEN"
+      ]
+    },
+    {
+      "name": "Kann man schlagen",
+      "schwierigkeit": 4,
+      "woerter": [
+        "SAHNE",
+        "ALARM",
+        "RAD",
+        "WURZELN"
+      ]
+    }
+  ]
+}

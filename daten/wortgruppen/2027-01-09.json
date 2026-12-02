@@ -1,0 +1,46 @@
+{
+  "datum": "2027-01-09",
+  "status": "entwurf",
+  "gruppen": [
+    {
+      "name": "Fahrzeuge",
+      "schwierigkeit": 1,
+      "woerter": [
+        "FAHRRAD",
+        "ROLLER",
+        "TRAKTOR",
+        "BUS"
+      ]
+    },
+    {
+      "name": "Sternzeichen",
+      "schwierigkeit": 2,
+      "woerter": [
+        "WIDDER",
+        "STIER",
+        "LÖWE",
+        "FISCHE"
+      ]
+    },
+    {
+      "name": "Rund um den Zug",
+      "schwierigkeit": 3,
+      "woerter": [
+        "GLEIS",
+        "FAHRKARTE",
+        "BAHNSTEIG",
+        "SCHAFFNER"
+      ]
+    },
+    {
+      "name": "___bahn",
+      "schwierigkeit": 4,
+      "woerter": [
+        "SEIL",
+        "EISEN",
+        "ACHTER",
+        "AUTO"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "datum": "2027-01-02",
+  "status": "entwurf",
+  "gruppen": [
+    {
+      "name": "Obst",
+      "schwierigkeit": 1,
+      "woerter": [
+        "APFEL",
+        "BIRNE",
+        "KIRSCHE",
+        "PFLAUME"
+      ]
+    },
+    {
+      "name": "Gemüse",
+      "schwierigkeit": 2,
+      "woerter": [
+        "GURKE",
+        "MÖHRE",
+        "ERBSE",
+        "LAUCH"
+      ]
+    },
+    {
+      "name": "Werkzeug",
+      "schwierigkeit": 3,
+      "woerter": [
+        "HAMMER",
+        "ZANGE",
+        "SÄGE",
+        "BOHRER"
+      ]
+    },
+    {
+      "name": "Kosenamen",
+      "schwierigkeit": 4,
+      "woerter": [
+        "SCHATZ",
+        "MAUS",
+        "SPATZ",
+        "BÄRCHEN"
+      ]
+    }
+  ]
+}

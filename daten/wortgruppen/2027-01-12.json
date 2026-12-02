@@ -1,0 +1,46 @@
+{
+  "datum": "2027-01-12",
+  "status": "entwurf",
+  "gruppen": [
+    {
+      "name": "Meerestiere",
+      "schwierigkeit": 1,
+      "woerter": [
+        "WAL",
+        "DELFIN",
+        "ROBBE",
+        "QUALLE"
+      ]
+    },
+    {
+      "name": "Am Strand",
+      "schwierigkeit": 2,
+      "woerter": [
+        "MUSCHEL",
+        "LIEGESTUHL",
+        "SANDBURG",
+        "SONNENCREME"
+      ]
+    },
+    {
+      "name": "Inseln",
+      "schwierigkeit": 3,
+      "woerter": [
+        "SYLT",
+        "RÜGEN",
+        "MALLORCA",
+        "KRETA"
+      ]
+    },
+    {
+      "name": "Rückwärts gelesen ein anderes Wort",
+      "schwierigkeit": 4,
+      "woerter": [
+        "NEBEL",
+        "REGAL",
+        "TOR",
+        "EBER"
+      ]
+    }
+  ]
+}

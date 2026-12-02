@@ -1,0 +1,46 @@
+{
+  "datum": "2027-01-08",
+  "status": "entwurf",
+  "gruppen": [
+    {
+      "name": "Vögel",
+      "schwierigkeit": 1,
+      "woerter": [
+        "AMSEL",
+        "MEISE",
+        "SPATZ",
+        "STORCH"
+      ]
+    },
+    {
+      "name": "Hauptstädte",
+      "schwierigkeit": 2,
+      "woerter": [
+        "BERLIN",
+        "WIEN",
+        "PARIS",
+        "ROM"
+      ]
+    },
+    {
+      "name": "Gewürze",
+      "schwierigkeit": 3,
+      "woerter": [
+        "PAPRIKA",
+        "MUSKAT",
+        "NELKE",
+        "KÜMMEL"
+      ]
+    },
+    {
+      "name": "___kuchen",
+      "schwierigkeit": 4,
+      "woerter": [
+        "PFEFFER",
+        "KÄSE",
+        "ZWIEBEL",
+        "MARMOR"
+      ]
+    }
+  ]
+}

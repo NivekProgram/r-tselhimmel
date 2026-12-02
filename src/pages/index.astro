@@ -1,0 +1,214 @@
+---
+import Basis from '../layouts/Basis.astro';
+import Buchkasten from '../components/Buchkasten.astro';
+import Icon from '../components/Icon.astro';
+import { websiteSchema } from '../lib/seo';
+import { UNTERTITEL } from '../config';
+
+const site = Astro.site!;
+---
+<Basis schema={[websiteSchema(site)]}>
+  <section class="held">
+    <div class="huelle-weit">
+      <p class="vorzeile">{UNTERTITEL}</p>
+      <h1>Jeden Tag ein neues Rätsel.</h1>
+      <p class="einleitung">
+        Kurze Denkpausen für zwischendurch – kostenlos, ohne Werbebanner und ohne Anmeldung.
+        Mit großer Schrift für alle, die es gern gemütlich haben.
+      </p>
+    </div>
+  </section>
+
+  <div class="huelle-weit">
+    <ul class="spiele">
+      <li>
+        <a class="spielkarte pastell-mint" href="/woertchen/">
+          <span class="vorschau vorschau-woertchen" aria-hidden="true">
+            <span data-z="r">S</span><span data-z="r">T</span><span data-z="v">E</span><span>R</span><span data-z="f">N</span>
+          </span>
+          <span class="karten-text">
+            <span class="karten-titel">Wörtchen</span>
+            <span>Errate das Wort des Tages mit 5 Buchstaben in 6 Versuchen.</span>
+            <span class="los">Jetzt spielen <Icon name="pfeil" /></span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a class="spielkarte pastell-lavendel" href="/wortgruppen/">
+          <span class="vorschau vorschau-gruppen" aria-hidden="true">
+            {Array.from({ length: 8 }, (_, i) => <span data-g={i < 4 ? '1' : undefined}></span>)}
+          </span>
+          <span class="karten-text">
+            <span class="karten-titel">Wortgruppen</span>
+            <span>Sortiere 16 Wörter in 4 Gruppen. Was gehört zusammen?</span>
+            <span class="los">Jetzt spielen <Icon name="pfeil" /></span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a class="spielkarte pastell-pfirsich" href="/ausdrucken/">
+          <span class="vorschau vorschau-druck" aria-hidden="true"><Icon name="drucker" /></span>
+          <span class="karten-text">
+            <span class="karten-titel">Rätsel zum Ausdrucken</span>
+            <span>Großdruck, Wortsuche und Sudoku als PDF – für den Tisch, die Reise oder die Gruppe.</span>
+            <span class="los">Zur Übersicht <Icon name="pfeil" /></span>
+          </span>
+        </a>
+      </li>
+    </ul>
+
+    <section class="vorteile" aria-labelledby="vorteile-titel">
+      <h2 id="vorteile-titel" class="nur-screenreader">Darum Rätselhimmel</h2>
+      <ul>
+        <li><strong>Für jedes Alter</strong><span>Klare Gestaltung, große Schrift auf Knopfdruck, gut bedienbar mit Maus, Finger oder Tastatur.</span></li>
+        <li><strong>Ohne Ablenkung</strong><span>Keine Werbebanner, kein Tracking, keine Anmeldung. Einfach losrätseln.</span></li>
+        <li><strong>Jeden Tag neu</strong><span>Um Mitternacht gibt es neue Rätsel – für alle dieselben. Verpasst? Ab ins Archiv.</span></li>
+      </ul>
+    </section>
+
+    <div class="huelle buecher">
+      <Buchkasten kontext="start" />
+    </div>
+  </div>
+</Basis>
+
+<style>
+  .held {
+    background: var(--himmel);
+    padding: 2.5rem 0 2rem;
+    margin-bottom: 2rem;
+  }
+  .vorzeile {
+    font-weight: 700;
+    color: var(--text-leise);
+    margin-bottom: 0.4rem;
+  }
+  h1 {
+    font-size: clamp(2rem, 7vw, 3rem);
+    max-width: 18ch;
+  }
+  .einleitung {
+    max-width: 38rem;
+    font-size: 1.1em;
+  }
+  .spiele {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  }
+  .spielkarte {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    height: 100%;
+    padding: 1.4rem;
+    border-radius: 20px;
+    color: var(--text);
+    text-decoration: none;
+    border: 1.5px solid transparent;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  .spielkarte:hover {
+    transform: translateY(-2px);
+    border-color: var(--linie-stark);
+  }
+  .karten-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .karten-titel {
+    font-family: var(--schrift-titel);
+    font-weight: 800;
+    font-size: 1.4em;
+  }
+  .los {
+    margin-top: 0.4rem;
+    font-weight: 700;
+    color: var(--akzent);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+  }
+  .los :global(svg) {
+    width: 1.1em;
+    height: 1.1em;
+  }
+  .vorschau {
+    display: flex;
+    gap: 0.35rem;
+  }
+  .vorschau-woertchen span {
+    width: 2.4rem;
+    height: 2.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: var(--flaeche);
+    border: 2px solid var(--linie);
+    font-family: var(--schrift-titel);
+    font-weight: 800;
+  }
+  .vorschau-woertchen [data-z='r'] {
+    background: var(--richtig);
+    border-color: var(--richtig-rand);
+  }
+  .vorschau-woertchen [data-z='v'] {
+    background: var(--vorhanden);
+    border-color: var(--vorhanden-rand);
+  }
+  .vorschau-woertchen [data-z='f'] {
+    background: var(--fehlt);
+    border-color: var(--fehlt-rand);
+  }
+  .vorschau-gruppen {
+    display: grid;
+    grid-template-columns: repeat(4, 2.4rem);
+    gap: 0.3rem;
+  }
+  .vorschau-gruppen span {
+    height: 1.1rem;
+    border-radius: 5px;
+    background: var(--flaeche);
+    border: 1.5px solid var(--linie);
+  }
+  .vorschau-gruppen [data-g='1'] {
+    background: var(--gruppe-1);
+    border-color: transparent;
+  }
+  .vorschau-druck {
+    height: 2.4rem;
+    align-items: center;
+  }
+  .vorschau-druck :global(svg) {
+    width: 2.4rem;
+    height: 2.4rem;
+  }
+  .vorteile ul {
+    list-style: none;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  }
+  .vorteile li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--himmel-tief);
+  }
+  .vorteile strong {
+    font-family: var(--schrift-titel);
+    font-weight: 800;
+  }
+  .buecher {
+    padding-inline: 0;
+    margin-inline: 0;
+  }
+</style>

@@ -1,0 +1,101 @@
+---
+import { datumLesbar, nummerFuerDatum } from '../lib/tag';
+
+interface Props {
+  spiel: 'woertchen' | 'wortgruppen';
+  daten: string[];
+}
+const { spiel, daten } = Astro.props;
+const neuesteZuerst = [...daten].sort().reverse();
+const monatFormat = new Intl.DateTimeFormat('de-DE', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const monate = new Map<string, string[]>();
+for (const d of neuesteZuerst) {
+  const m = monatFormat.format(new Date(`${d}T12:00:00Z`));
+  monate.set(m, [...(monate.get(m) ?? []), d]);
+}
+---
+{daten.length === 0 ? (
+  <p class="karte leer">Noch keine vergangenen Rätsel – das Archiv füllt sich ab dem zweiten Tag von selbst.</p>
+) : (
+  <div class="archiv" data-archiv={spiel}>
+    {[...monate].map(([monat, tage]) => (
+      <section>
+        <h2>{monat}</h2>
+        <ul>
+          {tage.map((d) => (
+            <li>
+              <a href={`/${spiel}/archiv/${d}/`} data-archiv-datum={d}>
+                <span class="nr">Nr. {nummerFuerDatum(d)}</span>
+                <span class="tag">{datumLesbar(d, true)}</span>
+                <span class="status" data-status aria-hidden="true"></span>
+                <span class="nur-screenreader" data-status-text></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+)}
+
+<script>
+  import { lesen } from '../lib/speicher';
+  document.querySelectorAll<HTMLElement>('[data-archiv]').forEach((liste) => {
+    const spiel = liste.dataset.archiv;
+    liste.querySelectorAll<HTMLAnchorElement>('[data-archiv-datum]').forEach((a) => {
+      const s = lesen<{ fertig?: boolean; gewonnen?: boolean } | null>(`${spiel}:spiel:${a.dataset.archivDatum}`, null);
+      if (!s?.fertig) return;
+      a.querySelector('[data-status]')!.textContent = s.gewonnen ? '✓ gelöst' : '✕ nicht gelöst';
+      a.querySelector('[data-status-text]')!.textContent = s.gewonnen ? ' – gelöst' : ' – nicht gelöst';
+      a.dataset.geloest = s.gewonnen ? 'ja' : 'nein';
+    });
+  });
+</script>
+
+<style>
+  .leer {
+    background: var(--grund-sanft);
+  }
+  h2 {
+    font-size: 1.1em;
+    margin: 1.5rem 0 0.6rem;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.4rem;
+  }
+  a {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr auto;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 52px;
+    padding: 0.5rem 0.9rem;
+    border: 1.5px solid var(--linie);
+    border-radius: var(--radius-klein);
+    color: var(--text);
+    text-decoration: none;
+  }
+  a:hover {
+    background: var(--grund-sanft);
+  }
+  .nr {
+    font-family: var(--schrift-titel);
+    font-weight: 800;
+    color: var(--text-leise);
+  }
+  .status {
+    font-size: 0.85em;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  a[data-geloest='ja'] .status {
+    color: var(--richtig-rand);
+  }
+  a[data-geloest='nein'] .status {
+    color: var(--text-leise);
+  }
+</style>

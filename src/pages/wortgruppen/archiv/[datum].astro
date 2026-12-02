@@ -1,0 +1,51 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Basis from '../../../layouts/Basis.astro';
+import Wortgruppen from '../../../components/wortgruppen/Wortgruppen.astro';
+import Buchkasten from '../../../components/Buchkasten.astro';
+import Brotkrumen from '../../../components/Brotkrumen.astro';
+import { archivWortgruppen } from '../../../lib/veroeffentlichung';
+import { datumLesbar, nummerFuerDatum } from '../../../lib/tag';
+import { brotkrumen } from '../../../lib/seo';
+
+export const getStaticPaths = (() => {
+  const daten = archivWortgruppen().map((r) => r.datum);
+  return daten.map((datum, i) => ({
+    params: { datum },
+    props: { vorher: daten[i - 1], nachher: daten[i + 1] },
+  }));
+}) satisfies GetStaticPaths;
+
+const { datum } = Astro.params as { datum: string };
+const { vorher, nachher } = Astro.props;
+const lesbar = datumLesbar(datum);
+const site = Astro.site!;
+---
+<Basis
+  titel={`Wortgruppen vom ${lesbar} (Nr. ${nummerFuerDatum(datum)})`}
+  beschreibung={`Spiel das Wortgruppen-Rätsel vom ${lesbar} nach: 16 Wörter, 4 Gruppen à 4.`}
+  schema={[brotkrumen(site, [
+    { name: 'Wortgruppen', pfad: '/wortgruppen/' },
+    { name: 'Archiv', pfad: '/wortgruppen/archiv/' },
+    { name: lesbar, pfad: `/wortgruppen/archiv/${datum}/` },
+  ])]}
+>
+  <div class="huelle">
+    <Brotkrumen schritte={[{ name: 'Wortgruppen', pfad: '/wortgruppen/' }, { name: 'Archiv', pfad: '/wortgruppen/archiv/' }, { name: lesbar }]} />
+    <Wortgruppen datum={datum} />
+    <nav class="blaettern" aria-label="Weitere Archiv-Rätsel">
+      {vorher ? <a href={`/wortgruppen/archiv/${vorher}/`}>← {datumLesbar(vorher)}</a> : <span></span>}
+      {nachher ? <a href={`/wortgruppen/archiv/${nachher}/`}>{datumLesbar(nachher)} →</a> : <a href="/wortgruppen/">Heutiges Rätsel →</a>}
+    </nav>
+    <Buchkasten kontext="wortgruppen" />
+  </div>
+</Basis>
+<style>
+  .blaettern {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    font-weight: 700;
+  }
+</style>

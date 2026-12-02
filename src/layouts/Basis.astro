@@ -1,0 +1,263 @@
+---
+import '@fontsource/nunito/latin-800.css';
+import '@fontsource/atkinson-hyperlegible/latin-400.css';
+import '@fontsource/atkinson-hyperlegible/latin-700.css';
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import Icon from '../components/Icon.astro';
+import { SEITENNAME, BESCHREIBUNG, AMAZON_HINWEIS } from '../config';
+
+interface Props {
+  titel?: string;
+  beschreibung?: string;
+  /** Strukturierte Daten (JSON-LD) */
+  schema?: Record<string, unknown>[];
+  /** Seite nicht in Suchmaschinen aufnehmen */
+  keinIndex?: boolean;
+}
+
+const { titel, beschreibung = BESCHREIBUNG, schema = [], keinIndex = false } = Astro.props;
+const voll = titel ? `${titel} – ${SEITENNAME}` : `${SEITENNAME} – Tägliche Worträtsel auf Deutsch`;
+const kanonisch = new URL(Astro.url.pathname, Astro.site).href;
+const pfad = Astro.url.pathname;
+const aktiv = (p: string) => (pfad.startsWith(p) ? 'page' : undefined);
+const jahr = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{voll}</title>
+    <meta name="description" content={beschreibung} />
+    <link rel="canonical" href={kanonisch} />
+    {keinIndex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#dcebfa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121a2c" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:site_name" content={SEITENNAME} />
+    <meta property="og:title" content={voll} />
+    <meta property="og:description" content={beschreibung} />
+    <meta property="og:url" content={kanonisch} />
+    {schema.map((s) => (
+      <script type="application/ld+json" is:inline set:html={JSON.stringify(s)} />
+    ))}
+    <!-- Einstellungen vor dem ersten Zeichnen anwenden (kein Aufblitzen) -->
+    <script is:inline>
+      (function () {
+        try {
+          var e = JSON.parse(localStorage.getItem('raetselhimmel:einstellungen') || '{}');
+          var h = document.documentElement;
+          if (e.theme === 'hell' || e.theme === 'dunkel') h.dataset.theme = e.theme;
+          if (e.schrift) h.dataset.schrift = e.schrift;
+          if (e.kontrast) h.dataset.kontrast = 'hoch';
+          if (e.ruhig) h.dataset.ruhig = 'ja';
+        } catch (_) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="zum-inhalt" href="#inhalt">Zum Inhalt springen</a>
+
+    <header class="kopf">
+      <div class="huelle-weit kopf-zeile">
+        <a class="marke" href="/" aria-label={`${SEITENNAME} – zur Startseite`}>
+          <Logo />
+          <span class="marke-name">{SEITENNAME}</span>
+        </a>
+        <button class="symbolknopf" type="button" data-dialog-oeffnen="dialog-einstellungen" aria-label="Einstellungen: Schrift, Farben, Kontrast">
+          <Icon name="einstellungen" />
+        </button>
+      </div>
+      <nav class="huelle-weit haupt-nav" aria-label="Hauptnavigation">
+        <a href="/woertchen/" aria-current={aktiv('/woertchen')}>Wörtchen</a>
+        <a href="/wortgruppen/" aria-current={aktiv('/wortgruppen')}>Wortgruppen</a>
+        <a href="/ausdrucken/" aria-current={aktiv('/ausdrucken')}>Ausdrucken</a>
+      </nav>
+    </header>
+
+    <main id="inhalt">
+      <slot />
+    </main>
+
+    <footer class="fuss">
+      <div class="huelle-weit">
+        <nav class="fuss-links" aria-label="Rechtliches und Informationen">
+          <a href="/anleitung/">Anleitungen</a>
+          <a href="/impressum/">Impressum</a>
+          <a href="/datenschutz/">Datenschutz</a>
+          <a href="/lizenzen/">Lizenzen &amp; Quellen</a>
+        </nav>
+        <p class="leise klein">
+          © {jahr} {SEITENNAME} · Ohne Werbebanner, ohne Tracking, ohne Anmeldung.<br />
+          {AMAZON_HINWEIS}
+        </p>
+      </div>
+    </footer>
+
+    <dialog class="dialog" id="dialog-einstellungen" aria-labelledby="einstellungen-titel">
+      <div class="dialog-kopf">
+        <h2 id="einstellungen-titel">Einstellungen</h2>
+        <button class="symbolknopf" type="button" data-dialog-schliessen aria-label="Schließen"><Icon name="schliessen" /></button>
+      </div>
+      <form class="dialog-inhalt einstellungen" method="dialog">
+        <fieldset>
+          <legend>Farben</legend>
+          <div class="segment">
+            <label><input type="radio" name="theme" value="system" /> <span>Automatisch</span></label>
+            <label><input type="radio" name="theme" value="hell" /> <span>Hell</span></label>
+            <label><input type="radio" name="theme" value="dunkel" /> <span>Dunkel</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Schriftgröße</legend>
+          <div class="segment">
+            <label><input type="radio" name="schrift" value="" /> <span>Normal</span></label>
+            <label><input type="radio" name="schrift" value="gross" /> <span style="font-size:1.15em">Groß</span></label>
+            <label><input type="radio" name="schrift" value="sehr-gross" /> <span style="font-size:1.3em">Sehr groß</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Lesbarkeit</legend>
+          <label class="schalter"><input type="checkbox" name="kontrast" /> <span>Hoher Kontrast</span></label>
+          <label class="schalter"><input type="checkbox" name="ruhig" /> <span>Keine Animationen</span></label>
+        </fieldset>
+        <p class="leise klein">Deine Einstellungen werden nur auf diesem Gerät gespeichert.</p>
+      </form>
+    </dialog>
+
+    <div class="meldung" id="meldung" role="status" aria-live="polite"></div>
+
+    <script>
+      import { initDialoge, initEinstellungen } from '../scripts/ui';
+      initDialoge();
+      initEinstellungen();
+    </script>
+  </body>
+</html>
+
+<style>
+  .kopf {
+    border-bottom: 1.5px solid var(--linie);
+    background: var(--grund);
+  }
+  .kopf-zeile {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.7rem 0.2rem;
+  }
+  .marke {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--text);
+    text-decoration: none;
+    font-family: var(--schrift-titel);
+    font-weight: 800;
+    font-size: 1.35rem;
+    letter-spacing: -0.01em;
+  }
+  .haupt-nav {
+    display: flex;
+    gap: 0.1rem;
+    padding-block: 0.3rem 0.6rem;
+    flex-wrap: wrap;
+    margin-left: -0.3rem;
+  }
+  .haupt-nav a {
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 700;
+    padding: 0.35rem 0.7rem;
+    border-radius: 999px;
+    white-space: nowrap;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .haupt-nav a:hover {
+    background: var(--grund-sanft);
+  }
+  .haupt-nav a[aria-current='page'] {
+    background: var(--himmel);
+  }
+  .fuss {
+    margin-top: 3rem;
+    padding-block: 2rem 2.5rem;
+    border-top: 1.5px solid var(--linie);
+    background: var(--grund-sanft);
+  }
+  .fuss-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.4rem;
+    margin-bottom: 1rem;
+  }
+  .fuss-links a {
+    color: var(--text);
+    font-weight: 700;
+  }
+  .klein {
+    font-size: 0.9em;
+  }
+  .einstellungen fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0 0 1.25rem;
+  }
+  .einstellungen legend {
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .segment {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.4rem;
+  }
+  .segment label {
+    position: relative;
+  }
+  .segment input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+  }
+  .segment span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0.3rem 0.4rem;
+    border: 1.5px solid var(--linie-stark);
+    border-radius: var(--radius-klein);
+    text-align: center;
+    line-height: 1.15;
+    cursor: pointer;
+  }
+  .segment input:checked + span {
+    background: var(--himmel);
+    border-color: var(--akzent);
+    font-weight: 700;
+  }
+  .segment input:focus-visible + span {
+    outline: 3px solid var(--fokus);
+    outline-offset: 2px;
+  }
+  .schalter {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-height: 44px;
+    cursor: pointer;
+  }
+  .schalter input {
+    width: 1.4rem;
+    height: 1.4rem;
+    accent-color: var(--akzent);
+  }
+</style>

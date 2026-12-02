@@ -1,0 +1,46 @@
+{
+  "datum": "2027-01-14",
+  "status": "entwurf",
+  "gruppen": [
+    {
+      "name": "Wochentage",
+      "schwierigkeit": 1,
+      "woerter": [
+        "MONTAG",
+        "DIENSTAG",
+        "FREITAG",
+        "SONNTAG"
+      ]
+    },
+    {
+      "name": "Monate",
+      "schwierigkeit": 2,
+      "woerter": [
+        "MÄRZ",
+        "MAI",
+        "JULI",
+        "OKTOBER"
+      ]
+    },
+    {
+      "name": "Feste im Jahr",
+      "schwierigkeit": 3,
+      "woerter": [
+        "OSTERN",
+        "WEIHNACHTEN",
+        "FASCHING",
+        "SILVESTER"
+      ]
+    },
+    {
+      "name": "___schlaf",
+      "schwierigkeit": 4,
+      "woerter": [
+        "WINTER",
+        "MITTAG",
+        "TIEF",
+        "DORNRÖSCHEN"
+      ]
+    }
+  ]
+}
