@@ -27,12 +27,17 @@ export const AMAZON_HINWEIS =
  * Solange `aktiv: false` ist, zeigen die Flächen deine Buchempfehlungen (kein Tracking, kein Banner).
  */
 export const WERBUNG = {
-  aktiv: false,
+  aktiv: true,
   /** Publisher-ID, z. B. 'ca-pub-1234567890123456' */
   adsenseClient: 'ca-pub-4568849018237594',
   /** Anzeigenblock-IDs (vertikale Anzeigenblöcke, z. B. 160 × 600) */
   slotLinks: '0000000000',
   slotRechts: '0000000000',
+  /**
+   * Feste Werbeflächen links/rechts. Aus = keine Seitenleisten (Anzeigen platziert Google per „Auto Ads“,
+   * einstellbar in AdSense unter Anzeigen → Website bearbeiten).
+   */
+  seitenleisten: false,
 };
 
 /** Publisher-ID ist eingetragen (nicht der Platzhalter) – für Website-Bestätigung und ads.txt. */

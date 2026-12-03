@@ -3,7 +3,11 @@
 import Icon from './Icon.astro';
 import { ladeBuecher } from '../lib/daten';
 
-const buch = ladeBuecher().find((b) => b.zeigeBei.includes('abschluss'));
+const alleBuecher = ladeBuecher();
+const buchFuer = (spiel: string) =>
+  alleBuecher.find((b) => b.zeigeBei.includes(spiel)) ??
+  alleBuecher.find((b) => b.zeigeBei.includes('abschluss')) ??
+  alleBuecher[0];
 const spiele = [
   { id: 'woertchen', name: 'Wörtchen', text: 'Das Wort des Tages', farbe: 'mint' },
   { id: 'wortgruppen', name: 'Wortgruppen', text: '16 Wörter, 4 Gruppen', farbe: 'lavendel' },
@@ -20,6 +24,18 @@ const spiele = [
     <p class="abschluss-symbol" data-abschluss-symbol aria-hidden="true">🎉</p>
     <h2 id="abschluss-titel" data-abschluss-titel></h2>
     <p data-abschluss-text></p>
+    {spiele.map((sp) => { const buch = buchFuer(sp.id); return buch && (
+      <a class="buchtipp" data-buch-fuer={sp.id} hidden href={buch.link} rel="noopener" target="_blank">
+        <img src={buch.cover} alt={buch.coverAlt ?? `Cover: ${buch.titel}`} width="84" height="126" loading="lazy" />
+        <span>
+          <span class="buchtipp-vorzeile">Nicht bis morgen warten?</span>
+          <strong>{buch.titel}</strong>
+          {buch.beschreibung && <span class="klein">{buch.beschreibung}</span>}
+          <span class="knopf buchtipp-knopf">Mehr Rätsel im Buch<span class="nur-screenreader"> (öffnet Amazon in neuem Tab)</span></span>
+        </span>
+      </a>
+    ); })}
+
     <div class="abschluss-knoepfe">
       <button class="knopf" type="button" data-abschluss-teilen><Icon name="teilen" /> Ergebnis teilen</button>
       <button class="knopf knopf-zweit" type="button" data-dialog-schliessen>Schließen</button>
@@ -29,17 +45,6 @@ const spiele = [
       <p>Das nächste Rätsel wartet morgen auf dich – in <span class="countdown" data-abschluss-countdown>--:--:--</span>.</p>
     </div>
 
-    {buch && (
-      <a class="buchtipp" href={buch.link} rel="noopener" target="_blank">
-        <img src={buch.cover} alt={buch.coverAlt ?? `Cover: ${buch.titel}`} width="84" height="126" loading="lazy" />
-        <span>
-          <span class="buchtipp-vorzeile">Nicht bis morgen warten?</span>
-          <strong>{buch.titel}</strong>
-          {buch.beschreibung && <span class="klein">{buch.beschreibung}</span>}
-          <span class="knopf buchtipp-knopf">Mehr Rätsel im Buch<span class="nur-screenreader"> (öffnet Amazon in neuem Tab)</span></span>
-        </span>
-      </a>
-    )}
 
     <div data-weiter-bereich>
       <h3 class="weiter-titel">Heute noch offen</h3>
@@ -130,7 +135,11 @@ const spiele = [
   .weiter-spiele a:hover {
     border-color: var(--linie-stark);
   }
+  .buchtipp[hidden] {
+    display: none !important;
+  }
   .buchtipp {
+    margin-top: 0.75rem !important;
     display: flex;
     border-color: var(--akzent) !important;
     gap: 0.8rem;

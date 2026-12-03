@@ -21,7 +21,8 @@ interface Props {
   werbung?: boolean;
 }
 
-const { titel, beschreibung = BESCHREIBUNG, schema = [], keinIndex = false, werbung = true } = Astro.props;
+const { titel, beschreibung = BESCHREIBUNG, schema = [], keinIndex = false, werbung: werbungGewuenscht = true } = Astro.props;
+const werbung = werbungGewuenscht && WERBUNG.seitenleisten;
 const adsense = WERBUNG.aktiv;
 const mitAffiliate = ladeBuecher().some((b) => b.affiliate);
 const voll = titel ? `${titel} – ${SEITENNAME}` : `${SEITENNAME} – Kostenlose deutsche Rätsel online, täglich neu`;

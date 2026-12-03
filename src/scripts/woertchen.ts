@@ -266,7 +266,7 @@ export async function starteWoertchen(): Promise<void> {
             woertchenTeilen(nummer, stand.versuche.map((w) => bewerte(loesung, w)), stand.gewonnen, wurzel.dataset.url ?? location.href),
           countdown: !istArchiv && !uebung,
         });
-      }, 1400);
+      }, 900);
     }
     sperre = false;
   }

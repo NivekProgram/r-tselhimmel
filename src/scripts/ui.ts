@@ -211,6 +211,9 @@ export function zeigeAbschluss(o: {
     if (!li.hidden) offen++;
   });
   $('[data-weiter-bereich]').hidden = offen === 0;
+  d.querySelectorAll<HTMLElement>('[data-buch-fuer]').forEach((a) => {
+    a.hidden = a.dataset.buchFuer !== o.spiel;
+  });
   $('[data-fertig-titel]').textContent =
     offen === 0 ? 'Alle Tagesrätsel geschafft – stark!' : 'Für heute geschafft!';
   const teilenKnopf = $('[data-abschluss-teilen]') as HTMLButtonElement;
