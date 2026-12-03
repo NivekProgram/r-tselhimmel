@@ -2,10 +2,10 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// Hauptdomain: rätselhimmel.de (technisch geschrieben als xn--rtselhimmel-l8a.de).
-// Kann auf Netlify mit der Umgebungsvariable SITE_URL überschrieben werden.
+// Hauptdomain: raetselhimmel.de (rätselhimmel.de leitet beim Domain-Anbieter hierher weiter –
+// Netlify unterstützt keine Umlaut-Domains). Kann mit der Umgebungsvariable SITE_URL überschrieben werden.
 // Wird für Sitemap, Canonical-Links und strukturierte Daten genutzt.
-const site = process.env.SITE_URL || 'https://xn--rtselhimmel-l8a.de';
+const site = process.env.SITE_URL || 'https://raetselhimmel.de';
 
 export default defineConfig({
   site,

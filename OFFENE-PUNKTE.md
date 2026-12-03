@@ -11,10 +11,9 @@
 - [x] Impressum eingetragen.
 - [ ] **Netlify-Auftragsverarbeitungsvertrag (DPA) abschließen:** In der Datenschutzerklärung steht, dass er besteht. Netlify stellt ihn unter netlify.com/gdpr-ccpa bereit (unterschreiben und an privacy@netlify.com senden bzw. im Konto akzeptieren).
 - [x] Datenschutzerklärung geschrieben (passt sich automatisch an, wenn AdSense eingeschaltet wird). Optional von einem Anwalt oder einem Generator gegenprüfen lassen.
-- [x] Domain rätselhimmel.de gekauft und im Code eingetragen.
-- [ ] Domain bei Netlify verbinden (README Abschnitt 7, Schritt 5).
-- [ ] Google Search Console: Domain bestätigen und `https://xn--rtselhimmel-l8a.de/sitemap-index.xml` einreichen.
-- [ ] Empfehlung: zusätzlich `raetselhimmel.de` (ohne Umlaut) sichern und auf rätselhimmel.de umleiten.
+- [x] Domains raetselhimmel.de (Hauptdomain) und rätselhimmel.de (Weiterleitung) gekauft, im Code eingetragen.
+- [ ] Prüfen: raetselhimmel.de zeigt die Seite mit HTTPS, rätselhimmel.de und www leiten dorthin um.
+- [ ] Google Search Console: Domain raetselhimmel.de bestätigen und `https://raetselhimmel.de/sitemap-index.xml` einreichen.
 - [ ] Prüfen, ob der Name „Rätselhimmel“ markenrechtlich frei ist (DPMA-Register, EUIPO).
 - [ ] **Netlify und GitHub einrichten**, inklusive Build-Hook-Secret (siehe README, Abschnitt 7).
 

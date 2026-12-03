@@ -3,7 +3,7 @@
 export const SEITENNAME = 'Rätselhimmel';
 
 /** Domain in lesbarer Schreibweise (für Teilen-Texte und Ausdrucke). */
-export const ANZEIGE_DOMAIN = 'rätselhimmel.de';
+export const ANZEIGE_DOMAIN = 'raetselhimmel.de';
 
 /** Lesbarer Link zu einer Unterseite, z. B. anzeigeUrl('/sudoku/') → https://rätselhimmel.de/sudoku/ */
 export function anzeigeUrl(pfad: string): string {
