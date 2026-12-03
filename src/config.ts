@@ -29,11 +29,14 @@ export const AMAZON_HINWEIS =
 export const WERBUNG = {
   aktiv: false,
   /** Publisher-ID, z. B. 'ca-pub-1234567890123456' */
-  adsenseClient: 'ca-pub-0000000000000000',
+  adsenseClient: 'ca-pub-4568849018237594',
   /** Anzeigenblock-IDs (vertikale Anzeigenblöcke, z. B. 160 × 600) */
   slotLinks: '0000000000',
   slotRechts: '0000000000',
 };
+
+/** Publisher-ID ist eingetragen (nicht der Platzhalter) – für Website-Bestätigung und ads.txt. */
+export const ADSENSE_ID_GESETZT = /^ca-pub-\d{16}$/.test(WERBUNG.adsenseClient) && !/^ca-pub-0+$/.test(WERBUNG.adsenseClient);
 
 export const BESCHREIBUNG =
   'Kostenlose Rätsel online, jeden Tag neu: Kreuzworträtsel, Sudoku, Wörtchen und Wortgruppen auf Deutsch – ' +

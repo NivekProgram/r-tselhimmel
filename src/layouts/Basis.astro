@@ -7,7 +7,7 @@ import Logo from '../components/Logo.astro';
 import Icon from '../components/Icon.astro';
 import Seitenwerbung from '../components/Seitenwerbung.astro';
 import AbschlussDialog from '../components/AbschlussDialog.astro';
-import { SEITENNAME, BESCHREIBUNG, AMAZON_HINWEIS, WERBUNG } from '../config';
+import { SEITENNAME, BESCHREIBUNG, AMAZON_HINWEIS, WERBUNG, ADSENSE_ID_GESETZT } from '../config';
 import { ladeBuecher } from '../lib/daten';
 
 interface Props {
@@ -72,6 +72,8 @@ const jahr = new Date().getFullYear();
         } catch (_) {}
       })();
     </script>
+    {/* Website-Bestätigung für AdSense: reines Meta-Tag, lädt nichts und setzt keine Cookies */}
+    {ADSENSE_ID_GESETZT && <meta name="google-adsense-account" content={WERBUNG.adsenseClient} />}
     {adsense && (
       <script
         async
