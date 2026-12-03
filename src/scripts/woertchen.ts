@@ -74,10 +74,11 @@ export async function starteWoertchen(): Promise<void> {
 
   let loesung: string;
   if (uebung) {
-    loesung = loesungen[Math.floor(Math.random() * loesungen.length)];
-    hinweis.innerHTML = `Das erste Tagesrätsel erscheint am <strong>${datumLesbar(STARTDATUM)}</strong>. Bis dahin kannst du hier mit zufälligen Wörtern üben.`;
+    // Ein festes Übungswort pro Tag aus dem Mittelteil der Liste (Tagesrätsel erst ab Ende 2027)
+    loesung = loesungen[300 + ((1 - nummer) % 150)];
+    hinweis.innerHTML = `Das erste offizielle Wörtchen erscheint am <strong>${datumLesbar(STARTDATUM)}</strong>. Bis dahin gibt es jeden Tag ein Übungswort.`;
     hinweis.hidden = false;
-    $<HTMLElement>('[data-unterzeile]').textContent = 'Übungsrunde';
+    $<HTMLElement>('[data-unterzeile]').textContent = `Übungswort · ${datumLesbar(datum, true)}`;
   } else {
     loesung = loesungen[(nummer - 1) % loesungen.length];
     if (!istArchiv) $<HTMLElement>('[data-unterzeile]').textContent = `Rätsel Nr. ${nummer} · ${datumLesbar(datum, true)}`;
@@ -89,16 +90,14 @@ export async function starteWoertchen(): Promise<void> {
 
   // ---------- Zustand ----------
   const speicherSchluessel = `woertchen:spiel:${datum}`;
-  const stand: Spielstand = uebung
-    ? { versuche: [], fertig: false, gewonnen: false }
-    : lesen<Spielstand>(speicherSchluessel, { versuche: [], fertig: false, gewonnen: false });
+  const stand: Spielstand = lesen<Spielstand>(speicherSchluessel, { versuche: [], fertig: false, gewonnen: false });
   // Schutz vor manipulierten oder veralteten Daten
   stand.versuche = stand.versuche.filter((v) => typeof v === 'string' && [...v].length === WORTLAENGE).slice(0, MAX_VERSUCHE);
   let eingabe = '';
   let sperre = false;
 
   const speichern = () => {
-    if (!uebung) schreiben(speicherSchluessel, stand);
+    schreiben(speicherSchluessel, stand);
   };
 
   // ---------- Darstellung ----------
@@ -194,12 +193,6 @@ export async function starteWoertchen(): Promise<void> {
       titel.textContent = 'Diesmal nicht – morgen klappt’s!';
       text.innerHTML = `Das gesuchte Wort war: <span class="loesung">${loesung.toUpperCase()}</span>`;
     }
-    if (uebung) {
-      const knoepfe = box.querySelector('.ergebnis-knoepfe')!;
-      knoepfe.innerHTML = '<button class="knopf" type="button" data-nochmal>Noch eine Übungsrunde</button>';
-      knoepfe.querySelector('[data-nochmal]')!.addEventListener('click', () => location.reload());
-      box.querySelector('[data-countdown-zeile]')?.remove();
-    }
     const cd = box.querySelector<HTMLElement>('[data-countdown]');
     if (cd && !countdownLaeuft) {
       startCountdown(cd);
@@ -264,7 +257,7 @@ export async function starteWoertchen(): Promise<void> {
             : `Das gesuchte Wort war: ${loesung.toUpperCase()}`,
           teilenText: () =>
             woertchenTeilen(nummer, stand.versuche.map((w) => bewerte(loesung, w)), stand.gewonnen, wurzel.dataset.url ?? location.href),
-          countdown: !istArchiv && !uebung,
+          countdown: !istArchiv,
         });
       }, 900);
     }
