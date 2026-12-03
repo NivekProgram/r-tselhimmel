@@ -1,6 +1,7 @@
 ---
 import '../../styles/spiele.css';
 import Icon from '../Icon.astro';
+import { anzeigeUrl } from '../../config';
 import GeschafftHinweis from '../GeschafftHinweis.astro';
 import { datumLesbar, nummerFuerDatum } from '../../lib/tag';
 
@@ -9,7 +10,7 @@ interface Props {
 }
 const { datum } = Astro.props;
 const modus = datum ? 'archiv' : 'heute';
-const teilenUrl = new URL('/wortgruppen/', Astro.site).href;
+const teilenUrl = anzeigeUrl('/wortgruppen/');
 ---
 <section
   class="wortgruppen"

@@ -1,6 +1,14 @@
 /** Zentrale Einstellungen der Website. */
 
 export const SEITENNAME = 'Rätselhimmel';
+
+/** Domain in lesbarer Schreibweise (für Teilen-Texte und Ausdrucke). */
+export const ANZEIGE_DOMAIN = 'rätselhimmel.de';
+
+/** Lesbarer Link zu einer Unterseite, z. B. anzeigeUrl('/sudoku/') → https://rätselhimmel.de/sudoku/ */
+export function anzeigeUrl(pfad: string): string {
+  return `https://${ANZEIGE_DOMAIN}${pfad}`;
+}
 export const UNTERTITEL = 'Deutsches Rätselportal für Kinder, Erwachsene und Senioren';
 
 /** Pflichthinweis des Amazon-Partnerprogramms (im Footer und im Buchkasten). */

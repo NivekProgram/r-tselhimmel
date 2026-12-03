@@ -1,6 +1,7 @@
 ---
 import '../../styles/spiele.css';
 import Icon from '../Icon.astro';
+import { anzeigeUrl } from '../../config';
 import GeschafftHinweis from '../GeschafftHinweis.astro';
 import { MAX_VERSUCHE, WORTLAENGE } from '../../lib/woertchen/bewertung';
 import { datumLesbar, nummerFuerDatum } from '../../lib/tag';
@@ -11,7 +12,7 @@ interface Props {
 }
 const { datum } = Astro.props;
 const modus = datum ? 'archiv' : 'heute';
-const teilenUrl = new URL('/woertchen/', Astro.site).href;
+const teilenUrl = anzeigeUrl('/woertchen/');
 
 const tastatur = [
   ['q', 'w', 'e', 'r', 't', 'z', 'u', 'i', 'o', 'p', 'ü'],

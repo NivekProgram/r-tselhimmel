@@ -2,9 +2,10 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// Deine Domain – auf Netlify als Umgebungsvariable SITE_URL setzen
-// (z. B. https://www.raetselhimmel.de). Wird für Sitemap, Canonical-Links und Teilen genutzt.
-const site = process.env.SITE_URL || 'https://www.raetselhimmel.de';
+// Hauptdomain: rätselhimmel.de (technisch geschrieben als xn--rtselhimmel-l8a.de).
+// Kann auf Netlify mit der Umgebungsvariable SITE_URL überschrieben werden.
+// Wird für Sitemap, Canonical-Links und strukturierte Daten genutzt.
+const site = process.env.SITE_URL || 'https://xn--rtselhimmel-l8a.de';
 
 export default defineConfig({
   site,

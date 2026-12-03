@@ -1,6 +1,7 @@
 ---
 import '../../styles/spiele.css';
 import Icon from '../Icon.astro';
+import { anzeigeUrl, ANZEIGE_DOMAIN } from '../../config';
 import GeschafftHinweis from '../GeschafftHinweis.astro';
 import { datumLesbar, nummerFuerDatum } from '../../lib/tag';
 import { STUFEN, STUFEN_NAME } from '../../lib/sudoku/generator';
@@ -10,8 +11,8 @@ interface Props {
 }
 const { datum } = Astro.props;
 const modus = datum ? 'archiv' : 'heute';
-const teilenUrl = new URL('/sudoku/', Astro.site).href;
-const host = new URL(Astro.site!).host.replace(/^www\./, '');
+const teilenUrl = anzeigeUrl('/sudoku/');
+const host = ANZEIGE_DOMAIN;
 ---
 <section
   class="sudoku"

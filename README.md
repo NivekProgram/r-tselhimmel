@@ -251,10 +251,15 @@ Einträge ohne `pdf` erscheinen als „Bald verfügbar“.
 
 3. **Netlify verbinden:** Bei <https://app.netlify.com> mit GitHub anmelden. Dann **Add new site → Import an existing project**
    wählen und das Repository aussuchen. Build-Befehl und Ordner liest Netlify aus `netlify.toml`, dort musst du nichts eintragen.
-4. **Domain eintragen:** Unter **Site configuration → Environment variables** die Variable `SITE_URL` mit deiner Domain anlegen,
-   z. B. `https://www.raetselhimmel.de`. Sie wird für Sitemap, Canonical-Links und den Teilen-Link genutzt.
-5. **Eigene Domain:** Unter **Domain management → Add a domain** deine Domain hinzufügen und den DNS-Anweisungen folgen.
-   HTTPS richtet Netlify automatisch ein.
+4. **Domain im Code:** `rätselhimmel.de` ist bereits eingetragen (`astro.config.mjs`, technisch `xn--rtselhimmel-l8a.de`).
+   Eine Umgebungsvariable `SITE_URL` brauchst du nicht. Falls du sie bei Netlify schon angelegt hast, lösche sie oder setze sie auf
+   `https://xn--rtselhimmel-l8a.de`.
+5. **Domain bei Netlify verbinden:** **Domain management → Add a domain** → `rätselhimmel.de` eingeben.
+   - Variante A (einfachste): Netlify DNS nutzen. Netlify zeigt dir vier Nameserver, die du beim Domain-Anbieter einträgst.
+   - Variante B: DNS beim Anbieter behalten und dort eintragen: einen `A`-Eintrag für die Hauptdomain auf die IP, die Netlify anzeigt,
+     und einen `CNAME`-Eintrag für `www` auf `deine-seite.netlify.app`.
+   - Als **primäre Domain** `rätselhimmel.de` (ohne www) wählen. Netlify leitet dann `www` und die `.netlify.app`-Adresse automatisch dorthin um.
+   - HTTPS richtet Netlify automatisch ein (kann nach der DNS-Umstellung ein paar Stunden dauern).
 6. **Täglichen Neu-Build einrichten:** Er sorgt dafür, dass neue Archivseiten und Rätsel um Mitternacht online gehen.
    - In Netlify unter **Site configuration → Build & deploy → Build hooks** einen Hook anlegen, Name z. B. „täglich“, und die URL kopieren.
    - In GitHub unter **Settings → Secrets and variables → Actions → New repository secret** das Secret `NETLIFY_BUILD_HOOK` anlegen und die kopierte URL eintragen.
