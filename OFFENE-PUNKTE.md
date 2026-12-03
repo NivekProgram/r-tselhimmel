@@ -9,6 +9,7 @@
       Die ersten 14 Tage sind bewusst leichte Wörter (STERN, WOLKE, KATZE …). Ungeeignete Wörter weiter
       unten einfach durch andere aus `erlaubt.txt` ersetzen.
 - [x] Impressum eingetragen.
+- [ ] **Netlify-Auftragsverarbeitungsvertrag (DPA) abschließen:** In der Datenschutzerklärung steht, dass er besteht. Netlify stellt ihn unter netlify.com/gdpr-ccpa bereit (unterschreiben und an privacy@netlify.com senden bzw. im Konto akzeptieren).
 - [x] Datenschutzerklärung geschrieben (passt sich automatisch an, wenn AdSense eingeschaltet wird). Optional von einem Anwalt oder einem Generator gegenprüfen lassen.
 - [ ] **Domain** kaufen und als `SITE_URL` bei Netlify eintragen. Der Standard im Code ist `https://www.raetselhimmel.de`.
 - [ ] Prüfen, ob der Name „Rätselhimmel“ markenrechtlich frei ist (DPMA-Register, EUIPO).

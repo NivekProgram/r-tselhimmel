@@ -22,7 +22,7 @@ import {
 import { berlinDatum, datumLesbar, istGueltigesDatum, nummerFuerDatum, STARTDATUM } from '../lib/tag';
 import { lesen, leseText, schreiben } from '../lib/speicher';
 import { sudokuTeilen } from '../lib/teilen';
-import { bewegungReduziert, einDialogOffen, oeffneDialog, teilen, zeigeAbschluss, zeigeMeldung } from './ui';
+import { bewegungReduziert, einDialogOffen, oeffneDialog, teilen, zeigeAbschluss, zeigeAnleitungEinmal, zeigeMeldung } from './ui';
 
 interface Spielstand {
   werte: number[]; // eigene Eintragungen, 0 = leer
@@ -457,8 +457,5 @@ export function starteSudoku(): void {
 
   // ---------- Start ----------
   zeichne();
-  if (!lesen<boolean>('sudoku:anleitung-gesehen', false)) {
-    oeffneDialog('sudoku-anleitung');
-    schreiben('sudoku:anleitung-gesehen', true);
-  }
+  zeigeAnleitungEinmal('sudoku:anleitung-gesehen', 'sudoku-anleitung');
 }

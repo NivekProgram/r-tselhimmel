@@ -26,6 +26,7 @@ import {
   zeichneStatistik,
   zeigeAbschluss,
   zeigeMeldung,
+  zeigeAnleitungEinmal,
 } from './ui';
 
 interface Spielstand {
@@ -300,8 +301,5 @@ export async function starteWortgruppen(): Promise<void> {
   if (stand.fertig) zeigeErgebnis();
 
   const anleitungSchluessel = 'wortgruppen:anleitung-gesehen';
-  if (!lesen<boolean>(anleitungSchluessel, false)) {
-    oeffneDialog('wortgruppen-anleitung');
-    schreiben(anleitungSchluessel, true);
-  }
+  zeigeAnleitungEinmal(anleitungSchluessel, 'wortgruppen-anleitung');
 }

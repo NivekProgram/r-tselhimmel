@@ -292,7 +292,11 @@ Farben änderst du zentral in `src/styles/global.css` unter `:root`.
 
 ## 9. Datenschutz und Barrierefreiheit (Stand der ersten Version)
 
-- Keine Cookies, kein Tracking, keine externen Schriften oder Skripte.
+- Kein Tracking, keine externen Schriften oder Skripte.
+- **Speichern nur mit Einwilligung:** Beim ersten Besuch fragt ein Pop-up, ob der Fortschritt auf dem Gerät
+  gespeichert werden darf (gelöste Tagesrätsel, Statistik, Einstellungen). Ohne „Ja“ bleibt alles nur bis zum
+  Schließen der Seite erhalten. Ändern lässt sich das jederzeit über „Speicher-Einstellungen“ im Seitenfuß; „Nein“
+  löscht sofort alle gespeicherten Daten. Impressum und Datenschutz sind ohne Pop-up lesbar (Logik: `src/lib/speicher.ts`).
 - Einstellungen: Hell, Dunkel oder automatisch, große und sehr große Schrift, hoher Kontrast, Animationen aus.
 - Die Spiele lassen sich vollständig mit der Tastatur bedienen. Bildschirmleser bekommen die Rückmeldungen angesagt.
 - Rückmeldungen gibt es immer als Farbe **und** Symbol (● ○ ✕), damit auch farbenblinde Menschen spielen können.

@@ -6,10 +6,10 @@ const mail = ANBIETER.email;
 ---
 <Textseite titel="Datenschutzerklärung" beschreibung="Datenschutzerklärung von Rätselhimmel: welche Daten beim Besuch verarbeitet werden – kurz und verständlich.">
   <p class="kurz">
-    <strong>Kurz gesagt:</strong> Du kannst alle Rätsel ohne Anmeldung nutzen. Wir setzen
-    {WERBUNG.aktiv ? ' nur nach deiner Einwilligung Cookies für Werbung ein' : ' keine Cookies und kein Tracking ein'}.
-    Spielstände und Einstellungen bleiben auf deinem Gerät. Beim Aufruf der Seite verarbeitet unser Hoster technisch
-    notwendige Daten wie deine IP-Adresse.
+    <strong>Kurz gesagt:</strong> Du kannst alle Rätsel ohne Anmeldung nutzen. Ob dein Fortschritt (z. B. welche
+    Tagesrätsel du gelöst hast) auf deinem Gerät gespeichert wird, entscheidest du selbst – nur mit deiner Zustimmung.
+    Diese Daten verlassen dein Gerät nie. {WERBUNG.aktiv ? 'Werbe-Cookies setzen wir nur mit deiner gesonderten Einwilligung.' : 'Wir verwenden kein Tracking und keine Werbe-Cookies.'}
+    Die Website wird bei Netlify gehostet, das beim Aufruf technisch notwendige Daten wie deine IP-Adresse verarbeitet.
   </p>
 
   <h2>1. Verantwortlicher (Art. 13 DSGVO)</h2>
@@ -21,48 +21,68 @@ const mail = ANBIETER.email;
   </p>
   <p>Ein Datenschutzbeauftragter ist nicht bestellt, da hierzu keine gesetzliche Pflicht besteht.</p>
 
-  <h2>2. Hosting und Server-Logfiles</h2>
+  <h2>2. Hosting bei Netlify und Server-Logfiles</h2>
   <p>
-    Diese Website wird bei <strong>Netlify, Inc.</strong> (San Francisco, USA) gehostet und über deren weltweites
-    Netzwerk (Content Delivery Network) ausgeliefert. Bei jedem Aufruf verarbeitet Netlify automatisch Daten, die dein
-    Browser übermittelt (Server-Logfiles):
+    Diese Website wird bei <strong>Netlify, Inc.</strong>, San Francisco, Kalifornien, USA („Netlify“) gehostet und über
+    deren weltweites Servernetz (Content Delivery Network) ausgeliefert. Bei jedem Aufruf verarbeitet Netlify
+    automatisch Daten, die dein Browser übermittelt (Server-Logfiles):
   </p>
   <ul>
     <li>IP-Adresse,</li>
     <li>Datum und Uhrzeit des Abrufs,</li>
     <li>aufgerufene Seite bzw. Datei und übertragene Datenmenge,</li>
-    <li>Browsertyp, Betriebssystem und die zuvor besuchte Seite (Referrer).</li>
+    <li>Browsertyp und -version, Betriebssystem sowie die zuvor besuchte Seite (Referrer), sofern übermittelt.</li>
   </ul>
   <p>
-    Diese Daten sind erforderlich, um die Website auszuliefern und ihre Sicherheit zu gewährleisten (z. B. Abwehr von
-    Angriffen). Rechtsgrundlage ist unser berechtigtes Interesse an einem sicheren und stabilen Betrieb
-    (Art. 6 Abs. 1 lit. f DSGVO). Die Logfiles werden von Netlify nur für einen begrenzten Zeitraum gespeichert und
-    nicht mit anderen Daten zusammengeführt. Wir werten sie nicht zu Statistik- oder Werbezwecken aus.
+    <strong>Zweck:</strong> Auslieferung der Website, Stabilität und Sicherheit (z. B. Abwehr von Angriffen und Missbrauch).
+    <strong>Rechtsgrundlage:</strong> unser berechtigtes Interesse an einem sicheren und zuverlässigen Betrieb
+    (Art. 6 Abs. 1 lit. f DSGVO). Ohne diese Verarbeitung kann die Website nicht angezeigt werden.
+    <strong>Speicherdauer:</strong> Die Logfiles werden von Netlify nur so lange gespeichert, wie es für diese Zwecke
+    erforderlich ist, und anschließend gelöscht. Wir selbst werten sie nicht zu Statistik- oder Werbezwecken aus und
+    führen sie nicht mit anderen Daten zusammen.
   </p>
   <p>
-    Mit Netlify besteht ein Vertrag zur Auftragsverarbeitung (Art. 28 DSGVO). Da Netlify seinen Sitz in den USA hat,
-    kann eine Übermittlung in die USA stattfinden. Sie stützt sich auf das EU-U.S. Data Privacy Framework bzw. die
-    EU-Standardvertragsklauseln (Art. 45, 46 DSGVO). Weitere Informationen:
-    <a href="https://www.netlify.com/privacy/" rel="noopener">netlify.com/privacy</a>.
+    Mit Netlify haben wir einen Vertrag über Auftragsverarbeitung (Art. 28 DSGVO) geschlossen. Netlify verarbeitet die
+    Daten dabei nur nach unseren Weisungen. Da Netlify seinen Sitz in den USA hat, können Daten in die USA übermittelt
+    werden. Netlify ist nach dem <strong>EU-U.S. Data Privacy Framework</strong> zertifiziert; die Übermittlung erfolgt
+    daher auf Grundlage des Angemessenheitsbeschlusses der EU-Kommission (Art. 45 DSGVO), ergänzend auf Grundlage der
+    EU-Standardvertragsklauseln (Art. 46 Abs. 2 lit. c DSGVO).
+    Weitere Informationen: <a href="https://www.netlify.com/privacy/" rel="noopener">netlify.com/privacy</a> und
+    <a href="https://www.netlify.com/gdpr-ccpa/" rel="noopener">netlify.com/gdpr-ccpa</a>.
   </p>
 
-  <h2>3. Lokaler Speicher deines Browsers (localStorage)</h2>
+  <h2 id="speicher">3. Speichern deines Fortschritts auf deinem Gerät (nur mit Einwilligung)</h2>
   <p>
-    Damit du ein angefangenes Rätsel fortsetzen kannst und deine Statistik siehst, speichert die Website folgende
-    Informationen im lokalen Speicher deines Browsers:
+    Beim ersten Besuch fragen wir dich, ob dein Fortschritt auf deinem Gerät gespeichert werden darf. Nur wenn du
+    „Ja, speichern“ wählst, legt die Website im lokalen Speicher deines Browsers (localStorage – technisch ähnlich wie
+    ein Cookie) folgende Angaben ab:
   </p>
   <ul>
-    <li>Spielstände der Rätsel (z. B. deine Eingaben und ob ein Rätsel gelöst ist),</li>
+    <li>ob du die Tagesrätsel eines Tages schon gelöst hast, und deine Spielstände (z. B. Eingaben im Rätsel),</li>
     <li>deine Statistik (gelöste Rätsel, Serie, Zeiten),</li>
-    <li>deine Einstellungen (Schriftgröße, Farben, Kontrast, Optionen der Spiele),</li>
+    <li>deine Anzeige-Einstellungen (Schriftgröße, Farben, Kontrast) und Optionen der Spiele,</li>
     <li>ob du die Anleitung eines Spiels schon gesehen hast.</li>
   </ul>
   <p>
-    Diese Daten bleiben ausschließlich auf deinem Gerät. Sie werden <strong>nicht an uns oder Dritte übertragen</strong>
-    und nicht zur Wiedererkennung oder Analyse genutzt. Die Speicherung ist für die von dir ausdrücklich gewünschte
-    Funktion unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG); Rechtsgrundlage für die weitere Verarbeitung ist
-    Art. 6 Abs. 1 lit. f DSGVO. Du kannst die Daten jederzeit über die Einstellungen deines Browsers löschen
-    („Websitedaten löschen“). Danach beginnst du mit leerer Statistik.
+    Diese Daten bleiben <strong>ausschließlich auf deinem Gerät</strong>. Sie werden nicht an uns oder Dritte übertragen,
+    nicht mit anderen Daten verknüpft und nicht zur Analyse oder Werbung genutzt.
+  </p>
+  <p>
+    <strong>Rechtsgrundlage:</strong> deine Einwilligung (§ 25 Abs. 1 TDDDG, Art. 6 Abs. 1 lit. a DSGVO).
+    <strong>Speicherdauer:</strong> bis du deine Einwilligung widerrufst oder die Websitedaten in deinem Browser löschst.
+    <strong>Widerruf:</strong> jederzeit mit Wirkung für die Zukunft über den Link „Speicher-Einstellungen“ unten auf jeder
+    Seite. Wählst du dort „Nein, nicht speichern“, werden alle gespeicherten Rätselhimmel-Daten sofort von deinem Gerät
+    gelöscht.
+  </p>
+  <p>
+    Lehnst du ab, kannst du trotzdem alle Rätsel spielen. Dein Fortschritt wird dann nur so lange im Arbeitsspeicher
+    gehalten, wie die Seite geöffnet ist.
+  </p>
+  <p>
+    <strong>Speicherung deiner Entscheidung:</strong> Damit wir dich nicht bei jedem Aufruf erneut fragen, speichern wir
+    deine Entscheidung (ja oder nein) samt Zeitpunkt im lokalen Speicher deines Browsers. Diese Speicherung ist
+    unbedingt erforderlich, um deine Wahl zu respektieren (§ 25 Abs. 2 Nr. 2 TDDDG; Art. 6 Abs. 1 lit. c i. V. m. Art. 7
+    Abs. 1 DSGVO). Auch sie verlässt dein Gerät nicht.
   </p>
 
   {WERBUNG.aktiv ? (
@@ -79,7 +99,7 @@ const mail = ANBIETER.email;
         Cookies für Werbung werden nur gesetzt, wenn du über die Einwilligungsmitteilung von Google zustimmst
         (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Ohne Einwilligung können nicht personalisierte Anzeigen
         erscheinen, für die Google nur technisch notwendige Daten verwendet. Deine Entscheidung kannst du jederzeit
-        über den Link „Datenschutz-Einstellungen“ im Seitenfuß ändern oder widerrufen.
+        über den Link „Werbe-Einstellungen“ im Seitenfuß ändern oder widerrufen.
       </p>
       <p>
         Mehr dazu: <a href="https://policies.google.com/technologies/ads" rel="noopener">policies.google.com/technologies/ads</a>
@@ -88,10 +108,11 @@ const mail = ANBIETER.email;
     </>
   ) : (
     <>
-      <h2>4. Keine Cookies, kein Tracking, keine Werbenetzwerke</h2>
+      <h2>4. Kein Tracking, keine Werbenetzwerke</h2>
       <p>
-        Diese Website setzt keine Cookies, verwendet keine Analyse- oder Statistikdienste (wie Google Analytics),
-        keine Werbenetzwerke und keine Social-Media-Plugins. Ein Cookie-Banner ist daher nicht erforderlich.
+        Außer der in Abschnitt 3 beschriebenen, freiwilligen Speicherung auf deinem Gerät verwendet diese Website keine
+        Cookies, keine Analyse- oder Statistikdienste (wie Google Analytics), keine Werbenetzwerke und keine
+        Social-Media-Plugins.
       </p>
     </>
   )}

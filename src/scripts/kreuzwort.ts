@@ -13,7 +13,7 @@ import {
 import { berlinDatum, datumLesbar, istGueltigesDatum, nummerFuerDatum, STARTDATUM } from '../lib/tag';
 import { lesen, leseText, schreiben } from '../lib/speicher';
 import { kreuzwortTeilen } from '../lib/teilen';
-import { bewegungReduziert, einDialogOffen, oeffneDialog, teilen, zeigeAbschluss, zeigeMeldung } from './ui';
+import { bewegungReduziert, einDialogOffen, oeffneDialog, teilen, zeigeAbschluss, zeigeAnleitungEinmal, zeigeMeldung } from './ui';
 
 interface Spielstand {
   eingaben: string[];
@@ -465,8 +465,5 @@ export async function starteKreuzwort(): Promise<void> {
   richtung = erste.richtung;
   gewaehlt = ersteLeere(erste) ?? zellenJeWort.get(erste)![0];
   zeichne();
-  if (!lesen<boolean>('kreuzwortraetsel:anleitung-gesehen', false)) {
-    oeffneDialog('kw-anleitung');
-    schreiben('kreuzwortraetsel:anleitung-gesehen', true);
-  }
+  zeigeAnleitungEinmal('kreuzwortraetsel:anleitung-gesehen', 'kw-anleitung');
 }

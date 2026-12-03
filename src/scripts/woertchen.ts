@@ -24,6 +24,7 @@ import {
   zeichneStatistik,
   zeigeAbschluss,
   zeigeMeldung,
+  zeigeAnleitungEinmal,
 } from './ui';
 
 interface Spielstand {
@@ -312,8 +313,5 @@ export async function starteWoertchen(): Promise<void> {
   if (stand.fertig) zeigeErgebnis();
 
   const anleitungSchluessel = 'woertchen:anleitung-gesehen';
-  if (!lesen<boolean>(anleitungSchluessel, false)) {
-    oeffneDialog('woertchen-anleitung');
-    schreiben(anleitungSchluessel, true);
-  }
+  zeigeAnleitungEinmal(anleitungSchluessel, 'woertchen-anleitung');
 }

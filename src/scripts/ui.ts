@@ -1,6 +1,6 @@
 /** Gemeinsame Bausteine für die Oberfläche: Dialoge, Meldungen, Einstellungen, Teilen. */
 
-import { lesen, schreiben } from '../lib/speicher';
+import { einwilligung, lesen, schreiben, setzeEinwilligung } from '../lib/speicher';
 import { berlinDatum, sekundenBisMitternacht } from '../lib/tag';
 
 /* ---------- Dialoge ---------- */
@@ -23,7 +23,7 @@ export function initDialoge(): void {
       return;
     }
     // Klick auf den abgedunkelten Hintergrund schließt den Dialog
-    if (ziel instanceof HTMLDialogElement && ziel.open) {
+    if (ziel instanceof HTMLDialogElement && ziel.open && ziel.id !== 'dialog-speichern') {
       const r = ziel.getBoundingClientRect();
       const ev = e as MouseEvent;
       const drin =
@@ -224,4 +224,67 @@ export function zeigeAbschluss(o: {
   document.dispatchEvent(new CustomEvent('raetsel-fertig'));
   if (!d.open) d.showModal();
   teilenKnopf.focus();
+}
+
+/* ---------- Einwilligung zum Speichern ---------- */
+
+/** Führt fn aus, sobald über das Speichern entschieden ist (sofort, wenn schon entschieden). */
+export function nachEntscheidung(fn: () => void): void {
+  if (einwilligung() !== null) {
+    fn();
+    return;
+  }
+  document.addEventListener('speicher-entschieden', () => fn(), { once: true });
+}
+
+/** Anleitung beim ersten Besuch – erst nach der Speicher-Entscheidung, damit sich nichts überlagert. */
+export function zeigeAnleitungEinmal(schluessel: string, dialogId: string): void {
+  nachEntscheidung(() => {
+    if (!lesen<boolean>(schluessel, false)) {
+      oeffneDialog(dialogId);
+      schreiben(schluessel, true);
+    }
+  });
+}
+
+export function initEinwilligung(): void {
+  const d = document.getElementById('dialog-speichern') as HTMLDialogElement | null;
+  if (!d) return;
+  const status = d.querySelector<HTMLElement>('[data-speichern-status]')!;
+  const zeigeStatus = () => {
+    const e = einwilligung();
+    status.textContent =
+      e === 'ja'
+        ? 'Aktuell: Speichern ist erlaubt.'
+        : e === 'nein'
+          ? 'Aktuell: Es wird nichts gespeichert.'
+          : '';
+    status.hidden = e === null;
+  };
+  d.querySelector('[data-speichern-ja]')!.addEventListener('click', () => {
+    setzeEinwilligung('ja');
+    d.close();
+    zeigeMeldung('Dein Fortschritt wird jetzt auf diesem Gerät gespeichert.');
+  });
+  d.querySelector('[data-speichern-nein]')!.addEventListener('click', () => {
+    setzeEinwilligung('nein');
+    d.close();
+    zeigeMeldung('In Ordnung – es wird nichts gespeichert.');
+  });
+  // ESC schließt ohne Entscheidung; dann fragen wir beim nächsten Seitenaufruf erneut
+  d.addEventListener('cancel', () => {
+    if (einwilligung() === null) document.dispatchEvent(new CustomEvent('speicher-entschieden', { detail: null }));
+  });
+  document.querySelectorAll('[data-speicher-einstellungen]').forEach((k) =>
+    k.addEventListener('click', () => {
+      zeigeStatus();
+      if (!d.open) d.showModal();
+    }),
+  );
+  // Impressum und Datenschutz müssen ohne Entscheidung lesbar sein
+  const rechtsseite = /^\/(impressum|datenschutz)\/?$/.test(location.pathname);
+  if (einwilligung() === null && !rechtsseite) {
+    zeigeStatus();
+    d.showModal();
+  }
 }

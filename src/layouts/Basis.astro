@@ -124,12 +124,13 @@ const jahr = new Date().getFullYear();
           <a href="/anleitung/">Anleitungen</a>
           <a href="/impressum/">Impressum</a>
           <a href="/datenschutz/">Datenschutz</a>
+          <button type="button" class="link-knopf" data-speicher-einstellungen>Speicher-Einstellungen</button>
           <a href="/lizenzen/">Lizenzen &amp; Quellen</a>
           <a href="/buchempfehlungen/">Buchempfehlungen</a>
           <a href="/kreuzwortraetsel-hilfe/">Kreuzworträtsel-Hilfe</a>
           <a href="/raetsel-fuer-senioren/">Rätsel für Senioren</a>
           <a href="/raetsel-fuer-kinder/">Rätsel für Kinder</a>
-          {adsense && <button type="button" class="link-knopf" data-datenschutz-einstellungen>Datenschutz-Einstellungen</button>}
+          {adsense && <button type="button" class="link-knopf" data-datenschutz-einstellungen>Werbe-Einstellungen</button>}
         </nav>
         <p class="leise klein">
           © {jahr} {SEITENNAME} · {adsense ? 'Kostenlos dank Werbung, ohne Anmeldung.' : 'Ohne Werbebanner, ohne Tracking, ohne Anmeldung.'}{mitAffiliate && <><br />{AMAZON_HINWEIS}</>}
@@ -168,12 +169,40 @@ const jahr = new Date().getFullYear();
       </form>
     </dialog>
 
+    <dialog class="dialog speichern-dialog" id="dialog-speichern" aria-labelledby="speichern-titel" aria-describedby="speichern-text">
+      <div class="dialog-inhalt">
+        <h2 id="speichern-titel" tabindex="-1" autofocus>Darf dein Fortschritt gespeichert werden?</h2>
+        <div id="speichern-text">
+          <p>
+            Damit du siehst, welche <strong>Tagesrätsel du schon gelöst</strong> hast, und deine Statistik, Serie und
+            Einstellungen (z. B. große Schrift) beim nächsten Besuch noch da sind, würden wir diese Angaben
+            <strong>nur auf deinem Gerät</strong> speichern (im Speicher deines Browsers, ähnlich wie ein Cookie).
+          </p>
+          <p>
+            Es werden <strong>keine</strong> Daten an uns oder Dritte gesendet, es gibt kein Tracking und keine Werbung über
+            diese Speicherung. Ohne Zustimmung kannst du trotzdem alles spielen – dein Fortschritt geht dann beim
+            Schließen der Seite verloren.
+          </p>
+          <p class="leise klein">
+            Du kannst deine Entscheidung jederzeit über „Speicher-Einstellungen“ unten auf jeder Seite ändern. Mehr dazu in
+            der <a href="/datenschutz/#speicher">Datenschutzerklärung</a>.
+          </p>
+          <p class="leise klein" data-speichern-status hidden></p>
+        </div>
+        <div class="speichern-knoepfe">
+          <button type="button" class="knopf" data-speichern-ja>Ja, speichern</button>
+          <button type="button" class="knopf" data-speichern-nein>Nein, nicht speichern</button>
+        </div>
+      </div>
+    </dialog>
+
     <AbschlussDialog />
 
     <div class="meldung" id="meldung" role="status" aria-live="polite"></div>
 
     <script>
-      import { initDialoge, initEinstellungen, initDatenschutzEinstellungen } from '../scripts/ui';
+      import { initDialoge, initEinstellungen, initDatenschutzEinstellungen, initEinwilligung } from '../scripts/ui';
+      initEinwilligung();
       initDialoge();
       initEinstellungen();
       initDatenschutzEinstellungen();
@@ -274,6 +303,25 @@ const jahr = new Date().getFullYear();
       margin-inline: auto;
       padding: 1.5rem 1rem 0;
       align-items: start;
+    }
+  }
+  .speichern-dialog h2 {
+    font-size: 1.3em;
+    margin-top: 0.5rem;
+  }
+  .speichern-knoepfe {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+  .speichern-knoepfe .knopf {
+    white-space: normal;
+    text-align: center;
+  }
+  @media (max-width: 24rem) {
+    .speichern-knoepfe {
+      grid-template-columns: 1fr;
     }
   }
   .link-knopf {
