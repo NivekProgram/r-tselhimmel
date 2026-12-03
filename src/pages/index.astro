@@ -3,18 +3,18 @@ import Basis from '../layouts/Basis.astro';
 import Buchkasten from '../components/Buchkasten.astro';
 import Icon from '../components/Icon.astro';
 import Faq from '../components/Faq.astro';
-import { websiteSchema } from '../lib/seo';
+import { websiteSchema, organisationSchema } from '../lib/seo';
 import { UNTERTITEL, WERBUNG } from '../config';
 
 const site = Astro.site!;
 ---
-<Basis schema={[websiteSchema(site)]}>
+<Basis schema={[websiteSchema(site), organisationSchema(site)]}>
   <section class="held">
     <div class="huelle-weit">
       <p class="vorzeile">{UNTERTITEL}</p>
-      <h1>Kostenlose Rätsel online – jeden Tag neu.</h1>
+      <h1>Rätselhimmel – kostenlose Rätsel auf Deutsch, jeden Tag neu.</h1>
       <p class="einleitung">
-        Kreuzworträtsel, Sudoku, Wörtchen und Wortgruppen: täglich neue Rätsel auf Deutsch – kostenlos,
+        Kreuzworträtsel, Sudoku, Wörter raten und Wortgruppen: tägliche deutsche Rätsel online – kostenlos,
         ohne Anmeldung und ohne App. Mit großer Schrift für Senioren und einer Kreuzworträtsel-Hilfe für jede Lösung.
       </p>
     </div>
@@ -105,6 +105,23 @@ const site = Astro.site!;
         )}
         <li><strong>Jeden Tag neu</strong><span>Um Mitternacht gibt es neue Rätsel – für alle dieselben. Verpasst? Ab ins Archiv.</span></li>
       </ul>
+    </section>
+
+    <section class="huelle ueber" aria-labelledby="ueber-titel">
+      <h2 id="ueber-titel">Deutsche Rätsel online – das ist Rätselhimmel</h2>
+      <p>
+        <strong>Rätselhimmel</strong> (raetselhimmel.de) ist ein deutsches Rätselportal für Kinder, Erwachsene und
+        Senioren. Jeden Tag um Mitternacht erscheinen neue Rätsel: ein <a href="/kreuzwortraetsel/">Kreuzworträtsel</a>,
+        drei <a href="/sudoku/">Sudokus</a> in leicht, mittel und schwer, das Worträtsel <a href="/woertchen/">Wörtchen</a> –
+        hier errätst du ein Wort mit 5 Buchstaben in 6 Versuchen – und die Denkaufgabe <a href="/wortgruppen/">Wortgruppen</a>.
+      </p>
+      <p>
+        Alle Rätsel sind kostenlos, ohne Anmeldung und ohne App direkt im Browser spielbar – am Handy, Tablet oder Computer.
+        Wer eine Lösung sucht, findet sie in der <a href="/kreuzwortraetsel-hilfe/">Kreuzworträtsel-Hilfe</a> mit über
+        180.000 deutschen Wörtern. Für Gedächtnistraining, Gehirnjogging und gemütliche Rätselstunden gibt es außerdem
+        <a href="/ausdrucken/">Rätsel zum Ausdrucken</a> und spezielle Seiten mit
+        <a href="/raetsel-fuer-senioren/">Rätseln für Senioren</a> und <a href="/raetsel-fuer-kinder/">Rätseln für Kinder</a>.
+      </p>
     </section>
 
     <div class="huelle buecher">
@@ -292,6 +309,13 @@ const site = Astro.site!;
   .vorteile strong {
     font-family: var(--schrift-titel);
     font-weight: 800;
+  }
+  .ueber {
+    margin-top: 2.5rem;
+    padding-inline: 0;
+  }
+  .ueber h2 {
+    font-size: 1.2em;
   }
   .buecher {
     padding-inline: 0;

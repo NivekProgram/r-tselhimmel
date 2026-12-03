@@ -24,7 +24,7 @@ interface Props {
 const { titel, beschreibung = BESCHREIBUNG, schema = [], keinIndex = false, werbung = true } = Astro.props;
 const adsense = WERBUNG.aktiv;
 const mitAffiliate = ladeBuecher().some((b) => b.affiliate);
-const voll = titel ? `${titel} – ${SEITENNAME}` : `${SEITENNAME} – Kostenlose Rätsel online: täglich neu, ohne Anmeldung`;
+const voll = titel ? `${titel} – ${SEITENNAME}` : `${SEITENNAME} – Kostenlose deutsche Rätsel online, täglich neu`;
 const kanonisch = new URL(Astro.url.pathname, Astro.site).href;
 const pfad = Astro.url.pathname;
 const aktiv = (p: string) => (pfad.startsWith(p) ? 'page' : undefined);
@@ -53,7 +53,7 @@ const jahr = new Date().getFullYear();
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Rätselhimmel – kostenlose Rätsel, jeden Tag neu" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="apple-touch-icon" href="/og-bild.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
     {schema.map((s) => (
       <script type="application/ld+json" is:inline set:html={JSON.stringify(s)} />
     ))}

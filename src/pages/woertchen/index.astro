@@ -6,11 +6,11 @@ import Buchkasten from '../../components/Buchkasten.astro';
 import { spielSchema, brotkrumen } from '../../lib/seo';
 
 const beschreibung =
-  'Wörtchen: Jeden Tag ein neues Worträtsel mit 5 Buchstaben – kostenlos, ohne Anmeldung und ohne App. Mit großer Schrift für Senioren, Farbenblind-Modus und Archiv aller Lösungen.';
+  'Wörtchen: Wort mit 5 Buchstaben erraten – das tägliche Wortspiel auf Deutsch. Kostenlos, ohne Anmeldung und ohne App, mit großer Schrift für Senioren und Archiv aller Lösungen.';
 const site = Astro.site!;
 ---
 <Basis
-  titel="Wörtchen – Worträtsel täglich kostenlos online spielen"
+  titel="Wörtchen – Wort mit 5 Buchstaben erraten, täglich kostenlos"
   beschreibung={beschreibung}
   schema={[spielSchema(site, '/woertchen/', 'Wörtchen', beschreibung), brotkrumen(site, [{ name: 'Wörtchen', pfad: '/woertchen/' }])]}
 >
@@ -20,7 +20,7 @@ const site = Astro.site!;
     <section class="info">
       <h2>Was ist Wörtchen?</h2>
       <p>
-        Wörtchen ist ein tägliches Worträtsel: Du suchst ein deutsches Wort mit fünf Buchstaben und hast
+        Wörtchen ist ein tägliches Wortspiel auf Deutsch: Du errätst ein Wort mit fünf Buchstaben und hast
         sechs Versuche. Nach jedem Versuch siehst du, welche Buchstaben an der richtigen Stelle stehen
         (●), welche im Wort vorkommen (○) und welche nicht (✕). Die Zeichen helfen auch, wenn du Farben
         schlecht unterscheiden kannst.

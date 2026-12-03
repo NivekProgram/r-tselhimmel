@@ -7,6 +7,7 @@ export function websiteSchema(site: URL) {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: SEITENNAME,
+    alternateName: ['Raetselhimmel', 'raetselhimmel.de', 'rätselhimmel.de', 'Rätsel Himmel'],
     url: site.href,
     description: BESCHREIBUNG,
     inLanguage: 'de-DE',
@@ -45,5 +46,18 @@ export function brotkrumen(site: URL, schritte: { name: string; pfad: string }[]
       name: s.name,
       item: new URL(s.pfad, site).href,
     })),
+  };
+}
+
+/** Organisation/Marke – hilft Google, den Namen „Rätselhimmel“ mit Logo zuzuordnen. */
+export function organisationSchema(site: URL) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: SEITENNAME,
+    alternateName: ['Raetselhimmel', 'Rätsel Himmel'],
+    url: site.href,
+    logo: new URL('/logo.png', site).href,
+    description: BESCHREIBUNG,
   };
 }
